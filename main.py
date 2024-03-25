@@ -31,4 +31,12 @@ while RUNNING:
 pygame.quit()
 
 
+from cursed import Cursed
+from beast import Beast
+
+cursed1 = Cursed("wilkolak")
+beast1 = Beast("dzik")
+
+print(cursed1.name, cursed1.susceptibility)
+print(beast1.name, beast1.susceptibility)
 
