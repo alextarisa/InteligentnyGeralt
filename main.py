@@ -12,8 +12,9 @@ RUNNING = True
 pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-witcher = Witcher()
 field = Field()
+obstacles = field.obstacles
+witcher = Witcher(obstacles)
 clock = pygame.time.Clock()
 
 while RUNNING:
