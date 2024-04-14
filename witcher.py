@@ -6,17 +6,27 @@ class Witcher(pygame.sprite.Sprite):
     def __init__(self, obstacles):
         super(Witcher, self).__init__()
         self.obstacles = obstacles
-        self.witcher_image_left = pygame.image.load("Img/Witcher/witcher.png").convert_alpha()
+        self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
+        self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
+        self.witcher_image_up = pygame.image.load("Img/Witcher/geralt_up.png").convert_alpha()
+        self.witcher_image_down = pygame.image.load("Img/Witcher/geralt_down.png").convert_alpha()
         self.witcher_image_left = pygame.transform.scale(self.witcher_image_left, (WIDTH, HEIGHT))
-        self.witcher_image_right = self.witcher_image_left
+        self.witcher_image_right = pygame.transform.scale(self.witcher_image_right, (WIDTH, HEIGHT))
+        self.witcher_image_up = pygame.transform.scale(self.witcher_image_up, (WIDTH, HEIGHT))
+        self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (WIDTH, HEIGHT))
         self.rect = self.witcher_image_right.get_rect(topleft=(0, 100))
-        self.direction = "left"
-
+        self.direction = "right"  # Ustawiamy początkowy kierunek na "right"
+        self.image = self.witcher_image_right  # Ustawiamy początkowy obraz na obraz patrzący w prawo
+        
     def update_image(self):
         if self.direction == "left":
-            self.witcher_image_right = self.witcher_image_left
+            self.image = self.witcher_image_left
         elif self.direction == "right":
-            self.witcher_image_right = pygame.transform.flip(self.witcher_image_left, True, False)
+            self.image = self.witcher_image_right
+        elif self.direction == "up":
+            self.image = self.witcher_image_up
+        elif self.direction == "down":
+            self.image = self.witcher_image_down
 
     def move(self, event):
         old_rect = self.rect.copy()  # Zapamiętaj poprzedni prostokąt przed ruchem
@@ -28,8 +38,10 @@ class Witcher(pygame.sprite.Sprite):
             self.direction = "right"
         elif event.key == K_UP or event.key == K_w:
             self.rect.move_ip(0, -HEIGHT - MARGIN)
+            self.direction = "up"
         elif event.key == K_DOWN or event.key == K_s:
             self.rect.move_ip(0, HEIGHT + MARGIN)
+            self.direction = "down"
 
         # Ensure Witcher stays within the screen bounds
         self.rect.left = max(self.rect.left, MARGIN)

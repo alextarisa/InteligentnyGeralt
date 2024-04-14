@@ -25,7 +25,7 @@ while RUNNING:
             witcher.move(event)
 
     field.draw(screen)
-    screen.blit(witcher.witcher_image_right, witcher.rect)
+    screen.blit(witcher.image, witcher.rect)
     pygame.display.flip()
     clock.tick(30)
 
