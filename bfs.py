@@ -20,8 +20,7 @@ class Node:
         return self.x == other.x and self.y == other.y and self.direction == other.direction # porownanie stanow rowniez dla roznych instancji klas
 
 
-
-class ObstacleBfs:
+class Obstacle_bfs:
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -115,16 +114,10 @@ def goal_test(x, y):
 fringe = deque()
 explored = []
 istate = State(150, 400, 'east') 
-obstacles = [ObstacleBfs(350, 500), ObstacleBfs(400, 500), ObstacleBfs(350, 550)]
+obstacles_bfs = [Obstacle_bfs(350, 500), Obstacle_bfs(400, 500), Obstacle_bfs(350, 550)]
 
-actions = graph_search(fringe, explored, istate, obstacles)
-print(actions)
-
-
-
-
-
-
+actions = graph_search(fringe, explored, istate, obstacles_bfs)
+#print(actions)
 
 
 

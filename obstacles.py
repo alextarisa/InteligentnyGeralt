@@ -1,4 +1,5 @@
 import pygame
+from bfs import obstacles_bfs
 
 class Obstacle(pygame.sprite.Sprite):
     def __init__(self, x, y, width, height):
@@ -14,6 +15,10 @@ def create_obstacles(field):
             for y in range(y_start, y_end, 50):
                 field.add_obstacle(x, y, 50, 50)
 
+    #bfs
+    for i in obstacles_bfs:
+        add_obstacle(i.x, i.x+50, i.y, i.y+50)
+        
     # Dodawanie przeszkód zgodnie z podanymi wymiarami
     add_obstacle(0, 200, 0, 50)
     add_obstacle(0, 200, 50, 100)
