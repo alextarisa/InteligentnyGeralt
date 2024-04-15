@@ -1,14 +1,14 @@
 from collections import deque
 
-class Istate:
-    def __init__(self, direction, x, y):
-        self.direction = direction
+class State: # zamiast nieczytelnej tupli jako uporzadkowanej trojki mamy klase jako aktualny stan
+    def __init__(self, x, y, direction):
         self.x = x
         self.y = y
+        self.direction = direction       
         
         
 class Node:
-    def __init__(self, action, direction, parent, x, y):
+    def __init__(self, x, y, direction, action, parent):
         self.x = x
         self.y = y
         self.direction = direction
@@ -18,9 +18,6 @@ class Node:
         return self.x == other.x and self.y == other.y and self.direction == other.direction # porownanie stanow rowniez dla roznych instancji klas
                                
 
-def goal_test(x, y):
-    # Przykładowy test celu
-    return x == 400 and y == 550
         
 def move_forward(state):
     x, y = state.x, state.y
@@ -47,9 +44,9 @@ def turn_right(state):
     return directions[new_index]
 
 def succ(state):
-    return [('forward', Istate(state.direction, *move_forward(state))), # typ istate bo nie potrzebujemy
-            ('left', Istate(turn_left(state), state.x, state.y)),
-            ('right', Istate(turn_right(state), state.x, state.y))]
+    return [('forward', State(*move_forward(state), state.direction)), 
+            ('left', State(state.x, state.y, turn_left(state))),
+            ('right', State(state.x, state.y, turn_right(state)))]
 
 
 def build_action_sequence(node):
@@ -62,7 +59,7 @@ def build_action_sequence(node):
 
 
 def graph_search(fringe, explored, istate):
-    fringe.append(Node(None, istate.direction, None, istate.x, istate.y))
+    fringe.append(Node(istate.x, istate.y, istate.direction, None, None))
 
     while fringe:
         elem = fringe.popleft()
@@ -72,19 +69,22 @@ def graph_search(fringe, explored, istate):
 
         explored.append(elem)
 
-        for action, state in succ(Istate(elem.direction, elem.x, elem.y)):
+        for action, state in succ(State(elem.x, elem.y, elem.direction)):
             if state not in fringe and state not in explored: # dziala bo Node zawiera zmienione __eq__
-                x = Node(action, state.direction, elem, state.x, state.y)
+                x = Node(state.x, state.y, state.direction, action, elem)
                 fringe.append(x)
 
     return False
 
 
+def goal_test(x, y): # to-do: sprawdzenie niepoprawnych wartosci
+    # przyklad hard coded
+    return x == 400 and y == 550
 
 
 fringe = deque()
 explored = []
-istate = Istate('east', 150, 400) # sprawdizc potem dla north
+istate = State(150, 400, 'east') 
 
 
 actions = graph_search(fringe, explored, istate)
