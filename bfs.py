@@ -1,4 +1,6 @@
 from collections import deque
+from constants import GSIZE_H, GSIZE_W, WIDTH, HEIGHT
+
 
 class State: # zamiast nieczytelnej tupli jako uporzadkowanej trojki mamy klase jako aktualny stan
     def __init__(self, x, y, direction):
@@ -16,9 +18,16 @@ class Node:
         self.parent = parent 
     def __eq__(self, other): # zmieniamy porownywanie z identyfikatorow na wartosci obiektow
         return self.x == other.x and self.y == other.y and self.direction == other.direction # porownanie stanow rowniez dla roznych instancji klas
-                               
 
-        
+
+
+class ObstacleBfs:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+
+
 def move_forward(state):
     x, y = state.x, state.y
     if state.direction == 'north':
@@ -43,11 +52,6 @@ def turn_right(state):
     new_index = (current_index - 1) 
     return directions[new_index]
 
-def succ(state):
-    return [('forward', State(*move_forward(state), state.direction)), 
-            ('left', State(state.x, state.y, turn_left(state))),
-            ('right', State(state.x, state.y, turn_right(state)))]
-
 
 def build_action_sequence(node):
     actions = []
@@ -58,7 +62,33 @@ def build_action_sequence(node):
     return actions
 
 
-def graph_search(fringe, explored, istate):
+
+def succ(state, obstacles):
+    next_states = []
+    for action, next_state in [
+        ('forward', State(*move_forward(state), state.direction)), 
+        ('left', State(state.x, state.y, turn_left(state))),
+        ('right', State(state.x, state.y, turn_right(state)))
+    ]:
+        if can_move(next_state, obstacles):
+            next_states.append((action, next_state))
+
+    return next_states
+
+def can_move(state, obstacles):
+    # czy nowy stan nie wychodzi poza plansze
+    if not (0 <= state.x <= GSIZE_H*HEIGHT and 0 <= state.y <= GSIZE_W*WIDTH):
+        return False
+
+    # czy nowy stan nie wchodzi na przeszkode
+    for obstacle in obstacles:
+        if state.x == obstacle.x and state.y == obstacle.y:
+            return False
+
+    return True
+
+
+def graph_search(fringe, explored, istate, obstacles):
     fringe.append(Node(istate.x, istate.y, istate.direction, None, None))
 
     while fringe:
@@ -69,7 +99,7 @@ def graph_search(fringe, explored, istate):
 
         explored.append(elem)
 
-        for action, state in succ(State(elem.x, elem.y, elem.direction)):
+        for action, state in succ(State(elem.x, elem.y, elem.direction), obstacles):
             if state not in fringe and state not in explored: # dziala bo Node zawiera zmienione __eq__
                 x = Node(state.x, state.y, state.direction, action, elem)
                 fringe.append(x)
@@ -77,7 +107,7 @@ def graph_search(fringe, explored, istate):
     return False
 
 
-def goal_test(x, y): # to-do: sprawdzenie niepoprawnych wartosci
+def goal_test(x, y):
     # przyklad hard coded
     return x == 400 and y == 550
 
@@ -85,9 +115,9 @@ def goal_test(x, y): # to-do: sprawdzenie niepoprawnych wartosci
 fringe = deque()
 explored = []
 istate = State(150, 400, 'east') 
+obstacles = [ObstacleBfs(350, 500), ObstacleBfs(400, 500), ObstacleBfs(350, 550)]
 
-
-actions = graph_search(fringe, explored, istate)
+actions = graph_search(fringe, explored, istate, obstacles)
 print(actions)
 
 
