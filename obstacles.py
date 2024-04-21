@@ -1,46 +1,31 @@
 import pygame
+from constants import SQUARE_SIDE
 
 class Obstacle(pygame.sprite.Sprite):
     def __init__(self, x, y, width, height):
         super().__init__()
-        self.image = pygame.Surface((width, height))  # Tworzenie powierzchni przeszkody
-        self.image.fill((255, 0, 0))  # Kolor czerwony dla przeszkody (możesz zmienić na inny)
-        self.rect = self.image.get_rect(topleft=(x, y))  # Ustawienie pozycji przeszkody
+        self.image = pygame.Surface((width, height))
+        #self.image = pygame.Surface((width, height), pygame.SRCALPHA) #Przeźroczystość
+        self.image.fill((255, 0, 0, 0)) 
+        self.rect = self.image.get_rect(topleft=(x, y))
 
 def create_obstacles(field):
-    # Funkcja dodająca przeszkodę
-    def add_obstacle(x_start, x_end, y_start, y_end):
-        for x in range(x_start, x_end, 50):
-            for y in range(y_start, y_end, 50):
-                field.add_obstacle(x, y, 50, 50)
+    def add_obstacle(x, y):
+        field.add_obstacle(x, y, SQUARE_SIDE, SQUARE_SIDE)
 
-    # Dodawanie przeszkód zgodnie z podanymi wymiarami
-    add_obstacle(0, 200, 0, 50)
-    add_obstacle(0, 200, 50, 100)
-    add_obstacle(100, 200, 100, 150)
-    add_obstacle(0, 100, 350, 500)
-    add_obstacle(50, 150, 650, 750)
-    add_obstacle(0, 50, 700, 850)
-    add_obstacle(300, 450, 50, 150)
-    add_obstacle(600, 1000, 0, 100)
-    add_obstacle(850, 950, 100, 150)
-    add_obstacle(800, 950, 150, 200)
-    add_obstacle(750, 900, 200, 250)
-    add_obstacle(700, 850, 250, 300)
-    add_obstacle(650, 850, 300, 350)
-    add_obstacle(650, 950, 350, 400)
-    add_obstacle(700, 950, 400, 500)
-    add_obstacle(750, 1000, 500, 550)
-    add_obstacle(850, 1000, 600, 650)
-    add_obstacle(750, 800, 600, 650)
-    add_obstacle(700, 950, 650, 700)
-    add_obstacle(750, 900, 700, 750)
-    add_obstacle(700, 850, 750, 850)
-    add_obstacle(1150, 1300, 0, 50)
-    add_obstacle(1250, 1300, 50, 100)
-    add_obstacle(1500, 1700, 0, 100)
-    add_obstacle(1550, 1600, 350, 400)
-    add_obstacle(1550, 1700, 400, 850)
-    add_obstacle(1450, 1550, 400, 450)
-    add_obstacle(1450, 1500, 450, 500)
-    add_obstacle(1500, 1550, 650, 800)
+    obstacles = [
+        (0,0),(0,1),(1,0),(1,1),(2,0),(2,1),(2,2),(3,0),(3,1),(3,2),
+        (0,7),(1,7),(0,8),(1,8),(0,9),(1,9),
+        (1,13),(2,13),(0,14),(1,14),(2,14),(0,15),(0,16),
+        (6,1),(6,2),(7,1),(7,2),(8,1),(8,2),
+        (12,0),(12,1),(13,0),(13,1),(14,0),(14,1),(15,0),(15,1),(16,0),(16,1),(17,0),(17,1),(18,0),(18,1),(19,0),(19,1),
+        (17,2),(18,2),(16,3),(17,3),(18,3),(15,4),(16,4),(17,4),(14,5),(15,5),(16,5),(13,6),(14,6),(15,6),(16,6),(13,7),(14,7),(15,7),(16,7),(17,7),(18,7),
+        (14,8),(15,8),(16,8),(17,8),(18,8),(14,9),(15,9),(16,9),(17,9),(18,9),(15,10),(16,10),(17,10),(18,10),(19,10),
+        (15,12),(17,12),(18,12),(19,12),(14,13),(15,13),(16,13),(17,13),(18,13),(15,14),(16,14),(17,14),(14,15),(15,15),(16,15),(14,16),(15,16),(16,16),
+        (23,0),(24,0),(25,0),(25,1),(30,0),(30,1),(31,0),(31,1),(32,0),(32,1),(33,0),(33,1),
+        (31,7),(29,8),(30,8),(31,8),(32,8),(33,8),(29,9),(31,9),(32,9),(33,9),(31,10),(32,10),(33,10),(31,11),(32,11),(33,11),(31,12),(32,12),(33,12),(31,13),(32,13),(33,13),(31,14),(32,14),(33,14),(31,15),(32,15),(33,15),(31,16),(32,16),(33,16),(30,13),(30,14),(30,15)
+    ]   
+
+    for obstacle in obstacles:
+        x, y = obstacle
+        add_obstacle(x*SQUARE_SIDE, y*SQUARE_SIDE)
