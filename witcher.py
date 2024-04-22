@@ -1,6 +1,6 @@
 import pygame
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import WIDTH, HEIGHT, MARGIN, SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT
 
 class Witcher(pygame.sprite.Sprite):
     def __init__(self, obstacles):
@@ -10,10 +10,10 @@ class Witcher(pygame.sprite.Sprite):
         self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
         self.witcher_image_up = pygame.image.load("Img/Witcher/geralt_up.png").convert_alpha()
         self.witcher_image_down = pygame.image.load("Img/Witcher/geralt_down.png").convert_alpha()
-        self.witcher_image_left = pygame.transform.scale(self.witcher_image_left, (WIDTH, HEIGHT))
-        self.witcher_image_right = pygame.transform.scale(self.witcher_image_right, (WIDTH, HEIGHT))
-        self.witcher_image_up = pygame.transform.scale(self.witcher_image_up, (WIDTH, HEIGHT))
-        self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (WIDTH, HEIGHT))
+        self.witcher_image_left = pygame.transform.scale(self.witcher_image_left, (SQUARE_SIDE, SQUARE_SIDE))
+        self.witcher_image_right = pygame.transform.scale(self.witcher_image_right, (SQUARE_SIDE, SQUARE_SIDE))
+        self.witcher_image_up = pygame.transform.scale(self.witcher_image_up, (SQUARE_SIDE, SQUARE_SIDE))
+        self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (SQUARE_SIDE, SQUARE_SIDE))
         self.rect = self.witcher_image_right.get_rect(topleft=(0, 100))
         self.direction = "right"  # Ustawiamy początkowy kierunek na "right"
         self.image = self.witcher_image_right  # Ustawiamy początkowy obraz na obraz patrzący w prawo
@@ -31,23 +31,23 @@ class Witcher(pygame.sprite.Sprite):
     def move(self, event):
         old_rect = self.rect.copy()  # Zapamiętaj poprzedni prostokąt przed ruchem
         if event.key == K_LEFT or event.key == K_a:
-            self.rect.move_ip(-WIDTH - MARGIN, 0)
+            self.rect.move_ip(-SQUARE_SIDE, 0)
             self.direction = "left"
         elif event.key == K_RIGHT or event.key == K_d:
-            self.rect.move_ip(WIDTH + MARGIN, 0)
+            self.rect.move_ip(SQUARE_SIDE, 0)
             self.direction = "right"
         elif event.key == K_UP or event.key == K_w:
-            self.rect.move_ip(0, -HEIGHT - MARGIN)
+            self.rect.move_ip(0, -SQUARE_SIDE)
             self.direction = "up"
         elif event.key == K_DOWN or event.key == K_s:
-            self.rect.move_ip(0, HEIGHT + MARGIN)
+            self.rect.move_ip(0, SQUARE_SIDE)
             self.direction = "down"
 
         # Ensure Witcher stays within the screen bounds
-        self.rect.left = max(self.rect.left, MARGIN)
-        self.rect.top = max(self.rect.top, MARGIN)
-        self.rect.right = min(self.rect.right, SCREEN_WIDTH - MARGIN)
-        self.rect.bottom = min(self.rect.bottom, SCREEN_HEIGHT - MARGIN)
+        self.rect.left = self.rect.left
+        self.rect.top = self.rect.top
+        self.rect.right = min(self.rect.right, SCREEN_WIDTH)
+        self.rect.bottom = min(self.rect.bottom, SCREEN_HEIGHT)
 
         self.update_image()
 

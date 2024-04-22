@@ -8,7 +8,6 @@ from bfs import *
 # Constants
 RUNNING = True
 
-
 pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
