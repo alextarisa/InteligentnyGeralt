@@ -13,7 +13,7 @@ def create_obstacles(field):
     def add_obstacle(x, y):
         field.add_obstacle(x, y, SQUARE_SIDE, SQUARE_SIDE)
 
-    obstacles = [
+    obstacles_coordinates = [
         (0,0),(0,1),(1,0),(1,1),(2,0),(2,1),(2,2),(3,0),(3,1),(3,2),
         (0,7),(1,7),(0,8),(1,8),(0,9),(1,9),
         (1,13),(2,13),(0,14),(1,14),(2,14),(0,15),(0,16),
@@ -26,6 +26,6 @@ def create_obstacles(field):
         (31,7),(29,8),(30,8),(31,8),(32,8),(33,8),(29,9),(31,9),(32,9),(33,9),(31,10),(32,10),(33,10),(31,11),(32,11),(33,11),(31,12),(32,12),(33,12),(31,13),(32,13),(33,13),(31,14),(32,14),(33,14),(31,15),(32,15),(33,15),(31,16),(32,16),(33,16),(30,13),(30,14),(30,15)
     ]   
 
-    for obstacle in obstacles:
+    for obstacle in obstacles_coordinates:
         x, y = obstacle
         add_obstacle(x*SQUARE_SIDE, y*SQUARE_SIDE)

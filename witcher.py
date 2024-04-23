@@ -1,6 +1,6 @@
 import pygame
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, SCREEN_WIDTH, SCREEN_HEIGHT
 
 class Witcher(pygame.sprite.Sprite):
     def __init__(self, obstacles):
@@ -14,10 +14,14 @@ class Witcher(pygame.sprite.Sprite):
         self.witcher_image_right = pygame.transform.scale(self.witcher_image_right, (SQUARE_SIDE, SQUARE_SIDE))
         self.witcher_image_up = pygame.transform.scale(self.witcher_image_up, (SQUARE_SIDE, SQUARE_SIDE))
         self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (SQUARE_SIDE, SQUARE_SIDE))
-        self.rect = self.witcher_image_right.get_rect(topleft=(0, 100))
         self.direction = "right"  # Ustawiamy początkowy kierunek na "right"
         self.image = self.witcher_image_right  # Ustawiamy początkowy obraz na obraz patrzący w prawo
-        
+        # wspolrzedne wiedzmina w momencie zrespienia (0,100):
+        self.x = 0
+        self.y = 2
+        self.rect = self.witcher_image_right.get_rect(topleft=(self.x * SQUARE_SIDE, self.y * SQUARE_SIDE))
+
+
     def update_image(self):
         if self.direction == "left":
             self.image = self.witcher_image_left
@@ -29,29 +33,33 @@ class Witcher(pygame.sprite.Sprite):
             self.image = self.witcher_image_down
 
     def move(self, event):
-        old_rect = self.rect.copy()  # Zapamiętaj poprzedni prostokąt przed ruchem
+        new_x = self.x
+        new_y = self.y
+        
         if event.key == K_LEFT or event.key == K_a:
-            self.rect.move_ip(-SQUARE_SIDE, 0)
+            new_x -= 1
             self.direction = "left"
         elif event.key == K_RIGHT or event.key == K_d:
-            self.rect.move_ip(SQUARE_SIDE, 0)
+            new_x += 1
             self.direction = "right"
         elif event.key == K_UP or event.key == K_w:
-            self.rect.move_ip(0, -SQUARE_SIDE)
+            new_y -= 1
             self.direction = "up"
         elif event.key == K_DOWN or event.key == K_s:
-            self.rect.move_ip(0, SQUARE_SIDE)
+            new_y += 1
             self.direction = "down"
 
-        # Ensure Witcher stays within the screen bounds
-        self.rect.left = self.rect.left
-        self.rect.top = self.rect.top
-        self.rect.right = min(self.rect.right, SCREEN_WIDTH)
-        self.rect.bottom = min(self.rect.bottom, SCREEN_HEIGHT)
+        # Sprawdź czy nowa pozycja mieści się w granicach planszy
+        if 0 <= new_x < GSIZE_W and 0 <= new_y < GSIZE_H:
+            # Utwórz prostokąt dla nowej pozycji
+            new_rect = self.rect.move((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
+
+            # Jesli nie ma kolizji to zaktualizuj pozycje
+            if not any(sprite.rect.colliderect(new_rect) for sprite in self.obstacles):
+                self.rect = new_rect
+                self.x = new_x
+                self.y = new_y
 
         self.update_image()
 
-        # Sprawdź kolizję z przeszkodami
-        if pygame.sprite.spritecollideany(self, self.obstacles):
-            # Jeśli jest kolizja, przywróć poprzednią pozycję Wiedźmina
-            self.rect = old_rect
+
