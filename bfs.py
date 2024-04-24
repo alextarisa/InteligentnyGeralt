@@ -1,8 +1,7 @@
-from collections import deque
-from constants import GSIZE_H, GSIZE_W, WIDTH, HEIGHT
+from constants import GSIZE_H, GSIZE_W
 
 
-class State: # zamiast nieczytelnej tupli jako uporzadkowanej trojki mamy klase jako aktualny stan
+class State: 
     def __init__(self, x, y, direction):
         self.x = x
         self.y = y
@@ -29,24 +28,24 @@ class Obstacle_bfs:
 
 def move_forward(state):
     x, y = state.x, state.y
-    if state.direction == 'north':
-        y -= 50
-    elif state.direction == 'south':
-        y += 50
-    elif state.direction == 'west':
-        x -= 50
-    elif state.direction == 'east':
-        x += 50
+    if state.direction == 'up':
+        y -= 1
+    elif state.direction == 'down':
+        y += 1
+    elif state.direction == 'left':
+        x -= 1
+    elif state.direction == 'right':
+        x += 1
     return x, y
 
 def turn_left(state):
-    directions = ['north', 'west', 'south', 'east']
+    directions = ['up', 'left', 'down', 'right']
     current_index = directions.index(state.direction)
     new_index = (current_index + 1) % 4
     return directions[new_index]
 
 def turn_right(state):
-    directions = ['north', 'west', 'south', 'east']
+    directions = ['up', 'left', 'down', 'right']
     current_index = directions.index(state.direction)
     new_index = (current_index - 1) 
     return directions[new_index]
@@ -74,14 +73,15 @@ def succ(state, obstacles):
 
     return next_states
 
-def can_move(state, obstacles):
+def can_move(state, obstacles_positions):
     # czy nowy stan nie wychodzi poza plansze
-    if not (0 <= state.x <= GSIZE_H*HEIGHT and 0 <= state.y <= GSIZE_W*WIDTH):
+    if not (0 <= state.x < GSIZE_W and 0 <= state.y < GSIZE_H):
         return False
 
     # czy nowy stan nie wchodzi na przeszkode
-    for obstacle in obstacles:
-        if state.x == obstacle.x and state.y == obstacle.y:
+    for obstacle in obstacles_positions:
+        obstacleX, obstacleY = obstacle
+        if state.x == obstacleX and state.y == obstacleY:
             return False
 
     return True
@@ -108,17 +108,7 @@ def graph_search(fringe, explored, istate, obstacles):
 
 def goal_test(x, y):
     # przyklad hard coded
-    return x == 400 and y == 550
-
-
-fringe = deque()
-explored = []
-istate = State(150, 400, 'east') 
-obstacles_bfs = [Obstacle_bfs(350, 500), Obstacle_bfs(400, 500), Obstacle_bfs(350, 550)]
-
-actions = graph_search(fringe, explored, istate, obstacles_bfs)
-#print(actions)
-
+    return x == 4 and y == 2
 
 
 

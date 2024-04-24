@@ -8,13 +8,14 @@ class Field(pygame.sprite.Sprite):
         self.background_image = pygame.image.load("Img/Witcher/mapa.png")
         self.background_image = pygame.transform.scale(self.background_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
         self.obstacles = pygame.sprite.Group()  # Grupa dla przeszkód
+        
 
     def add_obstacle(self, x, y, width, height):
         obstacle = Obstacle(x, y, width, height)
         self.obstacles.add(obstacle)
 
     def draw(self, screen):
-        screen.blit(self.background_image, (0, 0))
+        self.screen.blit(self.background_image, (0, 0))
         
         # Rysuj przeszkody
         self.obstacles.draw(screen)

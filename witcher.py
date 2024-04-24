@@ -1,11 +1,17 @@
 import pygame
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
+import bfs
+from collections import deque
+from obstacles import obstacles_coordinates
+
 
 class Witcher(pygame.sprite.Sprite):
-    def __init__(self, obstacles):
+    def __init__(self, obstacles, screen, field):
         super(Witcher, self).__init__()
         self.obstacles = obstacles
+        self.screen = screen
+        self.field = field
         self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
         self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
         self.witcher_image_up = pygame.image.load("Img/Witcher/geralt_up.png").convert_alpha()
@@ -13,13 +19,14 @@ class Witcher(pygame.sprite.Sprite):
         self.witcher_image_left = pygame.transform.scale(self.witcher_image_left, (SQUARE_SIDE, SQUARE_SIDE))
         self.witcher_image_right = pygame.transform.scale(self.witcher_image_right, (SQUARE_SIDE, SQUARE_SIDE))
         self.witcher_image_up = pygame.transform.scale(self.witcher_image_up, (SQUARE_SIDE, SQUARE_SIDE))
-        self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (SQUARE_SIDE, SQUARE_SIDE))
-        self.direction = "right"  # Ustawiamy początkowy kierunek na "right"
-        self.image = self.witcher_image_right  # Ustawiamy początkowy obraz na obraz patrzący w prawo
-        # wspolrzedne wiedzmina w momencie zrespienia (0,100):
+        self.witcher_image_down = pygame.transform.scale(self.witcher_image_down, (SQUARE_SIDE, SQUARE_SIDE))   
+        # Wspolrzedne wiedzmina w momencie zrespienia (0,100):
         self.x = 0
         self.y = 2
         self.rect = self.witcher_image_right.get_rect(topleft=(self.x * SQUARE_SIDE, self.y * SQUARE_SIDE))
+        self.directions = ['up', 'left', 'down', 'right']
+        self.direction = "right"
+        self.image = self.witcher_image_right
 
 
     def update_image(self):
@@ -31,6 +38,7 @@ class Witcher(pygame.sprite.Sprite):
             self.image = self.witcher_image_up
         elif self.direction == "down":
             self.image = self.witcher_image_down
+
 
     def move(self, event):
         new_x = self.x
@@ -61,5 +69,52 @@ class Witcher(pygame.sprite.Sprite):
                 self.y = new_y
 
         self.update_image()
+
+
+    def move_bfs(self, actions):
+        self.direction_index = self.directions.index(self.direction)
+        for action in actions:
+            new_x = self.x
+            new_y = self.y
+            if action == 'forward':
+                if self.directions[self.direction_index] == 'up':
+                    new_y -= 1
+                elif self.directions[self.direction_index] == 'down':
+                    new_y += 1
+                elif self.directions[self.direction_index] == 'left':
+                    new_x -= 1
+                elif self.directions[self.direction_index] == 'right':
+                    new_x += 1
+            elif action == 'left':
+                self.direction_index = (self.direction_index + 1) % 4
+                self.direction = self.directions[self.direction_index]
+            elif action == 'right':
+                self.direction_index = (self.direction_index - 1) % 4
+                self.direction = self.directions[self.direction_index]
+
+            # ruch na ekranie
+            self.update_image()
+            self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
+            self.x = new_x
+            self.y = new_y
+            self.field.draw(self.screen)
+            self.screen.blit(self.image, self.rect)
+            pygame.display.flip()
+            pygame.time.delay(500)  # 0.5 sekundy
+  
+
+    def initiate_bfs(self): 
+        # goal test pozostal w pliku bfs      
+        fringe = deque()
+        explored = []
+        istate = bfs.State(self.x, self.y, self.direction)      
+        actions = bfs.graph_search(fringe, explored, istate, obstacles_coordinates)
+        if actions:
+            self.move_bfs(actions)
+        print("BFS:", actions)
+
+
+
+
 
 
