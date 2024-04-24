@@ -1,4 +1,4 @@
-from constants import GSIZE_H, GSIZE_W
+from constants import GSIZE_H, GSIZE_W, BFS_GOAL_X, BFS_GOAL_Y
 
 
 class State: 
@@ -107,8 +107,7 @@ def graph_search(fringe, explored, istate, obstacles):
 
 
 def goal_test(x, y):
-    # przyklad hard coded
-    return x == 4 and y == 2
+    return x == BFS_GOAL_X and y == BFS_GOAL_Y
 
 
 

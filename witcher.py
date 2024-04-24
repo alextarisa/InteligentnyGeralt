@@ -56,21 +56,27 @@ class Witcher():
         elif event.key == K_DOWN or event.key == K_s:
             new_y += 1
             self.direction = "down"
-
-        # Sprawdź czy nowa pozycja mieści się w granicach planszy
-        if 0 <= new_x < GSIZE_W and 0 <= new_y < GSIZE_H:
-            flaga = True
-            for obstacle in self.obstacles_coordinates:
-                obstacleX, obstacleY = obstacle
-                if new_x == obstacleX and new_y == obstacleY:
-                    flaga = False
-            # Jesli nie ma kolizji to zaktualizuj pozycje
-            if flaga:
-                self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
-                self.x = new_x
-                self.y = new_y
+     
+        # Jesli nie ma kolizji to zaktualizuj pozycje
+        if self.can_move(new_x, new_y):
+            self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
+            self.x = new_x
+            self.y = new_y
 
         self.update_image()
+
+
+    def can_move(self, witcherX, witcherY):
+        # Czy nowa pozycja miesci sie w granicach planszy
+        if not (0 <= witcherX < GSIZE_W and 0 <= witcherY < GSIZE_H):
+            return False     
+         
+        # Czy nowa pozycja nie wchodzi na przeszkode
+        for obstacle in self.obstacles_coordinates:
+            obstacleX, obstacleY = obstacle
+            if witcherX == obstacleX and witcherY == obstacleY:
+                return False
+        return True
 
 
     def move_bfs(self, actions):

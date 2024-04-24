@@ -1,5 +1,5 @@
 import pygame
-from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, DBROWN, BROWN, BLACK
+from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
 
 class Field():
@@ -14,7 +14,10 @@ class Field():
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         self.obstacles.draw_obstacles()
-        
+
+        # Rysuj cel bfsa
+        pygame.draw.rect(self.screen, GREEN, (BFS_GOAL_X * SQUARE_SIDE, BFS_GOAL_Y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
+
         # Rysuj siatkę
         for x in range(0, SCREEN_WIDTH, SQUARE_SIDE):
             pygame.draw.line(screen, BLACK, (x, 0), (x, SCREEN_HEIGHT), 2)

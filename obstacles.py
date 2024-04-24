@@ -1,5 +1,5 @@
 import pygame
-from constants import SQUARE_SIDE
+from constants import SQUARE_SIDE, RED
 
 class Obstacle:
     def __init__(self, screen):
@@ -20,7 +20,7 @@ class Obstacle:
     def draw_obstacles(self):
         for coord in self.obstacles_coordinates:
             x, y = coord
-            pygame.draw.rect(self.screen, (255, 0, 0), (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
+            pygame.draw.rect(self.screen, RED, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
 
 
 

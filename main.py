@@ -5,7 +5,7 @@ from field import Field
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 
 
-# Constants
+
 RUNNING = True
 
 pygame.init()
