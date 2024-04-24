@@ -3,13 +3,13 @@ from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import bfs
 from collections import deque
-from obstacles import obstacles_coordinates
 
 
-class Witcher(pygame.sprite.Sprite):
-    def __init__(self, obstacles, screen, field):
+
+class Witcher():
+    def __init__(self, screen, field, obstacles_coordinates):
         super(Witcher, self).__init__()
-        self.obstacles = obstacles
+        self.obstacles_coordinates = obstacles_coordinates
         self.screen = screen
         self.field = field
         self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
@@ -59,12 +59,14 @@ class Witcher(pygame.sprite.Sprite):
 
         # Sprawdź czy nowa pozycja mieści się w granicach planszy
         if 0 <= new_x < GSIZE_W and 0 <= new_y < GSIZE_H:
-            # Utwórz prostokąt dla nowej pozycji
-            new_rect = self.rect.move((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
-
+            flaga = True
+            for obstacle in self.obstacles_coordinates:
+                obstacleX, obstacleY = obstacle
+                if new_x == obstacleX and new_y == obstacleY:
+                    flaga = False
             # Jesli nie ma kolizji to zaktualizuj pozycje
-            if not any(sprite.rect.colliderect(new_rect) for sprite in self.obstacles):
-                self.rect = new_rect
+            if flaga:
+                self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
                 self.x = new_x
                 self.y = new_y
 
@@ -108,7 +110,7 @@ class Witcher(pygame.sprite.Sprite):
         fringe = deque()
         explored = []
         istate = bfs.State(self.x, self.y, self.direction)      
-        actions = bfs.graph_search(fringe, explored, istate, obstacles_coordinates)
+        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates)
         if actions:
             self.move_bfs(actions)
         print("BFS:", actions)

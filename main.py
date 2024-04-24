@@ -11,9 +11,9 @@ RUNNING = True
 pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-field = Field()
-obstacles = field.obstacles
-witcher = Witcher(obstacles, screen, field)
+field = Field(screen)
+obstacles = field.obstacles.obstacles_coordinates
+witcher = Witcher(screen, field, obstacles)
 
 
 clock = pygame.time.Clock()
@@ -27,7 +27,8 @@ while RUNNING:
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
                 witcher.initiate_bfs()
-
+    
+    
     field.draw(screen)
     screen.blit(witcher.image, witcher.rect)
     pygame.display.flip()
