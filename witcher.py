@@ -78,7 +78,6 @@ class Witcher():
                 return False
         return True
 
-
     def move_bfs(self, actions):
         self.direction_index = self.directions.index(self.direction)
         for action in actions:

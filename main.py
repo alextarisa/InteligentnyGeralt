@@ -12,7 +12,7 @@ pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
-obstacles = field.obstacles.obstacles_coordinates
+obstacles = field.obstacles.obstacles_coordinates + field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
 witcher = Witcher(screen, field, obstacles)
 
 
