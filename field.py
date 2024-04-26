@@ -1,6 +1,7 @@
 import pygame
 from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
+from halfObstacles import HalfObstacles
 
 class Field():
     def __init__(self, screen):
@@ -8,12 +9,15 @@ class Field():
         self.background_image = pygame.transform.scale(self.background_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
         self.screen = screen
         self.obstacles = Obstacle(screen)
+        self.halfObstacles = HalfObstacles(screen)
     
 
     def draw(self, screen):
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         self.obstacles.draw_obstacles()
+        self.halfObstacles.draw_halfObstacles_river()
+        self.halfObstacles.draw_halfObstacles_bush()
 
         # Rysuj cel bfsa
         pygame.draw.rect(self.screen, GREEN, (BFS_GOAL_X * SQUARE_SIDE, BFS_GOAL_Y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
