@@ -1,5 +1,8 @@
 from constants import GSIZE_H, GSIZE_W, BFS_GOAL_X, BFS_GOAL_Y
 from queue import PriorityQueue
+import copy
+import heapdict
+import heapq
 class State:
     def __init__(self, x, y, direction):
         self.x = x
@@ -74,10 +77,22 @@ def succ(state, obstacles):
 
     return next_states
 
-def koszt_sciezki(state2, koszty_position):
-    for kaluza in koszty_position:
+def koszt_sciezki(x,y):
+    koszt_position = [
+        (0, 2), (1, 2), (0, 3), (1, 3), (2, 3), (0, 4), (1, 4), (2, 4), (0, 5), (1, 5), (2, 5), (2, 8), (3, 8), (2, 9),
+        (3, 9), (12, 0), (13, 0), (1, 16), (2, 16), (3, 16), (9, 2), (6, 3), (7, 3), (8, 3), (9, 3), (6, 4), (7, 4),
+        (8, 4), (9, 4),
+        (8, 10), (9, 10), (10, 10), (11, 10), (8, 11), (9, 11), (10, 11), (11, 11), (8, 12), (9, 12), (10, 12),
+        (11, 12), (8, 13), (9, 13), (10, 13), (11, 13),
+        (23, 1), (24, 1), (23, 2), (24, 2), (23, 3), (24, 3), (24, 3), (24, 7), (32, 1), (33, 1), (31, 2), (32, 2),
+        (33, 2), (31, 3), (32, 3), (33, 3), (32, 4), (33, 4), (29, 10),
+        (30, 10), (31, 10), (29, 11), (30, 11), (31, 11), (29, 12), (30, 12), (29, 13), (30, 13), (29, 14), (28, 14),
+        (27, 14), (26, 14), (25, 14), (24, 14), (23, 14), (25, 15), (24, 15), (23, 15)
+    ]
+
+    for kaluza in koszt_position:
         kaluzaX, kaluzaY = kaluza
-        if state2.x == kaluzaX and state2.y == kaluzaY:
+        if x == kaluzaX and y == kaluzaY:
             return 10
         else:
             return 1
@@ -99,13 +114,14 @@ def can_move(state, obstacles_positions):
     return True
 
 
-def graph_search(istate, obstacles, koszty_position, f):
-    fringe  = PriorityQueue(f)
-    explored = set()
-    node = Node(istate.x, istate.y, istate.direction, None, None, path_cost=0)
-    fringe.put((node.path_cost, node))
+def graph_search(istate, obstacles, koszty_position):
+    fringe  = []
+    explored = []
+    node = Node(istate.x, istate.y, istate.direction, None, None, 0)
+    heapq.heappush(fringe, (node.path_cost, node))
+    print(fringe)
     while fringe:
-        elem = fringe.pop()
+        p, elem = heapq.heappop(fringe)
 
         if goal_test(elem.x, elem.y):
             return build_action_sequence(elem)
@@ -113,21 +129,59 @@ def graph_search(istate, obstacles, koszty_position, f):
         explored.append(elem)
 
         for action, state in succ(State(elem.x, elem.y, elem.direction), obstacles):
-            x = Node(state.x, state.y, state.direction, action, elem, koszt_sciezki(state, koszty_position))
+            x = Node(state.x, state.y, state.direction, action, elem, koszt_sciezki(state.x, state.y))
             x.parent = elem
             x.action = action
-            p = x.path_cost
+            p = x.path_cost+(abs(state.x - BFS_GOAL_X)+abs(state.y - BFS_GOAL_Y))
 
 
-            if state not in fringe and state not in explored:  # dziala bo Node zawiera zmienione __eq__
-                fringe.put((p, x))
-            elif state in fringe:
-                if p < fringe[x]:
-                    del fringe[x]
-                    fringe.put((p, x))
+            if (x not in i for i in fringe )and state not in explored:  # dziala bo Node zawiera zmienione __eq__
+                heapq.heappush(fringe, (p, x))
+            elif (x in  i for i in fringe):
+                print(Piorytet2(fringe,x))
+
 
     return False
-
+def Piorytet2(h, el):
+    hcopy = h
+    for i in hcopy:
+        x, y = i
+        if y == el:
+            return x
+    return False
 
 def goal_test(x, y):
     return x == BFS_GOAL_X and y == BFS_GOAL_Y
+
+h = PriorityQueue()
+h.put((1, 'a'))
+h.put((2, 'b'))
+h.put((3, 'c'))
+h.put((4, 'd'))
+h.put((5, 'e'))
+
+def Piorytet(h, el):
+    hcopy = PriorityQueue(copy.deepcopy(h))
+    while hcopy:
+        x,y = hcopy.get()
+        if y==el:
+            return x
+    return False
+q = []
+heapq.heappush(q, (1, 'a'))
+
+heapq.heappush(q, (3, 'c'))
+heapq.heappush(q, (2, 'b'))
+
+print(q)
+for x,y in q:
+    print(y)
+
+print(Piorytet2(q, 'b'))
+print(heapq.heappop(q))
+
+node = Node(0, 2, None, None, None, koszt_sciezki(0,1))
+print(node.path_cost)
+
+heapq.heappush(q, (node.path_cost, node))
+print(q)
