@@ -2,7 +2,10 @@ import pygame
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import bfs
+import a_star
 from collections import deque
+import halfObstacles
+
 
 
 
@@ -119,6 +122,14 @@ class Witcher():
         if actions:
             self.move_bfs(actions)
         print("BFS:", actions)
+
+    def initiate_a_star(self):
+        # goal test pozostal w pliku bfs
+        istate = a_star.State(self.x, self.y, self.direction)
+        actions = a_star.graph_search(istate, self.obstacles_coordinates, None,  lambda node: node.path_cost)
+        if actions:
+            self.move_bfs(actions)
+        print("A_star:", actions)
 
 
 

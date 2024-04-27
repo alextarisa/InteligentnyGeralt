@@ -27,6 +27,8 @@ while RUNNING:
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
                 witcher.initiate_bfs()
+            elif event.key == pygame.K_a: # B = bfs
+                witcher.initiate_a_star()
     
     
     field.draw(screen)
