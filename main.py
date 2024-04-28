@@ -12,7 +12,9 @@ pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
-obstacles = field.obstacles.obstacles_coordinates + field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
+obstacles = field.obstacles.obstacles_coordinates #+ field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
+#obstaclesA = field.obstacles.obstacles_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
+#halfObstacelsA = field.halfObstacles
 witcher = Witcher(screen, field, obstacles)
 
 
@@ -27,7 +29,7 @@ while RUNNING:
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
                 witcher.initiate_bfs()
-            elif event.key == pygame.K_a: # B = bfs
+            elif event.key == pygame.K_a: # A = A*
                 witcher.initiate_a_star()
     
     

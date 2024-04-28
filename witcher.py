@@ -126,7 +126,7 @@ class Witcher():
     def initiate_a_star(self):
         # goal test pozostal w pliku bfs
         istate = a_star.State(self.x, self.y, self.direction)
-        actions = a_star.graph_search(istate, self.obstacles_coordinates, None)
+        actions = a_star.graph_search(istate, self.obstacles_coordinates)
         if actions:
             self.move_bfs(actions)
         print("A_star:", actions)
