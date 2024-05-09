@@ -14,7 +14,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
 obstacles = field.obstacles.obstacles_coordinates
 witcher = Witcher(screen, field, obstacles)
-
+monsters = field.monsters
 
 clock = pygame.time.Clock()
 while RUNNING:
@@ -27,6 +27,17 @@ while RUNNING:
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
                 witcher.initiate_bfs()
+
+    for monster in monsters:
+        if witcher.rect.colliderect(monster.rect):
+        # Collision detected, remove the monster
+            if witcher.level >= monster.level:   
+                monsters.remove(monster)
+                witcher.level += 1
+                field.spawn_monster()
+            else: 
+                print("You lost")
+
     
     
     field.draw(screen)

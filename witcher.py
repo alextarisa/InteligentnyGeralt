@@ -27,6 +27,7 @@ class Witcher():
         self.directions = ['up', 'left', 'down', 'right']
         self.direction = "right"
         self.image = self.witcher_image_right
+        self.level = 1
 
 
     def update_image(self):
@@ -123,6 +124,15 @@ class Witcher():
 
 
 
-
+    def fight_monster(self, monsters):
+        for monster in monsters:
+            if self.x == monster.x and self.y == monster.y:
+                if self.level >= monster.level:
+                    # Witcher wins
+                    monsters.remove(monster)  # Remove the defeated monster
+                    return True
+                else:
+                    # Witcher loses
+                    return False
 
 
