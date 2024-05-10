@@ -1,4 +1,5 @@
 import pygame
+import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import bfs
@@ -122,6 +123,35 @@ class Witcher():
             self.move_bfs(actions)
         print("BFS:", actions)
 
+    
+    def find_closest_monster(self, monsters):
+        # Filter monsters by level and calculate distances
+        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters if monster.level <= self.level]
+
+        # Sort by distance
+        valid_monsters.sort(key=lambda x: x[1])
+
+        if valid_monsters:
+            # Get the closest monster
+            closest_monster, distance = valid_monsters[0]
+
+            # Set BFS goal to the position of the closest monster
+            bfs_goal_coordinates = closest_monster.monster_coordinates
+
+            # Calculate BFS route to the closest monster
+            fringe = deque()
+            explored = []
+            istate = bfs.State(self.x, self.y, self.direction)      
+            actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, bfs_goal_coordinates)
+            if actions:
+                # Move Witcher along the BFS route
+                self.move_bfs(actions)
+
+            return closest_monster
+
+        else:
+            print("No valid monsters found.")
+            return None
 
 
     def fight_monster(self, monsters):

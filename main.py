@@ -8,6 +8,7 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 
 
 RUNNING = True
+HUNTING = False
 
 pygame.init()
 pygame.display.set_caption("The Witcher")
@@ -28,6 +29,14 @@ while RUNNING:
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
                 witcher.initiate_bfs()
+            elif event.key == pygame.K_m:  # M = search for closest monster
+                HUNTING = not HUNTING
+                
+
+    if HUNTING:
+        closest_monster = witcher.find_closest_monster(field.monsters)
+        if closest_monster:
+            print(f"Found closest monster: {closest_monster.name}")
 
     for monster in monsters:
         if witcher.rect.colliderect(monster.rect):
@@ -35,7 +44,7 @@ while RUNNING:
             if witcher.level >= monster.level:   
                 monsters.remove(monster)
                 witcher.level += 1
-                for i in range (random.randint(1,5)):
+                for i in range (random.randint(1,3)):
                     field.spawn_monster()
             else: 
                 print("You lost")

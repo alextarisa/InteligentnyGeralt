@@ -45,7 +45,7 @@ class Field():
             if all(monster.level > self.witcher.level for monster in self.monsters):
                 level = random.randint(1, self.witcher.level)
             else:
-                level = random.randint(1, 10)
+                level = random.randint(1, self.witcher.level + 10)
 
             # Generate random coordinates for the new monster
             coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
