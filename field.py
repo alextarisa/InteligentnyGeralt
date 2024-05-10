@@ -38,18 +38,30 @@ class Field():
             pygame.draw.line(screen, BLACK, (0, y), (SCREEN_WIDTH, y), 2)
 
     def spawn_monster(self):
-            if all(monster.level > self.witcher.level for monster in self.monsters):
-                new_monster = Monster("beast", random.randint(1, self.witcher.level), "beast", (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1)), "olej_vs_bestia", self.screen)
-            else:
-                new_monster = Monster("beast", random.randint(1, 10), "beast", (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1)), "olej_vs_bestia", self.screen)
+        # Determine the level of the new monster based on the witcher's level
+        if all(monster.level > self.witcher.level for monster in self.monsters):
+            level = random.randint(1, self.witcher.level)
+        else:
+            level = random.randint(1, 10)
 
-            print(new_monster.monster_coordinates)
-            while new_monster.monster_coordinates in self.obstacles.obstacles_coordinates:
-                new_monster.monster_coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+        # Generate random coordinates for the new monster
+        coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+        print(coordinates)
+        # Ensure the new monster does not spawn on an obstacle
+        while coordinates in self.obstacles.obstacles_coordinates:
+            coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
 
-            self.monsters.append(new_monster) 
-            print(new_monster.level)
-            print(new_monster.monster_coordinates)
+        # Randomly select a monster type from the list
+        selected_monster_type = random.choice(Monster.monster_types(level, coordinates, self.screen))
+
+        # Create a new monster instance with the selected type, level, and coordinates
+        new_monster = Monster(selected_monster_type.name, level, selected_monster_type.type, coordinates, selected_monster_type.susceptibility, self.screen)
+
+        # Add the new monster to the list of monsters
+        self.monsters.append(new_monster)
+
+        print(new_monster.level)
+        print(new_monster.monster_coordinates)
              
         
         

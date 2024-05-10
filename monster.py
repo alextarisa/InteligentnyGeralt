@@ -18,3 +18,8 @@ class Monster(Oil):
     def draw_monster(self):
         self.screen.blit(self.monster_image, self.rect)
 
+    def monster_types(level, monster_coordinates,screen):
+        return [Monster("beast", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+            Monster("cursed", level, "cursed", monster_coordinates, "olej_vs_przeklety", screen),
+            Monster("draconid", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),]
+
