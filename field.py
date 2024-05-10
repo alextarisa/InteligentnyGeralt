@@ -2,6 +2,7 @@ import pygame
 import random
 from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
+from halfObstacles import HalfObstacles
 from monster import Monster
 from witcher import Witcher
 
@@ -11,8 +12,9 @@ class Field():
         self.background_image = pygame.transform.scale(self.background_image, (SCREEN_WIDTH, SCREEN_HEIGHT))
         self.screen = screen
         self.obstacles = Obstacle(screen)
+        self.halfObstacles = HalfObstacles(screen)
         self.monsters = [Monster("bear", 1, "beast",(0,5), "olej_vs_bestia", screen),
-            Monster("wolf", 2, "beast",(10,5), "olej_vs_bestia", screen),
+            Monster("wolf", 2, "beast",(20,2), "olej_vs_bestia", screen),
             Monster("boar", 3, "beast", (16,11), "olej_vs_bestia", screen),
             ]
         self.witcher = Witcher(screen, self, self.obstacles.obstacles_coordinates)
@@ -22,6 +24,9 @@ class Field():
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         self.obstacles.draw_obstacles()
+        self.halfObstacles.draw_halfObstacles_river()
+        self.halfObstacles.draw_halfObstacles_bush()
+
 
         for monster in self.monsters:
             monster.draw_monster()

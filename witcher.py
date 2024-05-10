@@ -1,13 +1,16 @@
 import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,MAX_OILS
 import bfs
+import a_star
 from collections import deque
+import halfObstacles
 
 
 
 class Witcher():
+
     def __init__(self, screen, field, obstacles_coordinates):
         super(Witcher, self).__init__()
         self.obstacles_coordinates = obstacles_coordinates
@@ -29,6 +32,8 @@ class Witcher():
         self.direction = "right"
         self.image = self.witcher_image_right
         self.level = 1
+        self.health = MAX_HEALTH
+        self.oils = MAX_OILS
 
 
     def update_image(self):
@@ -113,12 +118,12 @@ class Witcher():
             pygame.time.delay(500)  # 0.5 sekundy
   
 
-    def initiate_bfs(self): 
+    def initiate_bfs(self, target): 
         # goal test pozostal w pliku bfs      
         fringe = deque()
         explored = []
         istate = bfs.State(self.x, self.y, self.direction)      
-        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates)
+        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, target)
         if actions:
             self.move_bfs(actions)
         print("BFS:", actions)
@@ -152,17 +157,28 @@ class Witcher():
         else:
             print("No valid monsters found.")
             return None
+        
+    def initiate_a_star(self):
+        # goal test pozostal w pliku bfs
+        istate = a_star.State(self.x, self.y, self.direction)
+        actions = a_star.graph_search(istate, self.obstacles_coordinates)
+        if actions:
+            self.move_bfs(actions)
+        print("A_star:", actions)
 
+    def a_star_monsters(self):
+        #target_monster = #wybrany poprzez drzewo decyzyjne z innego pliku!
+        # Create a goal state representing the position of the target monster
+        goal_state = a_star.State(target_monster.monster_coordinates[0], target_monster.monster_coordinates[1], None)
 
-    def fight_monster(self, monsters):
-        for monster in monsters:
-            if self.x == monster.x and self.y == monster.y:
-                if self.level >= monster.level:
-                    # Witcher wins
-                    monsters.remove(monster)  # Remove the defeated monster
-                    return True
-                else:
-                    # Witcher loses
-                    return False
+        # Use A* to find the optimal path to the target monster
+        actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), self.obstacles_coordinates, goal_state)
+
+        if actions:
+            # Move the Witcher along the A* route
+            self.move_bfs(actions)
+
+        print("A_star:", actions)
+
 
 
