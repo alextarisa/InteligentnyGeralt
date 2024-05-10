@@ -1,10 +1,28 @@
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, classification_report
 import pandas as pd
-data = pd.read_csv('witcher.csv')
+import graphviz
+from C45 import C45Classifier
+from sklearn.model_selection import train_test_split
 
-# Podziel dane na atrybuty (X) i etykiety (y)
-X = data.drop('decyzja', axis=1)  # zakładając, że 'decyzja' to nazwa kolumny zawierającej etykiety
-y = data['decyzja']
 
+# Load the dataset
+data = pd.read_csv('witcher_data.csv')
+
+# Split features and target variable
+X = data.drop('fight', axis=1)
+y = data['fight']
+
+# Initialize and train the decision tree classifier
+model = C45Classifier()
+model.fit(X, y)
+
+data_test = pd.read_csv('witcher_data.csv')
+model.predict(X)
+#model.predict(X,y)
+
+# Evaluate the decision tree
+model.evaluate(X, y)
+
+model.summary()
+
+# Generate the decision tree diagram
+model.generate_tree_diagram(graphviz, "tree.png")

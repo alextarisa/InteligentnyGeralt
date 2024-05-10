@@ -131,7 +131,7 @@ class Witcher():
     
     def find_closest_monster(self, monsters):
         # Filter monsters by level and calculate distances
-        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters if monster.level <= self.level]
+        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters if monster.level <= self.level + 2]
 
         # Sort by distance
         valid_monsters.sort(key=lambda x: x[1])

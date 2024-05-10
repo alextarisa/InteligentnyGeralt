@@ -43,7 +43,7 @@ class Field():
             pygame.draw.line(screen, BLACK, (0, y), (SCREEN_WIDTH, y), 2)
 
     def spawn_monster(self):
-        if (len(self.obstacles.obstacles_coordinates) + len(self.monsters) >= GSIZE_W * GSIZE_H - 10):
+        if (len(self.monsters) >= ((GSIZE_W * GSIZE_H) - len(self.obstacles.obstacles_coordinates)) / 2):
             return 
         else:
             # Determine the level of the new monster based on the witcher's level

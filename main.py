@@ -41,8 +41,6 @@ while RUNNING:
 
     if HUNTING:
         closest_monster = witcher.find_closest_monster(field.monsters)
-        if closest_monster:
-            print(f"Found closest monster: {closest_monster.name}")
 
     for monster in monsters:
         if witcher.rect.colliderect(monster.rect):
@@ -70,7 +68,22 @@ while RUNNING:
 
                 print("Oils: ", witcher.oils)
                 print("Health:", witcher.health)
+            elif(witcher.level + 2 >= monster.level):
+                if(monster.susceptibility in witcher.oils):
+                    witcher.health -= 10
+                    witcher.oils.remove(monster.susceptibility)
+                else:
+                    witcher.health -= 20
+
+                witcher.level += 1
+                monsters.remove(monster)
+                for i in range (random.randint(1,3)):
+                    field.spawn_monster()
+
+                print("Oils: ", witcher.oils)
+                print("Health:", witcher.health)
             else: 
+                RUNNING = False
                 print("You lost")
 
     
