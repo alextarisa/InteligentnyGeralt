@@ -1,4 +1,5 @@
 import pygame
+import random
 from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
@@ -34,7 +35,8 @@ while RUNNING:
             if witcher.level >= monster.level:   
                 monsters.remove(monster)
                 witcher.level += 1
-                field.spawn_monster()
+                for i in range (random.randint(1,5)):
+                    field.spawn_monster()
             else: 
                 print("You lost")
 

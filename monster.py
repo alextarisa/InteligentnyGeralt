@@ -19,7 +19,13 @@ class Monster(Oil):
         self.screen.blit(self.monster_image, self.rect)
 
     def monster_types(level, monster_coordinates,screen):
-        return [Monster("beast", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
-            Monster("cursed", level, "cursed", monster_coordinates, "olej_vs_przeklety", screen),
-            Monster("draconid", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),]
+        return [Monster("boar", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("bear", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("wolf", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("cursed", level, "cursed", monster_coordinates, "olej_vs_przeklety", screen),
+                Monster("forktail", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),
+                Monster("basilisk", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),
+                Monster("siren", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+                Monster("succubus", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+                ]
 
