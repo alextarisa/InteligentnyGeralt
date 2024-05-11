@@ -117,7 +117,7 @@ def can_move(state, obstacles_positions):
     return True
 
 
-def graph_search(istate, obstacles):
+def graph_search(istate, obstacles,goal_x,goal_y):
     fringe = []
     explored = []
     node = Node(istate.x, istate.y, istate.direction, None, None, 0)
@@ -125,7 +125,7 @@ def graph_search(istate, obstacles):
     while fringe:
         z, elem = heapq.heappop(fringe)
 
-        if goal_test(elem.x, elem.y):
+        if goal_test(elem.x, elem.y,goal_x,goal_y):
             return build_action_sequence(elem)
 
         explored.append(elem)
@@ -153,8 +153,8 @@ def Piorytet2(h, el):
             return x
     return False
 
-def goal_test(x, y):
-    return x == BFS_GOAL_X and y == BFS_GOAL_Y
+def goal_test(x, y, goal_x, goal_y):
+    return x == goal_x and y == goal_y
 
 #h = PriorityQueue()
 #h.put((1, 'a'))

@@ -3,13 +3,14 @@ import random
 from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, MAX_HEALTH, MAX_OILS 
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, MAX_HEALTH, MAX_OILS, BFS_GOAL_X, BFS_GOAL_Y 
 
 
 
 RUNNING = True
 HUNTING = False
 KILLING = False
+SPAWNING = True
 
 pygame.init()
 pygame.display.set_caption("The Witcher")
@@ -30,9 +31,9 @@ while RUNNING:
             if event.key == K_ESCAPE:  # Esc = quit
                 RUNNING = False              
             elif event.key == pygame.K_b: # B = bfs
-                witcher.initiate_bfs(target)
+                witcher.initiate_bfs(BFS_GOAL_X, BFS_GOAL_Y)
             elif event.key == pygame.K_q: # Q = A*
-                witcher.initiate_a_star()
+                witcher.initiate_a_star(BFS_GOAL_X, BFS_GOAL_Y)
             elif event.key == pygame.K_m:  # M = search for closest monster
                 HUNTING = not HUNTING
             elif event.key == pygame.K_k:  # K = decision tree A* monster killing
@@ -66,11 +67,19 @@ while RUNNING:
                         witcher.oils.remove(monster.susceptibility)
                     else:
                         witcher.health -= 5 
-                    witcher.level += 1
+                    if(witcher.level < 10):
+                        witcher.level += 1
 
                 monsters.remove(monster)
                 for i in range (random.randint(1,3)):
-                    field.spawn_monster()
+                    field.spawn_monster(SPAWNING)
+
+                if len(monsters) == 20:
+                    SPAWNING = False   
+
+                if len(monsters) == 0:
+                    KILLING = False
+                    print ("You won. Geralt killed all monsters.")  
 
                 print("Oils: ", witcher.oils)
                 print("Health:", witcher.health)
@@ -84,7 +93,13 @@ while RUNNING:
                 witcher.level += 1
                 monsters.remove(monster)
                 for i in range (random.randint(1,3)):
-                    field.spawn_monster()
+                    field.spawn_monster(SPAWNING)
+                if len(monsters) == 20:
+                    SPAWNING = False   
+
+                if len(monsters) == 0:
+                    KILLING = False
+                    print ("You won. Geralt killed all monsters.")  
 
                 print("Oils: ", witcher.oils)
                 print("Health:", witcher.health)

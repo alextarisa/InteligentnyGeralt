@@ -120,12 +120,12 @@ class Witcher():
             pygame.time.delay(500)  # 0.5 sekundy
   
 
-    def initiate_bfs(self, target): 
+    def initiate_bfs(self, x, y): 
         # goal test pozostal w pliku bfs      
         fringe = deque()
         explored = []
         istate = bfs.State(self.x, self.y, self.direction)      
-        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, target)
+        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, x, y)
         if actions:
             self.move_bfs(actions)
         print("BFS:", actions)
@@ -160,10 +160,10 @@ class Witcher():
             print("No valid monsters found.")
             return None
         
-    def initiate_a_star(self):
+    def initiate_a_star(self, goal_x, goal_y):
         # goal test pozostal w pliku bfs
         istate = a_star.State(self.x, self.y, self.direction)
-        actions = a_star.graph_search(istate, self.obstacles_coordinates)
+        actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             self.move_bfs(actions)
         print("A_star:", actions)
@@ -206,10 +206,14 @@ class Witcher():
 
         if target_monster:
             # Create a goal state representing the position of the target monster
-            goal_state = a_star.State(target_monster.monster_coordinates[0], target_monster.monster_coordinates[1], None)
+            # goal_state = a_star.State(target_monster.monster_coordinates[0], target_monster.monster_coordinates[1], None)
+            dangers = []
+            for monster, d in valid_monsters:
+                if monster != target_monster:
+                    dangers.append(monster.monster_coordinates)
 
             # Use A* to find the optimal path to the target monster
-            actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), self.obstacles_coordinates, goal_state)
+            actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
 
             if actions:
                 # Move the Witcher along the A* route
