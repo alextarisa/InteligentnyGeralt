@@ -9,6 +9,7 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT, MAX_HEALTH, MAX_OILS
 
 RUNNING = True
 HUNTING = False
+KILLING = False
 
 pygame.init()
 pygame.display.set_caption("The Witcher")
@@ -34,6 +35,8 @@ while RUNNING:
                 witcher.initiate_a_star()
             elif event.key == pygame.K_m:  # M = search for closest monster
                 HUNTING = not HUNTING
+            elif event.key == pygame.K_k:  # K = decision tree A* monster killing
+                KILLING = not KILLING
             elif witcher.health <= 0:
                 print("The witcher died. Game ends")
                 RUNNING = False
@@ -41,6 +44,9 @@ while RUNNING:
 
     if HUNTING:
         closest_monster = witcher.find_closest_monster(field.monsters)
+
+    if KILLING:
+        closest_monster = witcher.a_star_monsters(field.monsters, screen)
 
     for monster in monsters:
         if witcher.rect.colliderect(monster.rect):

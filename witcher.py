@@ -1,11 +1,13 @@
 import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,MAX_OILS
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,MAX_OILS,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
 import bfs
 import a_star
 from collections import deque
 import halfObstacles
+import pandas as pd
+import decision_tree
 
 
 
@@ -166,19 +168,57 @@ class Witcher():
             self.move_bfs(actions)
         print("A_star:", actions)
 
-    def a_star_monsters(self):
-        #target_monster = #wybrany poprzez drzewo decyzyjne z innego pliku!
-        # Create a goal state representing the position of the target monster
-        goal_state = a_star.State(target_monster.monster_coordinates[0], target_monster.monster_coordinates[1], None)
+    def a_star_monsters(self, monsters, screen):
+        data = pd.read_csv('witcher_data.csv')
 
-        # Use A* to find the optimal path to the target monster
-        actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), self.obstacles_coordinates, goal_state)
+            # Drop the 'oils' column
+        data.drop('oils', axis=1, inplace=True)
 
-        if actions:
-            # Move the Witcher along the A* route
-            self.move_bfs(actions)
+        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters]
 
-        print("A_star:", actions)
+        # Sort by distance
+        valid_monsters.sort(key=lambda x: x[1])
+
+        target_monster = None  # Initialize target monster variable
+
+        for monster, distance in valid_monsters:
+            cost = KOSZT_ZWYKLEPOLE
+            ho = halfObstacles.HalfObstacles(screen)
+            if (monster.monster_coordinates in ho.river_coordinates()):
+                cost = KOSZT_RZEKA
+            elif (monster.monster_coordinates in ho.bush_coordinates()):
+                cost = KOSZT_KRZAKI
+            input_data = pd.DataFrame({
+                'witcher_health': [self.health],
+                'witcher_level': [self.level],
+                'field_cost': [cost],
+                'SLC': [distance],  # Use distance instead of calculating it again
+                'monster_class_' + monster.type: [1],
+                'monster_level': [monster.level],
+                'monster_susceptibility_' + monster.susceptibility: [1]
+            })
+
+            decision_tree.preprocess_input(input_data,monster.type,data)
+            prediction = decision_tree.predict_attack(input_data)
+            if prediction == True:
+                target_monster = monster 
+                break # Assign the monster if prediction is to attack
+
+        if target_monster:
+            # Create a goal state representing the position of the target monster
+            goal_state = a_star.State(target_monster.monster_coordinates[0], target_monster.monster_coordinates[1], None)
+
+            # Use A* to find the optimal path to the target monster
+            actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), self.obstacles_coordinates, goal_state)
+
+            if actions:
+                # Move the Witcher along the A* route
+                self.move_bfs(actions)
+
+            print("A_star:", actions)
+        else:
+            print("No monsters to attack.")
+
 
 
 
