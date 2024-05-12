@@ -1,13 +1,16 @@
 import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,MAX_OILS,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
+from monster import MAX_MONSTERS
 import bfs
 import a_star
 from collections import deque
+from oil import MAX_OILS
 import halfObstacles
 import pandas as pd
 import decision_tree
+import random
 
 
 
@@ -197,6 +200,8 @@ class Witcher():
                 'monster_level': [monster.level],
                 'monster_susceptibility_' + monster.susceptibility: [1]
             })
+            # Uncomment this to print the input data, it allows to see what the witcher picks to fight better
+            # print(input_data)
 
             decision_tree.preprocess_input(input_data,monster.type,data)
             prediction = decision_tree.predict_attack(input_data)
@@ -222,6 +227,66 @@ class Witcher():
             print("A_star:", actions)
         else:
             print("No monsters to attack.")
+
+
+    def fight_monsters(witcher, monsters, field, kill, spawn):
+        for monster in monsters:
+            if witcher.rect.colliderect(monster.rect):
+            # Collision detected, remove the monster
+                if witcher.level >= monster.level: 
+                    if(witcher.level > monster.level + 1):
+                        witcher.oils = MAX_OILS
+                        if(monster.susceptibility in witcher.oils):
+                            witcher.oils.remove(monster.susceptibility)
+                            witcher.health += 10
+                        else:
+                            witcher.health += 5
+                        if witcher.health > MAX_HEALTH:
+                            witcher.health = MAX_HEALTH
+                    else:
+                        if(monster.susceptibility in witcher.oils):
+                            witcher.oils.remove(monster.susceptibility)
+                        else:
+                            witcher.health -= 5 
+                        if(witcher.level < 10):
+                            witcher.level += 1
+
+                    monsters.remove(monster)
+                    for i in range (random.randint(1,3)):
+                        field.spawn_monster(spawn)
+
+                    if len(monsters) == 6:
+                        spawn = False   
+
+                    if len(monsters) == 0:
+                        kill = False
+                        print ("You won. Geralt killed all monsters.")  
+
+                    #print("Oils: ", witcher.oils)
+                    #print("Health:", witcher.health)
+                elif(witcher.level + 2 >= monster.level):
+                    if(monster.susceptibility in witcher.oils):
+                        witcher.health -= 10
+                        witcher.oils.remove(monster.susceptibility)
+                    else:
+                        witcher.health -= 20
+
+                    witcher.level += 1
+                    monsters.remove(monster)
+                    for i in range (random.randint(1,3)):
+                        field.spawn_monster(spawn)
+                    if len(monsters) == 6:
+                        spawn = False   
+
+                    if len(monsters) == 0:
+                        kill = False
+                        print ("You won. Geralt killed all monsters.")  
+
+                    #print("Oils: ", witcher.oils)
+                    #print("Health:", witcher.health)
+                else: 
+                    run = False
+                    print("You lost")
 
 
 

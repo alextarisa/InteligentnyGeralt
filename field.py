@@ -3,7 +3,7 @@ import random
 from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
 from halfObstacles import HalfObstacles
-from monster import Monster
+from monster import Monster, MAX_MONSTERS
 from witcher import Witcher
 
 class Field():
@@ -44,9 +44,7 @@ class Field():
             pygame.draw.line(screen, BLACK, (0, y), (SCREEN_WIDTH, y), 2)
 
     def spawn_monster(self, spawn):
-        if ((len(self.monsters) >= 20) or (spawn == False)): #((GSIZE_W * GSIZE_H) - len(self.obstacles.obstacles_coordinates)) / 2
-            return 
-        else:
+        if len(self.monsters) < 6 and spawn:
             # Determine the level of the new monster based on the witcher's level
             if all(monster.level > self.witcher.level for monster in self.monsters):
                 level = random.randint(1, self.witcher.level)

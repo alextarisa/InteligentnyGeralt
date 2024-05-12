@@ -3,6 +3,8 @@ import os
 from oil import Oil
 from constants import SQUARE_SIDE
 
+MAX_MONSTERS = 6
+
 class Monster(Oil):
     def __init__(self, name, level, monster_type, coordinates, susceptibility, screen):
         super().__init__(susceptibility)
