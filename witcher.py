@@ -232,7 +232,7 @@ class Witcher():
             print("No monsters to attack.")
 
 
-    def fight_monsters(witcher, monsters, kill, spawn, screen):
+    def fight_monsters(witcher, monsters, kill, screen): #dodaj konkretnego monstera ! 
         for m in monsters:
             if witcher.rect.colliderect(m.rect):
             # Collision detected, remove the monster
@@ -256,11 +256,10 @@ class Witcher():
 
                     monsters.remove(m)
                     for i in range (random.randint(1,3)):
-                        monster.Monster.spawn_monster(monsters, witcher.level, screen, spawn)
+                        monster.Monster.spawn_monster(monsters, witcher.level, screen)
 
                     if len(monsters) == 6:
-                        spawn = False   
-
+                        spawning = False   
                     
 
                     if len(monsters) == 0:
@@ -282,9 +281,9 @@ class Witcher():
                         witcher.level += 1
                     monsters.remove(m)
                     for i in range (random.randint(1,3)):
-                        monster.Monster.spawn_monster(monsters, witcher.level, screen, spawn)
+                        monster.Monster.spawn_monster(monsters, witcher.level, screen)
                     if len(monsters) == 6:
-                        spawn = False   
+                        spawning = False   
 
                     if len(monsters) == 0:
                         kill = False

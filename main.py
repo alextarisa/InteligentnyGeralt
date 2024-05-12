@@ -19,7 +19,6 @@ obstacles = field.obstacles.obstacles_coordinates
 witcher = Witcher(screen, field, obstacles)
 monsters = Monster.listof_monsters(screen)
 killing = False
-spawning = True
 
 
 clock = pygame.time.Clock()
@@ -43,7 +42,7 @@ while RUNNING:
                 print("The witcher died. Game ends")
                 RUNNING = False
                 
-    witcher.fight_monsters(monsters,killing,spawning,screen)
+    witcher.fight_monsters(monsters,killing,screen)
     
     field.draw(screen, monsters)
     screen.blit(witcher.image, witcher.rect)

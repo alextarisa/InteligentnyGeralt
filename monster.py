@@ -7,6 +7,8 @@ from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import random
 
 MAX_MONSTERS = 6
+global spawning
+spawning = True
 
 class Monster(Oil):
     def __init__(self, name, level, monster_type, coordinates, susceptibility, screen):
@@ -45,8 +47,9 @@ class Monster(Oil):
                 Monster("succubus", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
                 ]
     
-    def spawn_monster(monsters, witcher_level, screen, spawn):
-        if len(monsters) < 6 and spawn:
+    def spawn_monster(monsters, witcher_level, screen):
+        global spawning
+        if len(monsters) < 6 and spawning:
             # Determine the level of the new monster based on the witcher's level
             if all(monster.level > witcher_level for monster in monsters):
                 level = random.randint(1, witcher_level)
@@ -69,5 +72,5 @@ class Monster(Oil):
             monsters.append(new_monster)
 
         else:
-            spawn = False
+            spawning = False
 
