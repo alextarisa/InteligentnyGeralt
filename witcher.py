@@ -278,8 +278,8 @@ class Witcher():
                         witcher.oils.remove(m.susceptibility)
                     else:
                         witcher.health -= 20
-
-                    witcher.level += 1
+                    if(witcher.level < 10):
+                        witcher.level += 1
                     monsters.remove(m)
                     for i in range (random.randint(1,3)):
                         monster.Monster.spawn_monster(monsters, witcher.level, screen, spawn)
