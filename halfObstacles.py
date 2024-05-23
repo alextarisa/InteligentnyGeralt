@@ -25,14 +25,11 @@ class HalfObstacles:
             x, y = coord
             pygame.draw.rect(self.screen, GREY, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
 
-<<<<<<< HEAD
-=======
     def river_coordinates(self):
         return self.halfObstacles_river_coordinates
     
     def bush_coordinates(self):
         return self.halfObstacles_bush_coordinates
 
->>>>>>> origin/Pawel
 
 
