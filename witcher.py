@@ -90,12 +90,8 @@ class Witcher():
                 return False
         return True
 
-<<<<<<< HEAD
-    def move_bfs(self, actions):
-=======
 
     def move_bfs(self, actions, monsters):
->>>>>>> origin/Pawel
         self.direction_index = self.directions.index(self.direction)
         for action in actions:
             new_x = self.x
