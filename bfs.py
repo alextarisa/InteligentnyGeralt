@@ -87,13 +87,13 @@ def can_move(state, obstacles_positions):
     return True
 
 
-def graph_search(fringe, explored, istate, obstacles):
+def graph_search(fringe, explored, istate, obstacles,target_x,target_y):
     fringe.append(Node(istate.x, istate.y, istate.direction, None, None))
 
     while fringe:
         elem = fringe.popleft()
 
-        if goal_test(elem.x, elem.y):
+        if (elem.x == target_x and elem.y == target_y):
             return build_action_sequence(elem)
 
         explored.append(elem)
