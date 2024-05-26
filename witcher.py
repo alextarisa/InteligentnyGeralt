@@ -218,7 +218,7 @@ class Witcher():
             for monster, d in valid_monsters:
                 if monster != target_monster:
                     dangers.append(monster.monster_coordinates)
-            print(target_monster)
+            #print(target_monster)
             # Use A* to find the optimal path to the target monster
             fringe_mon=[]
             explored_mon=[]

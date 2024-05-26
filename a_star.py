@@ -121,12 +121,12 @@ def can_move(state, obstacles_positions):
 
 def koszt_sciezki(parent, x, y):
     if parent.x == x and parent.y == y:
-        return parent.path_cost+1
+        return parent.path_cost #+ 1 #Koszt obrotu
     else:
         return parent.path_cost+koszt_wejscia_na_pole(x, y)
 
 def graph_search(fringe, explored, istate, obstacles, goal_x, goal_y):
-    print("wszedł w A*")
+    #print("wszedł w A*")
     ile_podmian=[]
     node = Node(istate.x, istate.y, istate.direction, None, None, 0)
     heapq.heappush(fringe, (node.path_cost, node))
@@ -136,7 +136,7 @@ def graph_search(fringe, explored, istate, obstacles, goal_x, goal_y):
         #print(z, elem)
 
         if goal_test(elem.x, elem.y,goal_x,goal_y):
-            print(len(ile_podmian), "Koszt: ", elem.path_cost)
+            #print(len(ile_podmian), "Koszt: ", elem.path_cost)
 
             return build_action_sequence(elem)
 
