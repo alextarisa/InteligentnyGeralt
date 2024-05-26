@@ -3,7 +3,6 @@ import random
 from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
-from monster import Monster
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, BFS_GOAL_X, BFS_GOAL_Y 
 
 
@@ -15,10 +14,11 @@ pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
-obstacles = field.obstacles.obstacles_coordinates + field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
+obstacles = field.obstacles.obstacles_coordinates
 witcher = Witcher(screen, field, obstacles)
-monsters = Monster.listof_monsters(screen)
+monsters = field.monsters
 killing = False
+spawning = True
 
 
 clock = pygame.time.Clock()
@@ -42,18 +42,20 @@ while RUNNING:
                 print("The witcher died. Game ends")
                 RUNNING = False
                 
-    witcher.fight_monsters(monsters,killing,screen)
+    witcher.fight_monsters(monsters,field,killing,spawning)
+
+    if HUNTING:
+        closest_monster = witcher.find_closest_monster(field.monsters)
+
+    if killing:
+        closest_monster = witcher.a_star_monsters(field.monsters, screen)
+
     
-    field.draw(screen, monsters)
+    
+    field.draw(screen)
     screen.blit(witcher.image, witcher.rect)
     pygame.display.flip()
     clock.tick(30) # 0.5 sek
-
-    if HUNTING:
-        closest_monster = witcher.find_closest_monster(monsters)
-
-    if killing:
-        closest_monster = witcher.a_star_monsters(monsters, screen)
 
 pygame.quit()
 

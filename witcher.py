@@ -2,7 +2,7 @@ import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
-import monster
+from monster import MAX_MONSTERS
 import bfs
 import a_star
 from collections import deque
@@ -91,7 +91,7 @@ class Witcher():
         return True
 
 
-    def move_bfs(self, actions, monsters):
+    def move_bfs(self, actions):
         self.direction_index = self.directions.index(self.direction)
         for action in actions:
             new_x = self.x
@@ -117,7 +117,7 @@ class Witcher():
             self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
             self.x = new_x
             self.y = new_y
-            self.field.draw(self.screen, monsters)
+            self.field.draw(self.screen)
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
             pygame.time.delay(100)  # 0.5 sekundy
@@ -186,9 +186,6 @@ class Witcher():
 
         target_monster = None  # Initialize target monster variable
 
-        #for monster, distance in valid_monsters:
-         #   target_monster = monster
-
         for monster, distance in valid_monsters:
             cost = KOSZT_ZWYKLEPOLE
             ho = halfObstacles.HalfObstacles(screen)
@@ -229,81 +226,68 @@ class Witcher():
 
             if actions:
                 # Move the Witcher along the A* route
-                self.move_bfs(actions,monsters)
+                self.move_bfs(actions)
 
             print("A_star:", actions)
         else:
             print("No monsters to attack.")
 
 
-    def fight_monsters(witcher, monsters, kill, screen): #dodaj konkretnego monstera ! 
-        for m in monsters:
-            if witcher.rect.colliderect(m.rect):
+    def fight_monsters(witcher, monsters, field, kill, spawn):
+        for monster in monsters:
+            if witcher.rect.colliderect(monster.rect):
             # Collision detected, remove the monster
-                if witcher.level >= m.level: 
-                    if(witcher.level > m.level + 1):
+                if witcher.level >= monster.level: 
+                    if(witcher.level > monster.level + 1):
                         witcher.oils = MAX_OILS
-                        if(m.susceptibility in witcher.oils):
-                            witcher.oils.remove(m.susceptibility)
+                        if(monster.susceptibility in witcher.oils):
+                            witcher.oils.remove(monster.susceptibility)
                             witcher.health += 10
                         else:
                             witcher.health += 5
                         if witcher.health > MAX_HEALTH:
                             witcher.health = MAX_HEALTH
                     else:
-                        if(m.susceptibility in witcher.oils):
-                            witcher.oils.remove(m.susceptibility)
+                        if(monster.susceptibility in witcher.oils):
+                            witcher.oils.remove(monster.susceptibility)
                         else:
                             witcher.health -= 5 
                         if(witcher.level < 10):
                             witcher.level += 1
 
-                    monsters.remove(m)
+                    monsters.remove(monster)
                     for i in range (random.randint(1,3)):
-                        monster.Monster.spawn_monster(monsters, witcher.level, screen)
+                        field.spawn_monster(spawn)
 
                     if len(monsters) == 6:
-                        spawning = False   
-                    
+                        spawn = False   
 
                     if len(monsters) == 0:
                         kill = False
                         print ("You won. Geralt killed all monsters.")  
-
-                    print("Poziom Geralta: ", witcher.level)
-                    print("Zdrowie Geralta: ", witcher.health)
 
                     #print("Oils: ", witcher.oils)
                     #print("Health:", witcher.health)
-                elif(witcher.level + 2 >= m.level):
-                    if(m.susceptibility in witcher.oils):
+                elif(witcher.level + 2 >= monster.level):
+                    if(monster.susceptibility in witcher.oils):
                         witcher.health -= 10
-                        witcher.oils.remove(m.susceptibility)
+                        witcher.oils.remove(monster.susceptibility)
                     else:
                         witcher.health -= 20
-                    if(witcher.level < 10):
-                        witcher.level += 1
-                    monsters.remove(m)
+
+                    witcher.level += 1
+                    monsters.remove(monster)
                     for i in range (random.randint(1,3)):
-                        monster.Monster.spawn_monster(monsters, witcher.level, screen)
+                        field.spawn_monster(spawn)
                     if len(monsters) == 6:
-                        spawning = False   
+                        spawn = False   
 
                     if len(monsters) == 0:
                         kill = False
                         print ("You won. Geralt killed all monsters.")  
-
-                    print("Poziom Geralta: ", witcher.level)
-                    print("Zdrowie Geralta: ", witcher.health)
 
                     #print("Oils: ", witcher.oils)
                     #print("Health:", witcher.health)
                 else: 
                     run = False
                     print("You lost")
-        
-        
-
-
-
-
