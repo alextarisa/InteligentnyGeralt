@@ -120,7 +120,7 @@ class Witcher():
             self.field.draw(self.screen)
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
-            pygame.time.delay(500)  # 0.5 sekundy
+            pygame.time.delay(100)  # 0.5 sekundy
   
 
     def initiate_bfs(self, x, y): 
@@ -146,13 +146,13 @@ class Witcher():
             closest_monster, distance = valid_monsters[0]
 
             # Set BFS goal to the position of the closest monster
-            bfs_goal_coordinates = closest_monster.monster_coordinates
+            bfs_goal_x, bfs_goal_y = closest_monster.monster_coordinates
 
             # Calculate BFS route to the closest monster
             fringe = deque()
             explored = []
             istate = bfs.State(self.x, self.y, self.direction)      
-            actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, bfs_goal_coordinates)
+            actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, bfs_goal_x, bfs_goal_y)
             if actions:
                 # Move Witcher along the BFS route
                 self.move_bfs(actions)
@@ -164,9 +164,11 @@ class Witcher():
             return None
         
     def initiate_a_star(self, goal_x, goal_y):
+        fringe = []
+        explored = []
         # goal test pozostal w pliku bfs
         istate = a_star.State(self.x, self.y, self.direction)
-        actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
+        actions = a_star.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             self.move_bfs(actions)
         print("A_star:", actions)
@@ -201,7 +203,7 @@ class Witcher():
                 'monster_susceptibility_' + monster.susceptibility: [1]
             })
             # Uncomment this to print the input data, it allows to see what the witcher picks to fight better
-            # print(input_data)
+            #print(input_data)
 
             decision_tree.preprocess_input(input_data,monster.type,data)
             prediction = decision_tree.predict_attack(input_data)
@@ -216,9 +218,11 @@ class Witcher():
             for monster, d in valid_monsters:
                 if monster != target_monster:
                     dangers.append(monster.monster_coordinates)
-
+            print(target_monster)
             # Use A* to find the optimal path to the target monster
-            actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
+            fringe_mon=[]
+            explored_mon=[]
+            actions = a_star.graph_search(fringe_mon,explored_mon,a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
 
             if actions:
                 # Move the Witcher along the A* route
