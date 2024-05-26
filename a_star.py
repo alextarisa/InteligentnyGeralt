@@ -1,12 +1,12 @@
-from constants import GSIZE_H, GSIZE_W, BFS_GOAL_X, BFS_GOAL_Y, KOSZT_RZEKA, KOSZT_ZWYKLEPOLE, KOSZT_KRZAKI
+from constants import GSIZE_H, GSIZE_W, KOSZT_RZEKA, KOSZT_ZWYKLEPOLE, KOSZT_KRZAKI
 import heapq
 import halfObstacles
+
 class State:
     def __init__(self, x, y, direction):
         self.x = x
         self.y = y
         self.direction = direction
-
 
 class Node:
     def __init__(self, x, y, direction, action, parent, path_cost):
@@ -23,13 +23,6 @@ class Node:
     def __lt__(self, other):
         return self.path_cost < other.path_cost
 
-
-class Obstacle_bfs:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-
 def move_forward(state):
     x, y = state.x, state.y
     if state.direction == 'up':
@@ -42,20 +35,17 @@ def move_forward(state):
         x += 1
     return x, y
 
-
 def turn_left(state):
     directions = ['up', 'left', 'down', 'right']
     current_index = directions.index(state.direction)
     new_index = (current_index + 1) % 4
     return directions[new_index]
 
-
 def turn_right(state):
     directions = ['up', 'left', 'down', 'right']
     current_index = directions.index(state.direction)
     new_index = (current_index - 1)
     return directions[new_index]
-
 
 def build_action_sequence(node):
     actions = []
@@ -64,7 +54,6 @@ def build_action_sequence(node):
         node = node.parent
     actions.reverse()
     return actions
-
 
 def succ(state, obstacles):
     next_states = []
@@ -99,10 +88,6 @@ def koszt_sciezki(x,y):
             return KOSZT_KRZAKI
     return KOSZT_ZWYKLEPOLE
 
-
-
-
-
 def can_move(state, obstacles_positions):
     # czy nowy stan nie wychodzi poza plansze
     if not (0 <= state.x < GSIZE_W and 0 <= state.y < GSIZE_H):
@@ -116,8 +101,7 @@ def can_move(state, obstacles_positions):
 
     return True
 
-
-def graph_search(istate, obstacles):
+def graph_search(istate, obstacles, goal_x, goal_y):
     fringe = []
     explored = []
     node = Node(istate.x, istate.y, istate.direction, None, None, 0)
@@ -125,27 +109,26 @@ def graph_search(istate, obstacles):
     while fringe:
         z, elem = heapq.heappop(fringe)
 
-        if goal_test(elem.x, elem.y):
+        if goal_test(elem.x, elem.y, goal_x, goal_y):
             return build_action_sequence(elem)
 
         explored.append(elem)
 
         for action, state in succ(State(elem.x, elem.y, elem.direction), obstacles):
-            x = Node(state.x, state.y, state.direction, action, elem, elem.path_cost+koszt_sciezki(state.x, state.y))
+            x = Node(state.x, state.y, state.direction, action, elem, elem.path_cost + koszt_sciezki(state.x, state.y))
             x.parent = elem
             x.action = action
-            p = x.path_cost+(abs(state.x - BFS_GOAL_X)+abs(state.y - BFS_GOAL_Y))
+            p = x.path_cost + (abs(state.x - goal_x) + abs(state.y - goal_y))
 
-
-            if (x not in i for i in fringe ) and state not in explored:  # dziala bo Node zawiera zmienione __eq__
+            if (x not in [i[1] for i in fringe]) and state not in explored:  # dziala bo Node zawiera zmienione __eq__
                 heapq.heappush(fringe, (p, x))
-            elif (x in  i for i in fringe):
+            elif x in [i[1] for i in fringe]:
                 if Piorytet2(fringe, x) > p:
-                    fringe.remove((Piorytet2(fringe, x), x))
+                    fringe = [i for i in fringe if i[1] != x]
                     heapq.heappush(fringe, (p, x))
 
-
     return False
+
 def Piorytet2(h, el):
     for i in h:
         x, y = i
@@ -153,37 +136,5 @@ def Piorytet2(h, el):
             return x
     return False
 
-def goal_test(x, y):
-    return x == BFS_GOAL_X and y == BFS_GOAL_Y
-
-#h = PriorityQueue()
-#h.put((1, 'a'))
-#h.put((2, 'b'))
-#h.put((3, 'c'))
-#h.put((4, 'd'))
-#h.put((5, 'e'))
-#
-#def Piorytet(h, el):
-#    hcopy = PriorityQueue(copy.deepcopy(h))
-#    while hcopy:
-#        x,y = hcopy.get()
-#        if y==el:
-#            return x
-#    return False
-#q = []
-#
-#
-#print(q)
-#for x,y in q:
-#    print(y)
-#
-#print(Piorytet2(q, 'b'))
-#
-#
-#node = Node(0, 2, None, None, None, 0)
-#node2 = Node(1, 0, None, None, None, koszt_sciezki(0,1))
-#print(node.path_cost)
-#
-#heapq.heappush(q, (node.path_cost, node))
-#heapq.heappush(q, (node2.path_cost, node2))
-#print(q)
+def goal_test(x, y, goal_x, goal_y):
+    return x == goal_x and y == goal_y

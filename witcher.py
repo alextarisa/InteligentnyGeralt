@@ -1,19 +1,30 @@
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+import os
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+import tensorflow as tf
+import cv2
+import numpy as np
+from tensorflow.keras.models import load_model
 import pygame
+import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, BFS_GOAL_X, BFS_GOAL_Y
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
 import bfs
 import a_star
 from collections import deque
 import halfObstacles
-
-
-
+import pandas as pd
+import random
+from enemy import Enemy
 
 class Witcher():
     def __init__(self, screen, field, obstacles_coordinates):
         super(Witcher, self).__init__()
         self.obstacles_coordinates = obstacles_coordinates
         self.screen = screen
+        self.model = load_model(os.path.join('model', 'human_or_bear_model.h5'))
         self.field = field
         self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
         self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
@@ -131,9 +142,36 @@ class Witcher():
             self.move_bfs(actions)
         print("A_star:", actions)
 
+    def initiate_NN(self, enemies):
+        for enemy in enemies[:]:  # Copy the list to avoid modification during iteration
+            # Get the enemy's coordinates
+            goal_x, goal_y = enemy.enemy_coordinates
 
+            # Initialize the starting state
+            istate = a_star.State(self.x, self.y, self.direction)
 
+            # Perform the A* search to get actions
+            actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
 
+            if actions:
+                self.move_bfs(actions)
+                print(f"Moved to enemy {enemy.name} at {enemy.enemy_coordinates}")
+                
+                # Load and preprocess the enemy image
+                img_path = os.path.join("NN_test", f"{enemy.name}.png")
+                img = cv2.imread(img_path)
+                resize = tf.image.resize(img, (256, 256))
+                yhat = self.model.predict(np.expand_dims(resize / 255.0, 0))
 
+                if yhat > 0.5: 
+                    print('Predicted class is Human')
+                    print('Stay safe my friend.')
+                else:
+                    print('Predicted class is a Bear')
+                    print('Bear has been killed.')
+                    enemies.remove(enemy)
+                
+
+        print("All entities have been approached.")
 
 

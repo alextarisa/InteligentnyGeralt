@@ -3,7 +3,7 @@ from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-
+from enemy import Enemy
 
 
 RUNNING = True
@@ -11,7 +11,8 @@ RUNNING = True
 pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-field = Field(screen)
+enemies = [Enemy("jaskier", (0,5), screen), Enemy("bear1", (20,2), screen), Enemy("emhyr", (27,5), screen), Enemy("bear2", (25,14), screen)]
+field = Field(screen, enemies)
 obstacles = field.obstacles.obstacles_coordinates #+ field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
 #obstaclesA = field.obstacles.obstacles_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
 #halfObstacelsA = field.halfObstacles
@@ -31,6 +32,8 @@ while RUNNING:
                 witcher.initiate_bfs()
             elif event.key == pygame.K_a: # A = A*
                 witcher.initiate_a_star()
+            elif event.key == pygame.K_n: # N = NN
+                witcher.initiate_NN(enemies)
     
     
     field.draw(screen)
