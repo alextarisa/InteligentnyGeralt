@@ -1,9 +1,10 @@
 import pygame
-from constants import SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
+import random
+from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
 from halfObstacles import HalfObstacles
+from monster import Monster, MAX_MONSTERS
 from witcher import Witcher
-from monster import Monster
 
 class Field():
     def __init__(self, screen):
@@ -12,10 +13,14 @@ class Field():
         self.screen = screen
         self.obstacles = Obstacle(screen)
         self.halfObstacles = HalfObstacles(screen)
+        self.monsters = [Monster("bear", 1, "beast",(0,5), "olej_vs_bestia", screen),
+            Monster("wolf", 2, "beast",(20,2), "olej_vs_bestia", screen),
+            Monster("boar", 3, "beast", (16,11), "olej_vs_bestia", screen),
+            ]
         self.witcher = Witcher(screen, self, self.obstacles.obstacles_coordinates)
     
 
-    def draw(self, screen, monsters):
+    def draw(self, screen):
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         # Rysuj cel bfsa
@@ -26,7 +31,7 @@ class Field():
         self.halfObstacles.draw_halfObstacles_bush()
 
 
-        for monster in monsters:
+        for monster in self.monsters:
             monster.draw_monster()
 
         
@@ -38,7 +43,28 @@ class Field():
         for y in range(0, SCREEN_HEIGHT, SQUARE_SIDE):
             pygame.draw.line(screen, BLACK, (0, y), (SCREEN_WIDTH, y), 2)
 
-    
+    def spawn_monster(self, spawn):
+        if len(self.monsters) < 6 and spawn:
+            # Determine the level of the new monster based on the witcher's level
+            if all(monster.level > self.witcher.level for monster in self.monsters):
+                level = random.randint(1, self.witcher.level)
+            else:
+                level = random.randint(1, self.witcher.level + 2)
+
+            # Generate random coordinates for the new monster
+            coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+            # Ensure the new monster does not spawn on an obstacle
+            while coordinates in self.obstacles.obstacles_coordinates or any(monster.monster_coordinates == coordinates for monster in self.monsters):
+                coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+
+            # Randomly select a monster type from the list
+            selected_monster_type = random.choice(Monster.monster_types(level, coordinates, self.screen))
+
+            # Create a new monster instance with the selected type, level, and coordinates
+            new_monster = Monster(selected_monster_type.name, level, selected_monster_type.type, coordinates, selected_monster_type.susceptibility, self.screen)
+
+            # Add the new monster to the list of monsters
+            self.monsters.append(new_monster)
                 
             
             
