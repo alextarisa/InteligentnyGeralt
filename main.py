@@ -11,7 +11,7 @@ RUNNING = True
 pygame.init()
 pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-enemies = [Enemy("jaskier", (0,5), screen), Enemy("bear1", (20,2), screen), Enemy("emhyr", (27,5), screen), Enemy("bear2", (25,14), screen)]
+enemies = [Enemy("jaskier", (0,5), screen), Enemy("bear3", (5,1), screen), Enemy("dudu", (6,13), screen) , Enemy("bear2", (25,14), screen), Enemy("emhyr", (27,5), screen)]
 field = Field(screen, enemies)
 obstacles = field.obstacles.obstacles_coordinates #+ field.halfObstacles.halfObstacles_river_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
 #obstaclesA = field.obstacles.obstacles_coordinates # bfs nie moze przechodzic przez przeszkody i przez rzeke
