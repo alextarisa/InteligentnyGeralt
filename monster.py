@@ -6,9 +6,6 @@ from oil import Oil
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import random
 
-MAX_MONSTERS = 6
-global spawning
-spawning = True
 
 class Monster(Oil):
     def __init__(self, name, level, monster_type, coordinates, susceptibility, screen):
@@ -48,29 +45,24 @@ class Monster(Oil):
                 ]
     
     def spawn_monster(monsters, witcher_level, screen):
-        global spawning
-        if len(monsters) < 6 and spawning:
-            # Determine the level of the new monster based on the witcher's level
-            if all(monster.level > witcher_level for monster in monsters):
-                level = random.randint(1, witcher_level)
-            else:
-                level = random.randint(1, witcher_level + 2)
-
-            # Generate random coordinates for the new monster
-            coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
-            # Ensure the new monster does not spawn on an obstacle
-            while coordinates in Obstacle(screen).obstacles_coordinates or any(monster.monster_coordinates == coordinates for monster in monsters):
-                coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
-
-            # Randomly select a monster type from the list
-            selected_monster_type = random.choice(Monster.monster_types(level, coordinates, screen))
-
-            # Create a new monster instance with the selected type, level, and coordinates
-            new_monster = Monster(selected_monster_type.name, level, selected_monster_type.type, coordinates, selected_monster_type.susceptibility, screen)
-
-            # Add the new monster to the list of monsters
-            monsters.append(new_monster)
-
+        # Determine the level of the new monster based on the witcher's level
+        if all(monster.level > witcher_level for monster in monsters):
+            level = random.randint(1, witcher_level)
         else:
-            spawning = False
+            level = random.randint(1, witcher_level + 2)
+
+        # Generate random coordinates for the new monster
+        coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+        # Ensure the new monster does not spawn on an obstacle
+        while coordinates in Obstacle(screen).obstacles_coordinates or any(monster.monster_coordinates == coordinates for monster in monsters):
+            coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+
+        # Randomly select a monster type from the list
+        selected_monster_type = random.choice(Monster.monster_types(level, coordinates, screen))
+
+        # Create a new monster instance with the selected type, level, and coordinates
+        new_monster = Monster(selected_monster_type.name, level, selected_monster_type.type, coordinates, selected_monster_type.susceptibility, screen)
+
+        # Add the new monster to the list of monsters
+        monsters.append(new_monster)
 
