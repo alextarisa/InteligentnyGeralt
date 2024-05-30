@@ -120,48 +120,19 @@ class Witcher():
             self.field.draw(self.screen, monsters)
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
-            pygame.time.delay(500)  # 0.5 sekundy
+            pygame.time.delay(100)  # 0.5 sekundy
   
 
-    def initiate_bfs(self, x, y): 
+    def initiate_bfs(self, goal_x, goal_y): 
         # goal test pozostal w pliku bfs      
         fringe = deque()
         explored = []
         istate = bfs.State(self.x, self.y, self.direction)      
-        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, x, y)
+        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             self.move_bfs(actions)
         print("BFS:", actions)
 
-    
-    def find_closest_monster(self, monsters):
-        # Filter monsters by level and calculate distances
-        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters if monster.level <= self.level + 2]
-
-        # Sort by distance
-        valid_monsters.sort(key=lambda x: x[1])
-
-        if valid_monsters:
-            # Get the closest monster
-            closest_monster, distance = valid_monsters[0]
-
-            # Set BFS goal to the position of the closest monster
-            bfs_goal_coordinates = closest_monster.monster_coordinates
-
-            # Calculate BFS route to the closest monster
-            fringe = deque()
-            explored = []
-            istate = bfs.State(self.x, self.y, self.direction)      
-            actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, bfs_goal_coordinates)
-            if actions:
-                # Move Witcher along the BFS route
-                self.move_bfs(actions)
-
-            return closest_monster
-
-        else:
-            print("No valid monsters found.")
-            return None
         
     def initiate_a_star(self, goal_x, goal_y):
         # goal test pozostal w pliku bfs
@@ -170,6 +141,7 @@ class Witcher():
         if actions:
             self.move_bfs(actions)
         print("A_star:", actions)
+
 
     def a_star_monsters(self, monsters, screen):
         data = pd.read_csv('witcher_data.csv')
@@ -222,12 +194,12 @@ class Witcher():
 
             # Use A* to find the optimal path to the target monster
             actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
-
+            print("A_star:", actions)
+           
             if actions:
                 # Move the Witcher along the A* route
                 self.move_bfs(actions,monsters)
-
-            print("A_star:", actions)
+            
         else:
             print("No monsters to attack.")
 

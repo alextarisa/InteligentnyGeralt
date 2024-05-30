@@ -117,7 +117,7 @@ def can_move(state, obstacles_positions):
     return True
 
 
-def graph_search(istate, obstacles,goal_x,goal_y):
+def graph_search(istate, obstacles, goal_x, goal_y):
     fringe = []
     explored = []
     node = Node(istate.x, istate.y, istate.direction, None, None, 0)
@@ -137,15 +137,17 @@ def graph_search(istate, obstacles,goal_x,goal_y):
             p = x.path_cost+(abs(state.x - BFS_GOAL_X)+abs(state.y - BFS_GOAL_Y))
 
 
-            if (x not in i for i in fringe ) and state not in explored:  # dziala bo Node zawiera zmienione __eq__
+            if not any(state in i for i in fringe ) and state not in explored:  # dziala bo Node zawiera zmienione __eq__
                 heapq.heappush(fringe, (p, x))
-            elif (x in  i for i in fringe):
+
+            elif any(state in i for i in fringe):
                 if Piorytet2(fringe, x) > p:
                     fringe.remove((Piorytet2(fringe, x), x))
                     heapq.heappush(fringe, (p, x))
 
 
     return False
+
 def Piorytet2(h, el):
     for i in h:
         x, y = i
@@ -156,34 +158,8 @@ def Piorytet2(h, el):
 def goal_test(x, y, goal_x, goal_y):
     return x == goal_x and y == goal_y
 
-#h = PriorityQueue()
-#h.put((1, 'a'))
-#h.put((2, 'b'))
-#h.put((3, 'c'))
-#h.put((4, 'd'))
-#h.put((5, 'e'))
-#
-#def Piorytet(h, el):
-#    hcopy = PriorityQueue(copy.deepcopy(h))
-#    while hcopy:
-#        x,y = hcopy.get()
-#        if y==el:
-#            return x
-#    return False
-#q = []
-#
-#
-#print(q)
-#for x,y in q:
-#    print(y)
-#
-#print(Piorytet2(q, 'b'))
-#
-#
-#node = Node(0, 2, None, None, None, 0)
-#node2 = Node(1, 0, None, None, None, koszt_sciezki(0,1))
-#print(node.path_cost)
-#
-#heapq.heappush(q, (node.path_cost, node))
-#heapq.heappush(q, (node2.path_cost, node2))
-#print(q)
+
+
+
+
+
