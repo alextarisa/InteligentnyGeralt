@@ -131,7 +131,7 @@ class Witcher():
                     exit()
 
 
-            pygame.time.delay(10) # szybkosc ruchu wiedzmina
+            pygame.time.delay(150) # szybkosc ruchu wiedzmina
   
 
     def initiate_bfs(self, goal_x, goal_y, monsters):      
@@ -216,7 +216,7 @@ class Witcher():
             else:
                 print("A_star: No path found")
         else:
-            print("Drzewo mowi stop")
+            print("Drzewo decyzyjne nie znajduje przeciwnika do ataku")
 
 
     def fight_monsters(self, monsters, kill, screen, spawning_monsters): #dodaj konkretnego monstera ! 
@@ -260,6 +260,7 @@ class Witcher():
                 if spawning_monsters[0]:
                     for i in range (random.randint(1,3)):            
                         monster.Monster.spawn_monster(monsters, self.level, screen)
+
                 if len(monsters) >= MAX_MONSTERS:
                     spawning_monsters[0] = False 
                 elif len(monsters) == 0:
