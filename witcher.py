@@ -117,7 +117,7 @@ class Witcher():
             self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
             self.x = new_x
             self.y = new_y
-            self.field.draw(self.screen)
+            self.field.draw(self.screen, monsters)
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
             
@@ -147,7 +147,7 @@ class Witcher():
         
     def initiate_a_star(self, goal_x, goal_y, monsters):
         istate = a_star.State(self.x, self.y, self.direction)
-        actions = a_star.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
+        actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             print("A_star:", actions)
             self.move_bfs(actions, monsters)
@@ -167,6 +167,9 @@ class Witcher():
 
         target_monster = None  # Initialize target monster variable
 
+        #for monster, distance in valid_monsters:
+         #   target_monster = monster
+
         for monster, distance in valid_monsters:
             cost = KOSZT_ZWYKLEPOLE
             ho = halfObstacles.HalfObstacles(screen)
@@ -184,7 +187,7 @@ class Witcher():
                 'monster_susceptibility_' + monster.susceptibility: [1]
             })
             # Uncomment this to print the input data, it allows to see what the witcher picks to fight better
-            #print(input_data)
+            # print(input_data)
 
             decision_tree.preprocess_input(input_data,monster.type,data)
             prediction = decision_tree.predict_attack(input_data)
@@ -199,7 +202,7 @@ class Witcher():
             for monster, d in valid_monsters:
                 if monster != target_monster:
                     dangers.append(monster.monster_coordinates)
-            #print(target_monster)
+
             # Use A* to find the optimal path to the target monster
             actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
             #print("A_star:", actions)

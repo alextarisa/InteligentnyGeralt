@@ -2,6 +2,7 @@ import pygame
 from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
+from monster import Monster
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, BFS_GOAL_X, BFS_GOAL_Y 
 
 

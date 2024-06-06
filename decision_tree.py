@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score
@@ -20,13 +21,25 @@ target = data['fight_yes']
 data.drop(['fight_yes', 'fight_no'], axis=1, inplace=True)
 
 # Split the data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(data, target, test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(data, target, test_size=0.1, random_state=42)
+
+# Define sample weights based on the importance of 'witcher_level' and 'monster_level'
+sample_weights = np.ones(len(X_train))  # Start with equal weights for all samples
+witcher_level_weight = 2
+monster_level_weight = 2
+
+# Update weights for 'witcher_level' and 'monster_level' columns
+witcher_level_index = X_train.columns.get_loc('witcher_level')
+monster_level_index = X_train.columns.get_loc('monster_level')
+
+sample_weights[X_train['witcher_level'] == 1] *= witcher_level_weight
+sample_weights[X_train['monster_level'] == 1] *= monster_level_weight
 
 # Initialize the decision tree classifier
 clf = DecisionTreeClassifier()
 
 # Train the classifier on the training data
-clf.fit(X_train, y_train)
+clf.fit(X_train, y_train, sample_weight=sample_weights)
 
 # Make predictions on the testing data
 y_pred = clf.predict(X_test)

@@ -7,9 +7,6 @@ class State:
         self.y = y
         self.direction = direction
 
-        def __eq__(self, other):  # zmieniamy porownywanie z identyfikatorow na wartosci obiektow
-            return self.x == other.x and self.y == other.y and self.direction == other.direction
-
 
 class Node:
     def __init__(self, x, y, direction, action, parent, path_cost):
@@ -81,7 +78,7 @@ def succ(state, obstacles):
 
     return next_states
 
-def koszt_wejscia_na_pole(x, y):
+def koszt_sciezki(x,y):
     halfObstacles_river_coordinates = [
         (18,0),(18,1),(18,2),(16,3),(17,3),(18,3),(15,4),(16,4),(17,4),(15,5),(16,5),(14,6),(15,6),(14,7),(15,7),
         (14,8),(15,8),(15,9),(16,9),(17,9),(16,13),(17,13),(18,13),(15,14),(16,14),(17,14),(14,15),(15,15),(16,15),(14,16),(15,16),(16,16)
@@ -119,11 +116,6 @@ def can_move(state, obstacles_positions):
 
     return True
 
-def koszt_sciezki(parent, x, y):
-    if parent.x == x and parent.y == y:
-        return parent.path_cost #+ 1 #Koszt obrotu
-    else:
-        return parent.path_cost+koszt_wejscia_na_pole(x, y)
 
 def graph_search(istate, obstacles, goal_x, goal_y):
     fringe = []
@@ -131,23 +123,18 @@ def graph_search(istate, obstacles, goal_x, goal_y):
     node = Node(istate.x, istate.y, istate.direction, None, None, 0)
     heapq.heappush(fringe, (node.path_cost, node))
     while fringe:
-        #print(heapq.heappop(fringe))
         z, elem = heapq.heappop(fringe)
-        #print(z, elem)
 
         if goal_test(elem.x, elem.y,goal_x,goal_y):
-            #print(len(ile_podmian), "Koszt: ", elem.path_cost)
-
             return build_action_sequence(elem)
 
         explored.append(elem)
-        #print(explored)
 
         for action, state in succ(State(elem.x, elem.y, elem.direction), obstacles):
-
-            x = Node(state.x, state.y, state.direction, action, elem, koszt_sciezki(elem, state.x, state.y))
-            p = x.path_cost+(abs(state.x - goal_x)+abs(state.y - goal_y))
-            #print(p, state.x, state.y, state.direction)
+            x = Node(state.x, state.y, state.direction, action, elem, elem.path_cost+koszt_sciezki(state.x, state.y))
+            x.parent = elem
+            x.action = action
+            p = x.path_cost+(abs(state.x - BFS_GOAL_X)+abs(state.y - BFS_GOAL_Y))
 
 
             if not any(state in i for i in fringe ) and state not in explored:  # dziala bo Node zawiera zmienione __eq__

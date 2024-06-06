@@ -1,7 +1,10 @@
 import pygame
 import os
+from halfObstacles import HalfObstacles
+from obstacles import Obstacle
 from oil import Oil
-from constants import SQUARE_SIDE
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
+import random
 
 
 class Monster(Oil):
@@ -15,6 +18,17 @@ class Monster(Oil):
         self.monster_image = pygame.image.load(os.path.join("Img", "Monsters", f"{name}.png")).convert_alpha()
         self.monster_image = pygame.transform.scale(self.monster_image, (SQUARE_SIDE,SQUARE_SIDE))
         self.rect = self.monster_image.get_rect(topleft=(self.monster_coordinates[0] * SQUARE_SIDE, self.monster_coordinates[1] * SQUARE_SIDE))
+        self.obstacles = Obstacle(screen)
+        self.halfObstacles = HalfObstacles(screen)
+        
+
+    def listof_monsters(screen):
+        return [Monster("bear", 1, "beast",(0,5), "olej_vs_bestia", screen),
+            Monster("wolf", 2, "beast",(20,2), "olej_vs_bestia", screen),
+            Monster("boar", 3, "beast", (16,11), "olej_vs_bestia", screen),
+            ]
+        
+        
 
     def draw_monster(self):
         self.screen.blit(self.monster_image, self.rect)
