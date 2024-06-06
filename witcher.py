@@ -1,8 +1,8 @@
 import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE
-from monster import MAX_MONSTERS
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE, MAX_MONSTERS
+import monster
 import bfs
 import a_star
 from collections import deque
@@ -11,7 +11,7 @@ import halfObstacles
 import pandas as pd
 import decision_tree
 import random
-
+from pygame.locals import QUIT, K_ESCAPE
 
 
 class Witcher():
@@ -91,7 +91,7 @@ class Witcher():
         return True
 
 
-    def move_bfs(self, actions):
+    def move_bfs(self, actions, monsters):
         self.direction_index = self.directions.index(self.direction)
         for action in actions:
             new_x = self.x
@@ -120,58 +120,39 @@ class Witcher():
             self.field.draw(self.screen)
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
-            pygame.time.delay(100)  # 0.5 sekundy
+            
+            # okno gry nie zawiesza sie
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    exit()
+                elif event.type == pygame.KEYDOWN and event.key == K_ESCAPE:
+                    pygame.quit()
+                    exit()
+
+
+            pygame.time.delay(150) # szybkosc ruchu wiedzmina
   
 
-    def initiate_bfs(self, x, y): 
-        # goal test pozostal w pliku bfs      
+    def initiate_bfs(self, goal_x, goal_y, monsters):      
         fringe = deque()
         explored = []
         istate = bfs.State(self.x, self.y, self.direction)      
-        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, x, y)
+        actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
-            self.move_bfs(actions)
-        print("BFS:", actions)
-
-    
-    def find_closest_monster(self, monsters):
-        # Filter monsters by level and calculate distances
-        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters if monster.level <= self.level + 2]
-
-        # Sort by distance
-        valid_monsters.sort(key=lambda x: x[1])
-
-        if valid_monsters:
-            # Get the closest monster
-            closest_monster, distance = valid_monsters[0]
-
-            # Set BFS goal to the position of the closest monster
-            bfs_goal_x, bfs_goal_y = closest_monster.monster_coordinates
-
-            # Calculate BFS route to the closest monster
-            fringe = deque()
-            explored = []
-            istate = bfs.State(self.x, self.y, self.direction)      
-            actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, bfs_goal_x, bfs_goal_y)
-            if actions:
-                # Move Witcher along the BFS route
-                self.move_bfs(actions)
-
-            return closest_monster
-
-        else:
-            print("No valid monsters found.")
-            return None
+            print("BFS:", actions)
+            self.move_bfs(actions, monsters)
         
-    def initiate_a_star(self, goal_x, goal_y):
-        fringe = []
-        explored = []
-        # goal test pozostal w pliku bfs
+
+        
+    def initiate_a_star(self, goal_x, goal_y, monsters):
         istate = a_star.State(self.x, self.y, self.direction)
         actions = a_star.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
-            self.move_bfs(actions)
-        print("A_star:", actions)
+            print("A_star:", actions)
+            self.move_bfs(actions, monsters)
+        
+
 
     def a_star_monsters(self, monsters, screen):
         data = pd.read_csv('witcher_data.csv')
@@ -220,74 +201,70 @@ class Witcher():
                     dangers.append(monster.monster_coordinates)
             #print(target_monster)
             # Use A* to find the optimal path to the target monster
-            fringe_mon=[]
-            explored_mon=[]
-            actions = a_star.graph_search(fringe_mon,explored_mon,a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
+            actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), dangers + self.obstacles_coordinates, target_monster.monster_coordinates[0], target_monster.monster_coordinates[1])
+            #print("A_star:", actions)
 
             if actions:
                 # Move the Witcher along the A* route
-                self.move_bfs(actions)
-
-            print("A_star:", actions)
+                print("Poziom Geralta: ", self.level)
+                print("Zdrowie Geralta: ", self.health)
+                print(f"Nastepny przeciwnik: {target_monster.type}{target_monster.monster_coordinates}, lvl: {target_monster.level}\n")
+                self.move_bfs(actions,monsters)
+            else:
+                print("A_star: No path found")
         else:
-            print("No monsters to attack.")
+            print("Drzewo decyzyjne nie znajduje przeciwnika do ataku")
 
 
-    def fight_monsters(witcher, monsters, field, kill, spawn):
-        for monster in monsters:
-            if witcher.rect.colliderect(monster.rect):
+    def fight_monsters(self, monsters, kill, screen, spawning_monsters): #dodaj konkretnego monstera ! 
+        for m in monsters:
+            if self.rect.colliderect(m.rect):
             # Collision detected, remove the monster
-                if witcher.level >= monster.level: 
-                    if(witcher.level > monster.level + 1):
-                        witcher.oils = MAX_OILS
-                        if(monster.susceptibility in witcher.oils):
-                            witcher.oils.remove(monster.susceptibility)
-                            witcher.health += 10
+                if self.level >= m.level: 
+                    if(self.level > m.level + 1):
+                        self.oils = MAX_OILS
+                        if(m.susceptibility in self.oils):
+                            self.oils.remove(m.susceptibility)
+                            self.health += 10
                         else:
-                            witcher.health += 5
-                        if witcher.health > MAX_HEALTH:
-                            witcher.health = MAX_HEALTH
+                            self.health += 5
+                        if self.health > MAX_HEALTH:
+                            self.health = MAX_HEALTH
                     else:
-                        if(monster.susceptibility in witcher.oils):
-                            witcher.oils.remove(monster.susceptibility)
+                        if(m.susceptibility in self.oils):
+                            self.oils.remove(m.susceptibility)
                         else:
-                            witcher.health -= 5 
-                        if(witcher.level < 10):
-                            witcher.level += 1
+                            self.health -= 5
+                        if(self.level < 10):
+                            self.level += 1
 
-                    monsters.remove(monster)
-                    for i in range (random.randint(1,3)):
-                        field.spawn_monster(spawn)
+                    monsters.remove(m)
 
-                    if len(monsters) == 6:
-                        spawn = False   
-
-                    if len(monsters) == 0:
-                        kill = False
-                        print ("You won. Geralt killed all monsters.")  
-
-                    #print("Oils: ", witcher.oils)
-                    #print("Health:", witcher.health)
-                elif(witcher.level + 2 >= monster.level):
-                    if(monster.susceptibility in witcher.oils):
-                        witcher.health -= 10
-                        witcher.oils.remove(monster.susceptibility)
+                elif(self.level + 2 >= m.level):
+                    if(m.susceptibility in self.oils):
+                        self.health -= 10
+                        self.oils.remove(m.susceptibility)
                     else:
-                        witcher.health -= 20
-
-                    witcher.level += 1
-                    monsters.remove(monster)
-                    for i in range (random.randint(1,3)):
-                        field.spawn_monster(spawn)
-                    if len(monsters) == 6:
-                        spawn = False   
-
-                    if len(monsters) == 0:
-                        kill = False
-                        print ("You won. Geralt killed all monsters.")  
-
-                    #print("Oils: ", witcher.oils)
-                    #print("Health:", witcher.health)
+                        self.health -= 20
+                    if(self.level < 10):
+                        self.level += 1
+                    monsters.remove(m)
+                                       
                 else: 
-                    run = False
-                    print("You lost")
+                    print("You died")
+                    kill[0] = False
+
+                if spawning_monsters[0]:
+                    for i in range (random.randint(1,3)):            
+                        monster.Monster.spawn_monster(monsters, self.level, screen)
+
+                if len(monsters) >= MAX_MONSTERS:
+                    spawning_monsters[0] = False 
+                elif len(monsters) == 0:
+                    kill[0] = False
+                    print ("\nYou won. Geralt killed all monsters.")                
+        
+
+
+
+

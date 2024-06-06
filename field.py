@@ -3,8 +3,8 @@ import random
 from constants import GSIZE_H, GSIZE_W, SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
 from halfObstacles import HalfObstacles
-from monster import Monster, MAX_MONSTERS
 from witcher import Witcher
+from monster import Monster
 
 class Field():
     def __init__(self, screen):
@@ -13,10 +13,6 @@ class Field():
         self.screen = screen
         self.obstacles = Obstacle(screen)
         self.halfObstacles = HalfObstacles(screen)
-        self.monsters = [Monster("bear", 1, "beast",(0,5), "olej_vs_bestia", screen),
-            Monster("wolf", 2, "beast",(20,2), "olej_vs_bestia", screen),
-            Monster("boar", 3, "beast", (16,11), "olej_vs_bestia", screen),
-            ]
         self.witcher = Witcher(screen, self, self.obstacles.obstacles_coordinates)
     
 
