@@ -12,6 +12,7 @@ import pandas as pd
 import decision_tree
 import random
 from pygame.locals import QUIT, K_ESCAPE
+from prediction import Prediction
 
 
 class Witcher():
@@ -214,7 +215,6 @@ class Witcher():
                 # Move the Witcher along the A* route
                 print("Poziom Geralta: ", self.level)
                 print("Zdrowie Geralta: ", self.health)
-                print(f"Nastepny przeciwnik: {target_monster.type}{target_monster.monster_coordinates}, lvl: {target_monster.level}\n")
                 self.move_bfs(actions,monsters, killing)
             else:
                 print("A_star: No path found")
@@ -225,7 +225,10 @@ class Witcher():
     def fight_monsters(self, monsters, kill, screen, spawning_monsters): #dodaj konkretnego monstera ! 
         for m in monsters:
             if self.rect.colliderect(m.rect):
-            # Collision detected, remove the monster
+            # Collision detected, predict monster class and remove the monster
+                predictor = Prediction()
+                predicted_class = predictor.predict(f'NN_test/{m.name}.png')
+                print(f"Predicted class is {predicted_class}")
                 if self.level >= m.level: 
                     if(self.level > m.level + 1):
                         self.oils = MAX_OILS
