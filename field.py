@@ -37,11 +37,3 @@ class Field():
             pygame.draw.line(screen, BLACK, (x, 0), (x, SCREEN_HEIGHT), 2)
         for y in range(0, SCREEN_HEIGHT, SQUARE_SIDE):
             pygame.draw.line(screen, BLACK, (0, y), (SCREEN_WIDTH, y), 2)
-
-    
-                
-            
-            
-            
-
-            
