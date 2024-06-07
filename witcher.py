@@ -91,7 +91,7 @@ class Witcher():
         return True
 
 
-    def move_bfs(self, actions, monsters):
+    def move_bfs(self, actions, monsters, running):
         self.direction_index = self.directions.index(self.direction)
         for action in actions:
             new_x = self.x
@@ -126,10 +126,13 @@ class Witcher():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     exit()
-                elif event.type == pygame.KEYDOWN and event.key == K_ESCAPE:
-                    pygame.quit()
-                    exit()
-
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == K_ESCAPE:
+                        pygame.quit()
+                        exit()
+                    if event.key == pygame.K_SPACE: # spacja = przerwanie ruchu
+                        running[0] = False
+                        return
 
             pygame.time.delay(150) # szybkosc ruchu wiedzmina
   
@@ -141,7 +144,7 @@ class Witcher():
         actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             print("BFS:", actions)
-            self.move_bfs(actions, monsters)
+            self.move_bfs(actions, monsters, [True])
         
 
         
@@ -150,11 +153,11 @@ class Witcher():
         actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             print("A_star:", actions)
-            self.move_bfs(actions, monsters)
+            self.move_bfs(actions, monsters, [True])
         
 
 
-    def a_star_monsters(self, monsters, screen):
+    def a_star_monsters(self, monsters, screen, killing):
         data = pd.read_csv('witcher_data.csv')
 
             # Drop the 'oils' column
@@ -212,7 +215,7 @@ class Witcher():
                 print("Poziom Geralta: ", self.level)
                 print("Zdrowie Geralta: ", self.health)
                 print(f"Nastepny przeciwnik: {target_monster.type}{target_monster.monster_coordinates}, lvl: {target_monster.level}\n")
-                self.move_bfs(actions,monsters)
+                self.move_bfs(actions,monsters, killing)
             else:
                 print("A_star: No path found")
         else:
