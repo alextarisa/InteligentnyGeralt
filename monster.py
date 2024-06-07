@@ -15,7 +15,8 @@ class Monster(Oil):
         self.level = level
         self.type = monster_type
         self.monster_coordinates = coordinates
-        self.monster_image = pygame.image.load(os.path.join("Img", "Monsters", f"{name}.png")).convert_alpha()
+        #self.monster_image = pygame.image.load(os.path.join("Img", "Monsters", f"{name}.png")).convert_alpha()
+        self.monster_image = pygame.image.load(os.path.join("NN_test", f"{name}.png")).convert_alpha()
         self.monster_image = pygame.transform.scale(self.monster_image, (SQUARE_SIDE,SQUARE_SIDE))
         self.rect = self.monster_image.get_rect(topleft=(self.monster_coordinates[0] * SQUARE_SIDE, self.monster_coordinates[1] * SQUARE_SIDE))
         self.obstacles = Obstacle(screen)
@@ -23,25 +24,24 @@ class Monster(Oil):
         
 
     def listof_monsters(screen):
-        return [Monster("bear", 1, "beast",(0,5), "olej_vs_bestia", screen),
-            Monster("wolf", 2, "beast",(20,2), "olej_vs_bestia", screen),
-            Monster("boar", 3, "beast", (16,11), "olej_vs_bestia", screen),
+        return [Monster("bear1", 1, "beast",(0,5), "olej_vs_bestia", screen),
+            Monster("wolf1", 2, "beast",(20,2), "olej_vs_bestia", screen),
+            Monster("gryf1", 3, "hybrid", (16,11), "olej_vs_hybryda", screen),
             ]
         
-        
-
     def draw_monster(self):
         self.screen.blit(self.monster_image, self.rect)
-
+    
     def monster_types(level, monster_coordinates,screen):
-        return [Monster("boar", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
-                Monster("bear", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
-                Monster("wolf", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
-                Monster("cursed", level, "cursed", monster_coordinates, "olej_vs_przeklety", screen),
-                Monster("forktail", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),
-                Monster("basilisk", level, "draconid", monster_coordinates, "olej_vs_drakonid", screen),
-                Monster("siren", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
-                Monster("succubus", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+        return [Monster("bear1", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("bear2", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("bear3", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("gryf1", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+                Monster("gryf2", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+                Monster("gryf3", level, "hybrid", monster_coordinates, "olej_vs_hybryda", screen),
+                Monster("wolf1", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("wolf2", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
+                Monster("wolf3", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
                 ]
     
     def spawn_monster(monsters, witcher_level, screen):
