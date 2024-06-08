@@ -42,7 +42,7 @@ while RUNNING:
                 RUNNING = False
                   
     if killing[0]:
-        closest_monster = witcher.a_star_monsters(monsters, screen, killing)
+        closest_monster = witcher.a_star_monsters(monsters, npcs, screen, killing)
     witcher.fight_monsters(monsters, npcs, killing, screen, spawning_monsters)
 
 

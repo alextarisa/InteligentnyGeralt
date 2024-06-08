@@ -47,9 +47,9 @@ class Monster(Oil):
     def spawn_monster(monsters, witcher_level, screen):
         # Determine the level of the new monster based on the witcher's level
         if all(monster.level > witcher_level for monster in monsters):
-            level = random.randint(1, witcher_level)
+            level = random.randint(1, witcher_level+1)
         else:
-            level = random.randint(1, witcher_level + 2)
+            level = random.randint(2, witcher_level + 4)
 
         # Generate random coordinates for the new monster
         coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
