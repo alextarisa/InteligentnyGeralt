@@ -1,353 +1,451 @@
 witcher_health,witcher_level,oils,field_cost,SLC,monster_class,monster_level,monster_susceptibility,fight
-50,3,"['olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_przeklety']",1,5,vampire,8,olej_vs_wampir,no
-70,1,"['olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_magiczny']",5,27,specter,10,olej_vs_upior,no
-60,5,"['olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_trupojad']",10,2,insectoid,11,olej_vs_insektoid,no
-50,4,"['olej_vs_bestia', 'olej_vs_insektoid']",10,15,draconid,11,olej_vs_drakonid,no
-70,9,"['olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_insektoid']",10,33,beast,8,olej_vs_bestia,yes
-20,10,"['olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_ogrowaty']",1,6,vampire,2,olej_vs_wampir,yes
-55,8,"['olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_ogrowaty']",5,44,vampire,12,olej_vs_wampir,no
-40,10,[],5,32,beast,4,olej_vs_bestia,yes
-80,5,"['olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_ogrowaty']",5,14,vampire,5,olej_vs_wampir,yes
-35,9,"['olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_drakonid']",5,27,beast,10,olej_vs_bestia,no
-10,10,"['olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_insektoid']",10,23,beast,12,olej_vs_bestia,no
-15,1,"['olej_vs_bestia', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_wampir']",1,7,specter,5,olej_vs_upior,no
-25,3,"['olej_vs_trupojad', 'olej_vs_relikt']",10,47,relict,2,olej_vs_relikt,yes
-80,5,"['olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_hybryda']",1,39,insectoid,10,olej_vs_insektoid,no
-20,4,"['olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_trupojad']",5,22,beast,5,olej_vs_bestia,no
-20,8,"['olej_vs_upior', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_insektoid']",1,49,relict,2,olej_vs_relikt,yes
-60,5,"['olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_wampir']",5,4,element,1,olej_vs_magiczny,yes
-15,9,"['olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_bestia']",5,29,beast,8,olej_vs_bestia,no
-25,2,"['olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_drakonid']",10,34,hybrid,9,olej_vs_hybryda,no
-30,8,[],5,49,cursed,5,olej_vs_przeklety,yes
-65,4,"['olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_upior']",5,19,cursed,11,olej_vs_przeklety,no
-90,3,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_trupojad']",5,24,specter,11,olej_vs_upior,no
-10,6,"['olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_ogrowaty']",10,19,insectoid,3,olej_vs_insektoid,yes
-80,5,"['olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_hybryda']",5,37,ogroid,4,olej_vs_ogrowaty,yes
-50,10,[],5,49,specter,1,olej_vs_upior,yes
-45,10,"['olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_ogrowaty']",5,40,cursed,7,olej_vs_przeklety,yes
-85,2,"['olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_upior']",10,19,ogroid,9,olej_vs_ogrowaty,no
-55,7,"['olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_relikt']",10,26,specter,2,olej_vs_upior,yes
-70,1,"['olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_bestia']",5,11,hybrid,1,olej_vs_hybryda,yes
-100,10,"['olej_vs_relikt', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_wampir']",1,37,element,10,olej_vs_magiczny,yes
-5,10,"['olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_relikt']",5,11,vampire,5,olej_vs_wampir,yes
-80,8,"['olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_upior']",1,36,insectoid,5,olej_vs_insektoid,yes
-55,3,"['olej_vs_bestia', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_insektoid']",10,9,vampire,2,olej_vs_wampir,yes
-40,10,"['olej_vs_hybryda', 'olej_vs_drakonid']",1,30,ogroid,11,olej_vs_ogrowaty,no
-25,2,"['olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_bestia']",1,5,insectoid,10,olej_vs_insektoid,no
-75,2,"['olej_vs_magiczny', 'olej_vs_ogrowaty']",1,4,insectoid,6,olej_vs_insektoid,no
-20,1,"['olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_magiczny']",1,6,necrophage,2,olej_vs_trupojad,no
-60,5,"['olej_vs_wampir', 'olej_vs_trupojad']",1,32,element,12,olej_vs_magiczny,no
-90,7,"['olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_relikt']",5,49,vampire,11,olej_vs_wampir,no
-75,8,"['olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_bestia']",5,26,insectoid,1,olej_vs_insektoid,yes
-35,4,"['olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_relikt']",5,49,necrophage,12,olej_vs_trupojad,no
-15,6,"['olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_wampir']",1,37,vampire,3,olej_vs_wampir,yes
-95,7,[],10,22,insectoid,2,olej_vs_insektoid,yes
-55,4,"['olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_trupojad']",5,8,beast,10,olej_vs_bestia,no
-95,7,"['olej_vs_bestia', 'olej_vs_trupojad']",1,24,cursed,9,olej_vs_przeklety,yes
-80,9,"['olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny']",5,24,ogroid,4,olej_vs_ogrowaty,yes
-95,7,"['olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_ogrowaty']",5,1,cursed,10,olej_vs_przeklety,no
-70,3,"['olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_bestia']",10,9,necrophage,12,olej_vs_trupojad,no
-45,6,"['olej_vs_hybryda', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_insektoid']",1,35,specter,3,olej_vs_upior,yes
-90,9,['olej_vs_hybryda'],10,10,necrophage,10,olej_vs_trupojad,yes
-90,5,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_trupojad']",1,6,ogroid,7,olej_vs_ogrowaty,yes
-75,2,"['olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_przeklety']",1,15,beast,5,olej_vs_bestia,no
-85,7,"['olej_vs_bestia', 'olej_vs_wampir']",5,22,vampire,4,olej_vs_wampir,yes
-100,7,"['olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_upior']",1,30,vampire,9,olej_vs_wampir,yes
-90,2,"['olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_upior']",10,49,hybrid,4,olej_vs_hybryda,no
-55,6,"['olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_trupojad', 'olej_vs_insektoid']",5,19,cursed,8,olej_vs_przeklety,no
-85,6,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_bestia']",1,9,element,6,olej_vs_magiczny,yes
-95,6,"['olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_bestia']",10,39,necrophage,1,olej_vs_trupojad,yes
-85,4,"['olej_vs_wampir', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_trupojad']",1,24,specter,10,olej_vs_upior,no
-85,9,"['olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_relikt']",1,27,beast,2,olej_vs_bestia,yes
-95,10,"['olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_bestia']",5,18,cursed,4,olej_vs_przeklety,yes
-95,9,"['olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_trupojad']",5,11,hybrid,8,olej_vs_hybryda,yes
-85,10,[],1,38,hybrid,1,olej_vs_hybryda,yes
-90,2,[],5,32,hybrid,6,olej_vs_hybryda,no
-100,1,"['olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_wampir']",1,15,draconid,6,olej_vs_drakonid,no
-10,8,"['olej_vs_magiczny', 'olej_vs_trupojad']",1,3,element,1,olej_vs_magiczny,yes
-50,2,"['olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_relikt']",1,14,necrophage,3,olej_vs_trupojad,no
-5,7,"['olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_trupojad']",10,32,beast,5,olej_vs_bestia,yes
-65,6,"['olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_hybryda']",1,6,cursed,4,olej_vs_przeklety,yes
-50,10,"['olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_drakonid']",10,46,element,4,olej_vs_magiczny,yes
-95,3,"['olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_relikt']",5,42,draconid,2,olej_vs_drakonid,yes
-45,9,[],1,48,draconid,3,olej_vs_drakonid,yes
-50,4,"['olej_vs_bestia', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_drakonid']",10,31,insectoid,12,olej_vs_insektoid,no
-10,1,"['olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_ogrowaty']",10,25,beast,8,olej_vs_bestia,no
-65,10,"['olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_wampir']",1,40,vampire,1,olej_vs_wampir,yes
-95,5,"['olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_hybryda']",1,3,relict,11,olej_vs_relikt,no
-50,9,"['olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_trupojad']",10,38,hybrid,8,olej_vs_hybryda,yes
-50,7,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_hybryda']",5,49,insectoid,3,olej_vs_insektoid,yes
-5,9,"['olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_upior']",10,31,vampire,10,olej_vs_wampir,no
-80,5,"['olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_przeklety']",5,43,draconid,2,olej_vs_drakonid,yes
-90,10,"['olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_bestia']",5,36,necrophage,7,olej_vs_trupojad,yes
-80,4,[],10,45,cursed,8,olej_vs_przeklety,no
-50,1,"['olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_magiczny']",5,27,cursed,4,olej_vs_przeklety,no
-20,9,"['olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_drakonid']",10,9,relict,8,olej_vs_relikt,no
-100,6,"['olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_wampir']",5,25,hybrid,12,olej_vs_hybryda,no
-5,6,"['olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_przeklety']",5,2,beast,11,olej_vs_bestia,no
-100,7,"['olej_vs_wampir', 'olej_vs_upior', 'olej_vs_przeklety']",10,8,element,3,olej_vs_magiczny,yes
-40,6,"['olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_ogrowaty']",10,40,specter,7,olej_vs_upior,yes
-100,8,[],1,27,draconid,9,olej_vs_drakonid,yes
-40,8,"['olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_upior']",5,12,element,6,olej_vs_magiczny,yes
-50,7,"['olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_upior']",10,9,necrophage,9,olej_vs_trupojad,yes
-30,9,"['olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_upior']",10,37,relict,4,olej_vs_relikt,yes
-50,2,"['olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_relikt']",10,21,beast,2,olej_vs_bestia,yes
-60,8,"['olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_magiczny']",5,5,necrophage,4,olej_vs_trupojad,yes
-30,8,"['olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_drakonid']",1,17,specter,11,olej_vs_upior,no
-20,5,"['olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_relikt']",1,2,relict,8,olej_vs_relikt,no
-85,8,"['olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_przeklety']",1,42,cursed,11,olej_vs_przeklety,no
-60,3,"['olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_ogrowaty']",5,48,ogroid,10,olej_vs_ogrowaty,no
-65,4,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_wampir']",5,48,necrophage,9,olej_vs_trupojad,no
-55,7,"['olej_vs_upior', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_hybryda']",1,42,insectoid,4,olej_vs_insektoid,yes
-55,6,"['olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_wampir']",1,10,vampire,12,olej_vs_wampir,no
-55,8,"['olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_drakonid']",10,17,necrophage,7,olej_vs_trupojad,yes
-25,1,"['olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_insektoid']",5,25,necrophage,10,olej_vs_trupojad,no
-15,4,"['olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_trupojad']",10,29,element,12,olej_vs_magiczny,no
-10,6,[],5,36,element,4,olej_vs_magiczny,yes
-35,10,"['olej_vs_trupojad', 'olej_vs_insektoid']",5,41,beast,8,olej_vs_bestia,yes
-50,2,"['olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_magiczny']",5,45,necrophage,8,olej_vs_trupojad,no
-90,4,[],1,43,vampire,5,olej_vs_wampir,yes
-35,4,"['olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_trupojad']",1,33,element,3,olej_vs_magiczny,yes
-10,9,"['olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_relikt']",1,4,specter,8,olej_vs_upior,yes
-50,2,"['olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_upior']",1,1,specter,4,olej_vs_upior,yes
-60,7,"['olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_magiczny']",5,38,beast,10,olej_vs_bestia,no
-30,2,"['olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_drakonid']",5,43,relict,7,olej_vs_relikt,no
-20,7,"['olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_relikt']",5,39,draconid,10,olej_vs_drakonid,no
-95,5,"['olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_drakonid']",1,10,necrophage,9,olej_vs_trupojad,no
-10,3,[],1,10,insectoid,9,olej_vs_insektoid,no
-5,9,"['olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_magiczny']",10,16,specter,5,olej_vs_upior,yes
-25,1,"['olej_vs_upior', 'olej_vs_ogrowaty']",5,49,cursed,2,olej_vs_przeklety,no
-10,5,"['olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_wampir']",10,24,vampire,4,olej_vs_wampir,yes
-95,4,"['olej_vs_przeklety', 'olej_vs_relikt']",10,31,specter,8,olej_vs_upior,no
-50,5,['olej_vs_magiczny'],1,1,specter,11,olej_vs_upior,no
-45,5,"['olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_hybryda']",10,27,vampire,2,olej_vs_wampir,yes
-45,2,"['olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_insektoid']",10,18,cursed,4,olej_vs_przeklety,yes
-10,6,"['olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_drakonid']",1,47,cursed,9,olej_vs_przeklety,no
-85,1,"['olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_ogrowaty']",5,40,cursed,4,olej_vs_przeklety,no
-75,9,"['olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_magiczny', 'olej_vs_ogrowaty']",1,12,beast,4,olej_vs_bestia,yes
-25,8,"['olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_insektoid']",1,41,draconid,6,olej_vs_drakonid,yes
-10,6,[],1,33,ogroid,10,olej_vs_ogrowaty,no
-95,1,['olej_vs_upior'],1,35,relict,11,olej_vs_relikt,no
-5,9,[],10,22,specter,12,olej_vs_upior,no
-35,8,"['olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_hybryda']",10,44,necrophage,12,olej_vs_trupojad,no
-10,2,"['olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_wampir']",5,39,necrophage,4,olej_vs_trupojad,no
-80,1,['olej_vs_drakonid'],10,37,beast,8,olej_vs_bestia,no
-80,6,"['olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_magiczny']",10,33,ogroid,9,olej_vs_ogrowaty,no
-80,7,"['olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_upior']",10,15,element,2,olej_vs_magiczny,yes
-15,10,"['olej_vs_insektoid', 'olej_vs_bestia']",1,36,specter,8,olej_vs_upior,yes
-50,2,['olej_vs_hybryda'],1,48,hybrid,10,olej_vs_hybryda,no
-20,7,"['olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_upior']",10,34,vampire,1,olej_vs_wampir,yes
-90,2,"['olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_bestia']",10,1,relict,7,olej_vs_relikt,no
-85,1,"['olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_bestia']",1,15,necrophage,8,olej_vs_trupojad,no
-70,2,"['olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_insektoid']",10,35,draconid,2,olej_vs_drakonid,yes
-95,6,"['olej_vs_wampir', 'olej_vs_ogrowaty']",1,30,insectoid,11,olej_vs_insektoid,no
-80,2,"['olej_vs_wampir', 'olej_vs_magiczny']",10,34,necrophage,5,olej_vs_trupojad,no
-10,6,"['olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_upior']",10,32,hybrid,3,olej_vs_hybryda,yes
-100,1,"['olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_wampir']",10,38,insectoid,2,olej_vs_insektoid,yes
-20,6,"['olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_drakonid']",5,44,cursed,4,olej_vs_przeklety,yes
-80,10,[],5,11,cursed,8,olej_vs_przeklety,yes
-15,2,"['olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_magiczny']",1,23,relict,6,olej_vs_relikt,no
-55,6,['olej_vs_ogrowaty'],10,5,necrophage,10,olej_vs_trupojad,no
-45,7,"['olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_upior']",1,31,beast,5,olej_vs_bestia,yes
-80,2,['olej_vs_upior'],1,30,specter,9,olej_vs_upior,no
-45,2,"['olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_hybryda']",1,43,draconid,9,olej_vs_drakonid,no
-100,2,"['olej_vs_bestia', 'olej_vs_relikt']",10,5,insectoid,3,olej_vs_insektoid,yes
-25,9,"['olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_wampir']",5,47,insectoid,12,olej_vs_insektoid,no
-30,4,"['olej_vs_wampir', 'olej_vs_magiczny']",1,16,necrophage,5,olej_vs_trupojad,no
-55,1,['olej_vs_trupojad'],5,21,hybrid,2,olej_vs_hybryda,yes
-45,5,"['olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_upior']",1,4,insectoid,8,olej_vs_insektoid,no
-75,4,"['olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_hybryda']",10,32,vampire,5,olej_vs_wampir,yes
-95,6,"['olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_drakonid']",10,10,necrophage,9,olej_vs_trupojad,no
-5,2,"['olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_przeklety']",5,33,cursed,5,olej_vs_przeklety,no
-80,7,"['olej_vs_upior', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_drakonid']",10,21,element,10,olej_vs_magiczny,no
-25,1,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_bestia']",10,51,relict,11,olej_vs_relikt,no
-75,6,"['olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_przeklety']",10,12,necrophage,2,olej_vs_trupojad,yes
-80,5,"['olej_vs_bestia', 'olej_vs_relikt']",10,22,necrophage,10,olej_vs_trupojad,no
-95,8,"['olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_hybryda']",1,36,relict,3,olej_vs_relikt,yes
-90,8,"['olej_vs_hybryda', 'olej_vs_magiczny']",1,15,ogroid,1,olej_vs_ogrowaty,yes
-15,9,['olej_vs_przeklety'],1,33,specter,11,olej_vs_upior,no
-30,7,"['olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_upior']",10,35,specter,11,olej_vs_upior,no
-15,2,['olej_vs_wampir'],10,31,ogroid,5,olej_vs_ogrowaty,no
-70,9,"['olej_vs_bestia', 'olej_vs_ogrowaty']",1,37,relict,2,olej_vs_relikt,yes
-90,3,"['olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_drakonid']",10,20,specter,3,olej_vs_upior,yes
-70,10,"['olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_ogrowaty']",1,26,necrophage,2,olej_vs_trupojad,yes
-45,7,"['olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_relikt']",5,44,hybrid,6,olej_vs_hybryda,yes
-25,2,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_bestia']",5,35,draconid,9,olej_vs_drakonid,no
-55,1,"['olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_drakonid']",1,35,element,9,olej_vs_magiczny,no
-35,2,"['olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_relikt']",1,16,insectoid,9,olej_vs_insektoid,no
-60,1,"['olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_magiczny']",10,21,vampire,12,olej_vs_wampir,no
-15,1,"['olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_magiczny']",5,40,beast,12,olej_vs_bestia,no
-10,2,[],10,12,beast,1,olej_vs_bestia,yes
-40,7,"['olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_przeklety']",10,22,ogroid,8,olej_vs_ogrowaty,yes
-70,7,"['olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_ogrowaty']",5,33,draconid,8,olej_vs_drakonid,yes
-5,4,"['olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_insektoid']",10,51,hybrid,1,olej_vs_hybryda,yes
-5,8,"['olej_vs_upior', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_ogrowaty']",1,39,element,3,olej_vs_magiczny,yes
-40,5,"['olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_ogrowaty']",10,32,hybrid,10,olej_vs_hybryda,no
-5,2,['olej_vs_insektoid'],10,15,necrophage,7,olej_vs_trupojad,no
-55,9,"['olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_hybryda']",10,10,cursed,12,olej_vs_przeklety,no
-45,5,"['olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_relikt']",1,38,necrophage,1,olej_vs_trupojad,yes
-35,5,"['olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_magiczny']",1,10,insectoid,2,olej_vs_insektoid,yes
-75,6,"['olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_przeklety']",5,1,cursed,9,olej_vs_przeklety,no
-45,2,"['olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_upior']",10,41,hybrid,6,olej_vs_hybryda,no
-25,3,"['olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_drakonid']",10,13,vampire,8,olej_vs_wampir,no
-90,6,"['olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_przeklety']",10,32,hybrid,3,olej_vs_hybryda,yes
-55,3,"['olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_trupojad']",5,48,relict,2,olej_vs_relikt,yes
-85,1,"['olej_vs_relikt', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_wampir']",5,44,necrophage,12,olej_vs_trupojad,no
-55,1,"['olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_insektoid', 'olej_vs_przeklety']",1,36,insectoid,2,olej_vs_insektoid,yes
-75,8,"['olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_upior']",5,14,insectoid,1,olej_vs_insektoid,yes
-5,7,"['olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_relikt']",1,24,insectoid,7,olej_vs_insektoid,yes
-100,10,"['olej_vs_przeklety', 'olej_vs_ogrowaty']",5,25,beast,11,olej_vs_bestia,yes
-20,5,"['olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_hybryda']",5,19,vampire,7,olej_vs_wampir,no
-90,2,"['olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny']",5,15,relict,8,olej_vs_relikt,no
-55,9,"['olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_upior']",1,4,vampire,12,olej_vs_wampir,no
-45,5,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_bestia']",10,41,beast,5,olej_vs_bestia,yes
-80,8,['olej_vs_relikt'],10,39,relict,8,olej_vs_relikt,yes
-80,8,"['olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_relikt']",5,17,vampire,6,olej_vs_wampir,yes
-50,1,"['olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_upior']",1,11,necrophage,4,olej_vs_trupojad,no
-100,2,"['olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_drakonid']",10,44,relict,12,olej_vs_relikt,no
-45,5,"['olej_vs_bestia', 'olej_vs_upior', 'olej_vs_hybryda']",5,49,beast,7,olej_vs_bestia,yes
-65,4,"['olej_vs_drakonid', 'olej_vs_relikt']",10,37,insectoid,4,olej_vs_insektoid,yes
-85,10,"['olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_ogrowaty']",10,28,draconid,2,olej_vs_drakonid,yes
-85,2,"['olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_wampir']",10,36,cursed,6,olej_vs_przeklety,no
-30,10,"['olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_magiczny']",10,29,element,9,olej_vs_magiczny,yes
-60,10,"['olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_bestia']",5,37,necrophage,4,olej_vs_trupojad,yes
-75,9,"['olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_hybryda']",1,11,ogroid,7,olej_vs_ogrowaty,yes
-85,3,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_trupojad']",5,13,necrophage,10,olej_vs_trupojad,no
-80,1,"['olej_vs_insektoid', 'olej_vs_ogrowaty']",1,42,beast,11,olej_vs_bestia,no
-45,5,['olej_vs_przeklety'],1,11,vampire,6,olej_vs_wampir,no
-20,9,"['olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_bestia']",10,22,element,6,olej_vs_magiczny,yes
-25,5,"['olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_insektoid']",10,25,cursed,2,olej_vs_przeklety,yes
-30,8,"['olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_ogrowaty']",5,41,element,9,olej_vs_magiczny,no
-35,1,"['olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_upior']",5,11,vampire,11,olej_vs_wampir,no
-35,7,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_relikt']",5,24,beast,5,olej_vs_bestia,yes
-85,6,"['olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_magiczny']",10,34,necrophage,8,olej_vs_trupojad,yes
-90,7,"['olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_ogrowaty']",1,43,beast,8,olej_vs_bestia,yes
-5,8,"['olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_hybryda']",5,13,insectoid,9,olej_vs_insektoid,no
-15,6,"['olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_hybryda']",10,42,specter,12,olej_vs_upior,no
-55,10,"['olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_relikt']",10,5,insectoid,8,olej_vs_insektoid,yes
-10,3,"['olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_hybryda']",1,43,vampire,12,olej_vs_wampir,no
-65,1,"['olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_drakonid']",1,25,vampire,6,olej_vs_wampir,no
-75,8,"['olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_bestia']",1,24,vampire,5,olej_vs_wampir,yes
-55,7,"['olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_przeklety']",5,14,element,11,olej_vs_magiczny,no
-75,7,"['olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_trupojad']",1,3,vampire,6,olej_vs_wampir,yes
-10,4,"['olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_magiczny']",5,40,draconid,6,olej_vs_drakonid,no
-95,2,"['olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_magiczny', 'olej_vs_upior']",10,36,specter,9,olej_vs_upior,no
-85,4,"['olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_magiczny']",1,23,vampire,1,olej_vs_wampir,yes
-20,3,"['olej_vs_trupojad', 'olej_vs_wampir']",1,47,element,10,olej_vs_magiczny,no
-10,7,"['olej_vs_trupojad', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_relikt']",1,29,element,11,olej_vs_magiczny,no
-20,5,"['olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_relikt']",10,46,ogroid,4,olej_vs_ogrowaty,yes
-65,3,"['olej_vs_magiczny', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_wampir']",1,11,hybrid,6,olej_vs_hybryda,no
-25,2,"['olej_vs_upior', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_hybryda']",5,18,element,1,olej_vs_magiczny,yes
-100,6,"['olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_magiczny']",10,43,vampire,12,olej_vs_wampir,no
-60,7,"['olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_insektoid', 'olej_vs_hybryda']",1,17,vampire,4,olej_vs_wampir,yes
-30,9,"['olej_vs_bestia', 'olej_vs_relikt']",1,7,relict,11,olej_vs_relikt,yes
-15,10,"['olej_vs_drakonid', 'olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_magiczny']",1,51,beast,11,olej_vs_bestia,no
-90,9,['olej_vs_wampir'],1,29,draconid,12,olej_vs_drakonid,no
-65,5,"['olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_relikt']",5,16,vampire,2,olej_vs_wampir,yes
-25,3,"['olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_trupojad', 'olej_vs_bestia']",1,34,vampire,12,olej_vs_wampir,no
-35,5,"['olej_vs_bestia', 'olej_vs_relikt']",5,16,element,7,olej_vs_magiczny,yes
-55,7,['olej_vs_wampir'],10,18,vampire,10,olej_vs_wampir,no
-25,2,"['olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_trupojad']",1,50,vampire,7,olej_vs_wampir,no
-25,6,"['olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_upior']",5,14,relict,4,olej_vs_relikt,yes
-30,7,"['olej_vs_ogrowaty', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_relikt']",5,6,draconid,10,olej_vs_drakonid,no
-75,4,"['olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_drakonid']",10,26,ogroid,1,olej_vs_ogrowaty,yes
-30,10,"['olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_trupojad']",10,22,beast,5,olej_vs_bestia,yes
-35,1,"['olej_vs_relikt', 'olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_trupojad']",1,48,insectoid,2,olej_vs_insektoid,no
-40,8,['olej_vs_upior'],1,24,hybrid,7,olej_vs_hybryda,yes
-35,2,"['olej_vs_upior', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_relikt', 'olej_vs_ogrowaty', 'olej_vs_trupojad']",1,7,draconid,2,olej_vs_drakonid,yes
-5,1,"['olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_upior', 'olej_vs_wampir']",10,5,beast,4,olej_vs_bestia,no
-15,4,['olej_vs_upior'],5,28,specter,10,olej_vs_upior,no
-10,4,"['olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_upior']",5,25,element,6,olej_vs_magiczny,no
-80,5,"['olej_vs_magiczny', 'olej_vs_przeklety']",10,25,vampire,12,olej_vs_wampir,no
-60,5,"['olej_vs_drakonid', 'olej_vs_insektoid']",10,5,cursed,5,olej_vs_przeklety,yes
-45,2,"['olej_vs_magiczny', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_trupojad']",1,48,cursed,8,olej_vs_przeklety,no
-40,9,['olej_vs_przeklety'],1,19,draconid,7,olej_vs_drakonid,yes
-35,6,"['olej_vs_hybryda', 'olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_ogrowaty', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_wampir', 'olej_vs_przeklety']",5,7,relict,11,olej_vs_relikt,no
-80,2,['olej_vs_wampir'],1,7,element,12,olej_vs_magiczny,no
-50,10,"['olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_wampir']",5,12,relict,5,olej_vs_relikt,yes
-30,8,"['olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_przeklety']",5,17,vampire,7,olej_vs_wampir,yes
-95,2,"['olej_vs_trupojad', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_wampir', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_relikt']",1,2,insectoid,11,olej_vs_insektoid,no
-75,3,"['olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_trupojad', 'olej_vs_insektoid', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_przeklety']",5,51,vampire,6,olej_vs_wampir,no
-40,9,"['olej_vs_upior', 'olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_hybryda', 'olej_vs_relikt', 'olej_vs_przeklety']",5,20,hybrid,3,olej_vs_hybryda,yes
-25,2,"['olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_bestia', 'olej_vs_upior', 'olej_vs_trupojad', 'olej_vs_przeklety']",1,20,hybrid,2,olej_vs_hybryda,yes
-60,3,"['olej_vs_przeklety', 'olej_vs_magiczny', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_relikt']",5,3,hybrid,5,olej_vs_hybryda,yes
-50,3,"['olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_upior', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_trupojad']",5,30,cursed,6,olej_vs_przeklety,no
-80,4,"['olej_vs_wampir', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_insektoid', 'olej_vs_trupojad']",5,22,specter,5,olej_vs_upior,yes
-65,3,"['olej_vs_trupojad', 'olej_vs_upior', 'olej_vs_przeklety', 'olej_vs_hybryda', 'olej_vs_magiczny', 'olej_vs_relikt', 'olej_vs_drakonid', 'olej_vs_insektoid', 'olej_vs_bestia']",1,12,necrophage,4,olej_vs_trupojad,yes
-90,2,"['olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_insektoid', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_relikt']",1,14,beast,10,olej_vs_bestia,no
-5,8,"['olej_vs_bestia', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_upior']",10,44,relict,5,olej_vs_relikt,yes
-100,8,['olej_vs_ogrowaty'],1,43,relict,5,olej_vs_relikt,yes
-100,8,"['olej_vs_drakonid', 'olej_vs_trupojad']",10,48,hybrid,3,olej_vs_hybryda,yes
-70,2,"['olej_vs_bestia', 'olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_magiczny']",10,33,vampire,10,olej_vs_wampir,no
-60,8,"['olej_vs_drakonid', 'olej_vs_ogrowaty', 'olej_vs_wampir', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_hybryda']",1,11,insectoid,2,olej_vs_insektoid,yes
-95,6,"['olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_insektoid', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_relikt']",1,7,specter,7,olej_vs_upior,yes
-90,8,"['olej_vs_bestia', 'olej_vs_trupojad', 'olej_vs_drakonid', 'olej_vs_przeklety', 'olej_vs_wampir', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_relikt', 'olej_vs_magiczny']",1,41,beast,8,olej_vs_bestia,yes
-95,9,[],10,10,draconid,12,olej_vs_drakonid,no
-100,7,"['olej_vs_bestia', 'olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_przeklety', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_upior', 'olej_vs_magiczny']",10,18,vampire,8,olej_vs_wampir,yes
-20,2,"['olej_vs_ogrowaty', 'olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_upior', 'olej_vs_bestia', 'olej_vs_przeklety', 'olej_vs_hybryda']",5,14,hybrid,8,olej_vs_hybryda,no
-55,6,"['olej_vs_drakonid', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_hybryda', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_bestia']",5,39,specter,8,olej_vs_upior,yes
-90,8,"['olej_vs_insektoid', 'olej_vs_przeklety']",10,42,element,2,olej_vs_magiczny,yes
-10,8,"['olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_ogrowaty', 'olej_vs_upior', 'olej_vs_magiczny']",5,19,relict,10,olej_vs_relikt,no
-95,9,"['olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_przeklety']",10,35,cursed,8,olej_vs_przeklety,yes
-50,2,"['olej_vs_wampir', 'olej_vs_hybryda']",5,46,beast,5,olej_vs_bestia,no
-5,6,"['olej_vs_przeklety', 'olej_vs_trupojad', 'olej_vs_insektoid', 'olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_wampir']",1,2,element,1,olej_vs_magiczny,yes
-30,9,"['olej_vs_drakonid', 'olej_vs_magiczny', 'olej_vs_ogrowaty', 'olej_vs_hybryda', 'olej_vs_przeklety', 'olej_vs_upior', 'olej_vs_trupojad', 'olej_vs_relikt', 'olej_vs_bestia']",10,41,necrophage,7,olej_vs_trupojad,yes
-5,5,"['olej_vs_hybryda', 'olej_vs_wampir', 'olej_vs_przeklety', 'olej_vs_ogrowaty', 'olej_vs_insektoid', 'olej_vs_bestia']",5,47,cursed,8,olej_vs_przeklety,no
-15,5,"['olej_vs_drakonid', 'olej_vs_wampir']",1,48,draconid,3,olej_vs_drakonid,yes
-20,5,"['olej_vs_trupojad', 'olej_vs_bestia', 'olej_vs_wampir', 'olej_vs_magiczny']",10,19,draconid,7,olej_vs_drakonid,no
-35,7,"['olej_vs_upior', 'olej_vs_magiczny', 'olej_vs_przeklety', 'olej_vs_drakonid', 'olej_vs_relikt', 'olej_vs_bestia']",1,40,necrophage,12,olej_vs_trupojad,no
-40,8,[],10,25,vampire,5,olej_vs_wampir,yes
-35,5,"['olej_vs_relikt', 'olej_vs_bestia', 'olej_vs_przeklety']",1,17,draconid,6,olej_vs_drakonid,no
-35,10,"['olej_vs_relikt', 'olej_vs_insektoid', 'olej_vs_hybryda', 'olej_vs_bestia', 'olej_vs_przeklety']",5,11,vampire,8,olej_vs_wampir,yes
-
-
-75,6,"['olej_vs_bestia','olej_vs_upior']",10,15,beast,7,olej_vs_bestia,yes
-85,7,"['olej_vs_wampir','olej_vs_insektoid']",5,20,vampire,9,olej_vs_wampir,yes
-90,8,"['olej_vs_magiczny','olej_vs_relikt','olej_vs_przeklety']",1,25,relict,10,olej_vs_relikt,yes
-80,9,"['olej_vs_upior','olej_vs_insektoid','olej_vs_hybryda']",5,30,hybrid,8,olej_vs_upior,yes
-95,5,"['olej_vs_przeklety','olej_vs_drakonid']",10,35,cursed,6,olej_vs_przeklety,yes
-85,4,"['olej_vs_wampir','olej_vs_trupojad','olej_vs_upior']",5,10,vampire,7,olej_vs_wampir,yes
-70,3,"['olej_vs_insektoid','olej_vs_ogrowaty']",10,18,ogroid,5,olej_vs_ogrowaty,yes
-95,2,"['olej_vs_magiczny','olej_vs_upior','olej_vs_relikt']",1,14,relict,3,olej_vs_relikt,yes
-80,7,"['olej_vs_drakonid','olej_vs_hybryda']",10,22,hybrid,6,olej_vs_hybryda,yes
-70,6,"['olej_vs_przeklety','olej_vs_magiczny','olej_vs_insektoid']",5,28,cursed,5,olej_vs_przeklety,yes
-90,9,"['olej_vs_upior','olej_vs_ogrowaty','olej_vs_hybryda']",5,12,hybrid,10,olej_vs_upior,yes
-75,8,"['olej_vs_bestia','olej_vs_drakonid']",10,17,beast,9,olej_vs_bestia,yes
-85,1,"['olej_vs_magiczny','olej_vs_relikt','olej_vs_insektoid']",5,21,relict,2,olej_vs_magiczny,yes
-100,10,"['olej_vs_wampir','olej_vs_drakonid','olej_vs_insektoid']",1,13,vampire,10,olej_vs_wampir,yes
-80,5,"['olej_vs_upior','olej_vs_przeklety']",10,24,cursed,7,olej_vs_upior,yes
-90,4,"['olej_vs_hybryda','olej_vs_trupojad','olej_vs_upior']",5,11,hybrid,8,olej_vs_hybryda,yes
-95,3,"['olej_vs_insektoid','olej_vs_przeklety','olej_vs_relikt']",1,19,relict,4,olej_vs_relikt,yes
-85,6,"['olej_vs_ogrowaty','olej_vs_wampir']",5,27,ogroid,7,olej_vs_ogrowaty,yes
-75,5,"['olej_vs_bestia','olej_vs_drakonid','olej_vs_upior']",10,16,beast,6,olej_vs_bestia,yes
-80,3,"['olej_vs_upior','olej_vs_hybryda','olej_vs_przeklety']",5,29,cursed,4,olej_vs_upior,yes
-90,7,"['olej_vs_insektoid','olej_vs_magiczny']",1,15,insectoid,8,olej_vs_insektoid,yes
-95,9,"['olej_vs_relikt','olej_vs_upior','olej_vs_drakonid']",5,18,relict,10,olej_vs_relikt,yes
-80,2,"['olej_vs_przeklety','olej_vs_hybryda']",10,23,cursed,3,olej_vs_przeklety,yes
-85,8,"['olej_vs_upior','olej_vs_wampir','olej_vs_magiczny']",5,14,vampire,9,olej_vs_wampir,yes
-75,4,"['olej_vs_bestia','olej_vs_relikt','olej_vs_insektoid']",1,20,relict,5,olej_vs_bestia,yes
-80,1,"['olej_vs_upior','olej_vs_magiczny','olej_vs_przeklety']",5,30,cursed,2,olej_vs_upior,yes
-95,6,"['olej_vs_wampir','olej_vs_drakonid','olej_vs_relikt']",10,10,vampire,7,olej_vs_wampir,yes
-85,5,"['olej_vs_upior','olej_vs_hybryda']",5,25,hybrid,6,olej_vs_upior,yes
-75,10,"['olej_vs_bestia','olej_vs_insektoid']",10,21,beast,9,olej_vs_bestia,yes
-90,1,"['olej_vs_magiczny','olej_vs_przeklety']",5,31,cursed,2,olej_vs_magiczny,yes
-85,9,"['olej_vs_upior','olej_vs_relikt','olej_vs_insektoid']",1,16,relict,10,olej_vs_upior,yes
-95,8,"['olej_vs_wampir','olej_vs_hybryda','olej_vs_upior']",5,13,vampire,9,olej_vs_wampir,yes
-80,6,"['olej_vs_upior','olej_vs_przeklety','olej_vs_hybryda']",10,26,cursed,7,olej_vs_upior,yes
-90,2,"['olej_vs_magiczny','olej_vs_relikt','olej_vs_insektoid']",5,32,relict,3,olej_vs_magiczny,yes
-85,10,"['olej_vs_upior','olej_vs_hybryda','olej_vs_insektoid']",10,19,hybrid,9,olej_vs_upior,yes
-75,7,"['olej_vs_bestia','olej_vs_przeklety']",5,33,cursed,8,olej_vs_bestia,yes
-80,4,"['olej_vs_upior','olej_vs_drakonid','olej_vs_magiczny']",10,28,vampire,5,olej_vs_upior,yes
-95,1,"['olej_vs_wampir','olej_vs_relikt']",1,17,relict,2,olej_vs_relikt,yes
-90,6,"['olej_vs_upior','olej_vs_insektoid']",5,22,insectoid,7,olej_vs_upior,yes
-80,8,"['olej_vs_upior','olej_vs_przeklety','olej_vs_wampir']",10,27,cursed,9,olej_vs_upior,yes
-75,9,"['olej_vs_bestia','olej_vs_magiczny','olej_vs_insektoid']",5,34,beast,10,olej_vs_bestia,yes
-90,3,"['olej_vs_upior','olej_vs_relikt']",10,29,relict,4,olej_vs_upior,yes
-85,8,"['olej_vs_wampir','olej_vs_drakonid','olej_vs_przeklety']",5,15,vampire,9,olej_vs_wampir,yes
-95,7,"['olej_vs_insektoid','olej_vs_relikt','olej_vs_upior']",1,18,relict,8,olej_vs_insektoid,yes
-80,10,"['olej_vs_upior','olej_vs_hybryda']",5,23,hybrid,11,olej_vs_upior,yes
-90,5,"['olej_vs_magiczny','olej_vs_przeklety','olej_vs_insektoid']",10,20,cursed,6,olej_vs_magiczny,yes
-85,2,"['olej_vs_upior','olej_vs_relikt','olej_vs_drakonid']",5,35,relict,3,olej_vs_upior,yes
-75,1,"['olej_vs_bestia','olej_vs_insektoid','olej_vs_hybryda']",10,24,beast,2,olej_vs_bestia,yes
-80,9,"['olej_vs_upior','olej_vs_przeklety','olej_vs_magiczny']",5,16,cursed,10,olej_vs_upior,yes
-95,4,"['olej_vs_wampir','olej_vs_drakonid']",1,21,vampire,5,olej_vs_wampir,yes
+91,2,[],5,16,hybrid,3,olej_vs_hybryda,yes
+96,9,[],10,28,hybrid,1,olej_vs_hybryda,yes
+37,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",9,27,beast,8,olej_vs_ogrowaty,no
+45,1,[],7,22,beast,3,olej_vs_drakonid,no
+53,2,[],7,7,beast,14,olej_vs_upior,no
+87,5,[],8,35,hybrid,15,olej_vs_przeklety,no
+20,9,['olej_vs_hybryda'],10,24,beast,12,olej_vs_hybryda,no
+15,4,['olej_vs_hybryda'],4,7,beast,5,olej_vs_trupojad,no
+91,6,[],6,23,hybrid,11,olej_vs_magiczny,yes
+99,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,11,beast,7,olej_vs_magiczny,yes
+91,9,[],6,50,hybrid,4,olej_vs_bestia,yes
+50,7,['olej_vs_bestia'],10,46,hybrid,4,olej_vs_relikt,no
+73,7,"['olej_vs_bestia', 'olej_vs_bestia']",4,48,hybrid,9,olej_vs_magiczny,yes
+84,7,"['olej_vs_bestia', 'olej_vs_bestia']",3,33,hybrid,2,olej_vs_bestia,yes
+24,3,"['olej_vs_bestia', 'olej_vs_hybryda']",10,5,hybrid,7,olej_vs_ogrowaty,no
+69,9,['olej_vs_hybryda'],1,44,beast,11,olej_vs_insektoid,no
+44,6,[],5,28,beast,8,olej_vs_bestia,no
+43,9,[],9,7,beast,14,olej_vs_relikt,no
+74,10,[],3,24,beast,9,olej_vs_insektoid,no
+10,10,['olej_vs_bestia'],2,24,beast,4,olej_vs_bestia,no
+40,10,[],2,47,beast,14,olej_vs_hybryda,no
+78,3,[],8,36,hybrid,5,olej_vs_insektoid,no
+87,7,[],9,49,beast,12,olej_vs_magiczny,no
+61,6,['olej_vs_hybryda'],8,8,beast,4,olej_vs_hybryda,no
+53,1,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,5,beast,4,olej_vs_hybryda,no
+14,6,[],9,16,beast,11,olej_vs_trupojad,no
+37,9,[],10,37,beast,4,olej_vs_trupojad,no
+62,4,[],2,43,hybrid,6,olej_vs_przeklety,no
+62,8,"['olej_vs_bestia', 'olej_vs_hybryda']",2,4,hybrid,12,olej_vs_upior,no
+23,4,[],4,35,hybrid,3,olej_vs_przeklety,no
+33,5,['olej_vs_bestia'],2,29,hybrid,2,olej_vs_bestia,no
+93,9,[],2,49,beast,3,olej_vs_przeklety,yes
+72,8,[],7,4,hybrid,7,olej_vs_bestia,no
+59,5,['olej_vs_bestia'],9,43,hybrid,3,olej_vs_drakonid,no
+47,4,[],10,48,hybrid,1,olej_vs_upior,no
+17,1,"['olej_vs_bestia', 'olej_vs_hybryda']",9,11,hybrid,9,olej_vs_hybryda,no
+33,2,"['olej_vs_bestia', 'olej_vs_hybryda']",7,8,hybrid,10,olej_vs_ogrowaty,no
+15,10,[],7,43,hybrid,6,olej_vs_magiczny,no
+36,6,[],5,26,hybrid,11,olej_vs_relikt,no
+48,8,['olej_vs_hybryda'],2,1,beast,10,olej_vs_ogrowaty,no
+22,2,"['olej_vs_bestia', 'olej_vs_bestia']",6,5,hybrid,6,olej_vs_magiczny,no
+30,8,"['olej_vs_hybryda', 'olej_vs_hybryda']",9,1,hybrid,5,olej_vs_relikt,no
+23,3,['olej_vs_bestia'],2,48,hybrid,3,olej_vs_magiczny,no
+46,10,[],6,14,beast,9,olej_vs_trupojad,no
+42,1,[],7,18,beast,1,olej_vs_upior,no
+26,5,[],8,36,hybrid,9,olej_vs_bestia,no
+24,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",6,38,hybrid,3,olej_vs_przeklety,no
+26,1,['olej_vs_bestia'],1,23,beast,11,olej_vs_drakonid,no
+95,2,['olej_vs_hybryda'],7,40,hybrid,15,olej_vs_drakonid,yes
+30,3,['olej_vs_bestia'],6,27,hybrid,5,olej_vs_wampir,no
+99,2,['olej_vs_hybryda'],8,15,hybrid,14,olej_vs_trupojad,yes
+54,5,[],4,2,hybrid,7,olej_vs_upior,no
+45,2,['olej_vs_bestia'],9,26,beast,6,olej_vs_bestia,no
+24,5,[],10,17,hybrid,2,olej_vs_ogrowaty,no
+65,6,"['olej_vs_hybryda', 'olej_vs_bestia']",9,8,beast,15,olej_vs_ogrowaty,no
+34,5,[],7,1,beast,15,olej_vs_insektoid,no
+97,4,['olej_vs_bestia'],6,40,hybrid,11,olej_vs_hybryda,yes
+48,9,['olej_vs_hybryda'],6,26,beast,9,olej_vs_wampir,no
+34,7,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,40,beast,7,olej_vs_insektoid,no
+10,5,['olej_vs_bestia'],10,39,beast,8,olej_vs_trupojad,no
+66,4,"['olej_vs_bestia', 'olej_vs_hybryda']",3,43,hybrid,5,olej_vs_insektoid,no
+94,10,['olej_vs_bestia'],4,44,beast,4,olej_vs_drakonid,yes
+28,1,[],4,31,hybrid,8,olej_vs_przeklety,no
+90,10,[],7,32,beast,4,olej_vs_wampir,yes
+93,1,[],7,15,beast,13,olej_vs_insektoid,no
+69,1,"['olej_vs_bestia', 'olej_vs_hybryda']",8,9,hybrid,11,olej_vs_insektoid,no
+81,10,['olej_vs_hybryda'],8,40,hybrid,7,olej_vs_insektoid,yes
+67,3,"['olej_vs_hybryda', 'olej_vs_bestia']",4,41,beast,13,olej_vs_insektoid,no
+72,4,['olej_vs_bestia'],5,16,beast,6,olej_vs_upior,yes
+79,2,[],3,15,beast,12,olej_vs_wampir,no
+100,4,[],7,27,hybrid,9,olej_vs_trupojad,yes
+63,1,[],7,25,hybrid,14,olej_vs_ogrowaty,no
+58,8,[],6,20,hybrid,14,olej_vs_przeklety,no
+78,9,"['olej_vs_hybryda', 'olej_vs_bestia']",5,28,beast,1,olej_vs_przeklety,yes
+53,7,"['olej_vs_bestia', 'olej_vs_bestia']",3,40,hybrid,1,olej_vs_przeklety,no
+85,10,"['olej_vs_bestia', 'olej_vs_hybryda']",3,30,beast,1,olej_vs_magiczny,yes
+58,6,[],8,21,hybrid,13,olej_vs_przeklety,no
+45,7,['olej_vs_hybryda'],8,2,hybrid,1,olej_vs_upior,no
+38,2,"['olej_vs_bestia', 'olej_vs_bestia']",4,13,beast,10,olej_vs_wampir,no
+40,3,['olej_vs_hybryda'],10,14,beast,12,olej_vs_magiczny,no
+57,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,50,hybrid,5,olej_vs_hybryda,no
+84,1,['olej_vs_hybryda'],7,26,hybrid,2,olej_vs_ogrowaty,yes
+98,4,[],5,44,beast,13,olej_vs_ogrowaty,yes
+15,6,"['olej_vs_bestia', 'olej_vs_bestia']",9,42,hybrid,1,olej_vs_przeklety,no
+72,2,['olej_vs_hybryda'],8,46,hybrid,7,olej_vs_wampir,yes
+76,5,"['olej_vs_hybryda', 'olej_vs_hybryda']",8,30,hybrid,14,olej_vs_ogrowaty,yes
+44,6,[],2,18,hybrid,4,olej_vs_trupojad,no
+82,10,"['olej_vs_bestia', 'olej_vs_bestia']",6,12,hybrid,4,olej_vs_upior,yes
+43,6,['olej_vs_hybryda'],5,36,beast,9,olej_vs_drakonid,no
+20,4,"['olej_vs_bestia', 'olej_vs_hybryda']",4,45,hybrid,11,olej_vs_trupojad,no
+67,1,[],5,15,hybrid,12,olej_vs_drakonid,no
+49,10,['olej_vs_bestia'],9,23,hybrid,12,olej_vs_insektoid,no
+52,6,"['olej_vs_bestia', 'olej_vs_bestia']",4,8,beast,6,olej_vs_hybryda,no
+78,3,[],4,48,hybrid,5,olej_vs_ogrowaty,yes
+77,10,['olej_vs_hybryda'],4,19,hybrid,6,olej_vs_wampir,yes
+48,1,"['olej_vs_hybryda', 'olej_vs_bestia']",1,36,beast,12,olej_vs_wampir,no
+91,8,[],1,37,beast,8,olej_vs_trupojad,yes
+66,6,[],1,17,beast,2,olej_vs_hybryda,no
+61,8,[],10,41,beast,3,olej_vs_wampir,no
+82,5,[],4,8,beast,13,olej_vs_przeklety,yes
+87,10,"['olej_vs_bestia', 'olej_vs_hybryda']",8,29,beast,14,olej_vs_ogrowaty,yes
+64,5,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,49,beast,11,olej_vs_drakonid,no
+43,2,[],4,12,hybrid,2,olej_vs_wampir,no
+10,7,['olej_vs_hybryda'],8,19,beast,4,olej_vs_magiczny,no
+100,5,"['olej_vs_hybryda', 'olej_vs_bestia']",4,17,hybrid,7,olej_vs_hybryda,yes
+79,4,"['olej_vs_bestia', 'olej_vs_bestia']",3,5,beast,3,olej_vs_magiczny,yes
+86,10,['olej_vs_bestia'],8,45,beast,12,olej_vs_przeklety,yes
+44,9,"['olej_vs_bestia', 'olej_vs_bestia']",1,28,hybrid,10,olej_vs_magiczny,no
+13,2,[],10,38,beast,13,olej_vs_relikt,no
+44,10,[],3,31,beast,11,olej_vs_trupojad,no
+45,3,"['olej_vs_bestia', 'olej_vs_hybryda']",2,31,hybrid,7,olej_vs_upior,no
+51,2,[],6,27,beast,5,olej_vs_relikt,no
+61,9,[],8,6,hybrid,5,olej_vs_upior,no
+24,7,"['olej_vs_hybryda', 'olej_vs_bestia']",9,30,hybrid,1,olej_vs_drakonid,no
+76,6,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,14,beast,9,olej_vs_wampir,yes
+46,8,"['olej_vs_bestia', 'olej_vs_bestia']",10,16,beast,5,olej_vs_insektoid,no
+11,9,['olej_vs_bestia'],2,30,hybrid,11,olej_vs_wampir,no
+73,5,"['olej_vs_hybryda', 'olej_vs_bestia']",8,31,beast,8,olej_vs_insektoid,yes
+28,7,[],10,33,hybrid,14,olej_vs_hybryda,no
+45,7,['olej_vs_hybryda'],9,18,hybrid,5,olej_vs_magiczny,no
+85,10,"['olej_vs_bestia', 'olej_vs_bestia']",9,31,beast,6,olej_vs_insektoid,yes
+79,7,['olej_vs_hybryda'],4,45,beast,10,olej_vs_przeklety,yes
+39,7,[],6,48,beast,12,olej_vs_przeklety,no
+59,3,['olej_vs_hybryda'],3,33,beast,14,olej_vs_hybryda,no
+66,2,"['olej_vs_hybryda', 'olej_vs_bestia']",3,27,beast,2,olej_vs_trupojad,no
+43,6,"['olej_vs_hybryda', 'olej_vs_hybryda']",6,44,beast,7,olej_vs_upior,no
+90,8,"['olej_vs_bestia', 'olej_vs_bestia']",5,15,hybrid,7,olej_vs_hybryda,yes
+91,2,['olej_vs_bestia'],5,2,beast,6,olej_vs_bestia,yes
+47,6,['olej_vs_bestia'],4,34,hybrid,10,olej_vs_relikt,no
+33,3,[],2,40,hybrid,10,olej_vs_relikt,no
+40,8,"['olej_vs_bestia', 'olej_vs_bestia']",5,30,beast,11,olej_vs_bestia,no
+69,5,"['olej_vs_hybryda', 'olej_vs_bestia']",6,38,beast,11,olej_vs_przeklety,no
+98,5,['olej_vs_hybryda'],4,25,hybrid,2,olej_vs_drakonid,yes
+58,10,['olej_vs_hybryda'],5,2,beast,5,olej_vs_bestia,no
+82,1,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,50,beast,10,olej_vs_upior,yes
+38,4,"['olej_vs_bestia', 'olej_vs_hybryda']",3,41,beast,15,olej_vs_relikt,no
+92,1,['olej_vs_hybryda'],1,38,hybrid,12,olej_vs_wampir,yes
+21,5,['olej_vs_hybryda'],3,13,hybrid,13,olej_vs_insektoid,no
+56,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,31,beast,12,olej_vs_upior,no
+24,8,[],3,49,hybrid,14,olej_vs_relikt,no
+96,7,"['olej_vs_bestia', 'olej_vs_hybryda']",1,17,beast,2,olej_vs_trupojad,yes
+57,5,"['olej_vs_bestia', 'olej_vs_hybryda']",6,7,beast,8,olej_vs_bestia,no
+89,9,['olej_vs_hybryda'],4,42,beast,11,olej_vs_trupojad,yes
+99,5,"['olej_vs_bestia', 'olej_vs_bestia']",1,20,beast,2,olej_vs_hybryda,yes
+40,9,[],7,30,hybrid,11,olej_vs_insektoid,no
+63,10,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,32,beast,5,olej_vs_bestia,no
+100,6,[],8,29,hybrid,14,olej_vs_upior,yes
+22,6,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,26,beast,4,olej_vs_hybryda,no
+68,2,"['olej_vs_bestia', 'olej_vs_hybryda']",1,4,beast,4,olej_vs_wampir,no
+82,4,[],9,14,hybrid,14,olej_vs_drakonid,yes
+52,3,"['olej_vs_bestia', 'olej_vs_hybryda']",3,9,hybrid,5,olej_vs_wampir,no
+24,1,[],1,23,beast,10,olej_vs_upior,no
+12,3,['olej_vs_bestia'],7,34,beast,12,olej_vs_hybryda,no
+70,8,['olej_vs_hybryda'],2,29,hybrid,4,olej_vs_ogrowaty,yes
+15,9,['olej_vs_bestia'],1,4,hybrid,14,olej_vs_przeklety,no
+64,2,['olej_vs_hybryda'],8,5,hybrid,6,olej_vs_ogrowaty,no
+28,2,[],5,40,beast,12,olej_vs_upior,no
+58,10,"['olej_vs_bestia', 'olej_vs_hybryda']",7,7,beast,14,olej_vs_relikt,no
+93,9,"['olej_vs_hybryda', 'olej_vs_bestia']",4,27,beast,14,olej_vs_trupojad,yes
+61,7,"['olej_vs_bestia', 'olej_vs_bestia']",5,24,beast,11,olej_vs_trupojad,no
+18,2,[],2,28,beast,12,olej_vs_upior,no
+26,9,[],10,36,hybrid,6,olej_vs_relikt,no
+25,7,['olej_vs_hybryda'],7,47,hybrid,5,olej_vs_ogrowaty,no
+49,6,[],10,33,hybrid,3,olej_vs_relikt,no
+71,4,[],6,36,beast,2,olej_vs_magiczny,no
+83,4,['olej_vs_hybryda'],10,40,beast,1,olej_vs_ogrowaty,yes
+94,5,[],3,18,beast,15,olej_vs_upior,yes
+54,1,[],3,37,beast,2,olej_vs_wampir,no
+91,1,[],9,14,hybrid,7,olej_vs_trupojad,yes
+53,3,['olej_vs_bestia'],6,50,hybrid,15,olej_vs_bestia,no
+29,3,"['olej_vs_bestia', 'olej_vs_bestia']",8,43,hybrid,8,olej_vs_ogrowaty,no
+66,7,['olej_vs_bestia'],9,8,beast,7,olej_vs_hybryda,no
+46,10,['olej_vs_hybryda'],5,3,hybrid,7,olej_vs_ogrowaty,no
+17,1,[],5,14,hybrid,13,olej_vs_magiczny,no
+47,6,[],1,32,beast,3,olej_vs_wampir,no
+58,9,"['olej_vs_bestia', 'olej_vs_hybryda']",6,5,hybrid,14,olej_vs_bestia,no
+65,1,['olej_vs_hybryda'],6,37,beast,10,olej_vs_przeklety,no
+100,7,['olej_vs_bestia'],1,21,hybrid,13,olej_vs_ogrowaty,yes
+68,6,[],7,7,hybrid,7,olej_vs_ogrowaty,no
+61,9,[],7,20,hybrid,4,olej_vs_upior,no
+31,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,50,beast,6,olej_vs_relikt,no
+28,4,[],3,17,hybrid,3,olej_vs_ogrowaty,no
+29,2,[],8,30,hybrid,11,olej_vs_ogrowaty,no
+92,10,['olej_vs_hybryda'],6,10,hybrid,2,olej_vs_trupojad,yes
+66,5,['olej_vs_hybryda'],6,33,hybrid,5,olej_vs_trupojad,no
+67,1,[],6,19,hybrid,11,olej_vs_hybryda,no
+88,10,"['olej_vs_bestia', 'olej_vs_hybryda']",1,29,beast,6,olej_vs_ogrowaty,yes
+70,9,[],1,29,beast,13,olej_vs_upior,no
+20,9,"['olej_vs_bestia', 'olej_vs_bestia']",8,29,hybrid,9,olej_vs_ogrowaty,no
+30,6,['olej_vs_hybryda'],7,27,beast,11,olej_vs_ogrowaty,no
+16,6,[],6,7,hybrid,11,olej_vs_przeklety,no
+46,5,"['olej_vs_hybryda', 'olej_vs_hybryda']",10,10,hybrid,2,olej_vs_ogrowaty,no
+94,3,['olej_vs_bestia'],7,9,beast,5,olej_vs_insektoid,yes
+58,6,[],9,6,beast,9,olej_vs_upior,no
+12,6,['olej_vs_bestia'],4,22,hybrid,4,olej_vs_drakonid,no
+27,3,[],5,7,hybrid,13,olej_vs_insektoid,no
+77,1,"['olej_vs_bestia', 'olej_vs_hybryda']",3,39,beast,3,olej_vs_wampir,yes
+33,10,[],8,3,beast,6,olej_vs_relikt,no
+40,8,"['olej_vs_bestia', 'olej_vs_hybryda']",8,15,beast,4,olej_vs_magiczny,no
+70,4,['olej_vs_hybryda'],10,29,beast,13,olej_vs_magiczny,yes
+58,9,"['olej_vs_bestia', 'olej_vs_bestia']",4,39,beast,14,olej_vs_magiczny,no
+16,8,['olej_vs_hybryda'],2,46,hybrid,14,olej_vs_hybryda,no
+46,2,[],5,29,hybrid,3,olej_vs_przeklety,no
+21,4,['olej_vs_hybryda'],1,27,hybrid,7,olej_vs_insektoid,no
+57,4,['olej_vs_hybryda'],6,15,hybrid,6,olej_vs_hybryda,no
+93,6,[],3,3,beast,15,olej_vs_trupojad,no
+99,3,"['olej_vs_bestia', 'olej_vs_hybryda']",2,2,beast,4,olej_vs_wampir,yes
+80,10,"['olej_vs_bestia', 'olej_vs_hybryda']",4,20,beast,1,olej_vs_drakonid,yes
+63,10,['olej_vs_bestia'],8,39,beast,1,olej_vs_relikt,no
+75,10,[],3,19,beast,1,olej_vs_ogrowaty,no
+55,4,"['olej_vs_bestia', 'olej_vs_hybryda']",2,34,beast,2,olej_vs_insektoid,no
+79,9,"['olej_vs_hybryda', 'olej_vs_bestia']",8,3,hybrid,6,olej_vs_magiczny,yes
+12,6,[],6,16,hybrid,13,olej_vs_ogrowaty,no
+52,3,[],6,35,hybrid,14,olej_vs_relikt,no
+32,8,"['olej_vs_bestia', 'olej_vs_bestia']",3,5,beast,1,olej_vs_magiczny,no
+35,1,[],1,21,beast,9,olej_vs_przeklety,no
+79,8,['olej_vs_bestia'],4,19,beast,14,olej_vs_bestia,yes
+93,6,['olej_vs_bestia'],6,28,beast,12,olej_vs_trupojad,yes
+59,6,[],8,45,beast,6,olej_vs_insektoid,no
+44,2,"['olej_vs_bestia', 'olej_vs_bestia']",3,35,beast,6,olej_vs_hybryda,no
+20,6,"['olej_vs_bestia', 'olej_vs_bestia']",7,11,beast,6,olej_vs_trupojad,no
+15,6,"['olej_vs_hybryda', 'olej_vs_bestia']",1,5,beast,6,olej_vs_insektoid,no
+96,3,[],3,39,hybrid,1,olej_vs_wampir,no
+18,4,"['olej_vs_bestia', 'olej_vs_bestia']",10,3,beast,11,olej_vs_trupojad,no
+57,6,['olej_vs_hybryda'],10,9,hybrid,6,olej_vs_przeklety,no
+50,5,[],2,2,hybrid,8,olej_vs_insektoid,no
+59,9,[],5,50,beast,12,olej_vs_trupojad,no
+37,10,['olej_vs_hybryda'],8,13,beast,3,olej_vs_hybryda,no
+67,3,"['olej_vs_bestia', 'olej_vs_bestia']",6,43,beast,12,olej_vs_hybryda,no
+80,9,['olej_vs_hybryda'],3,46,beast,13,olej_vs_upior,yes
+75,4,[],4,9,beast,13,olej_vs_trupojad,no
+13,6,"['olej_vs_hybryda', 'olej_vs_bestia']",9,9,hybrid,2,olej_vs_magiczny,no
+60,8,"['olej_vs_bestia', 'olej_vs_bestia']",10,5,beast,6,olej_vs_relikt,no
+19,8,['olej_vs_hybryda'],6,9,hybrid,11,olej_vs_ogrowaty,no
+33,3,['olej_vs_hybryda'],1,8,beast,3,olej_vs_magiczny,no
+31,3,['olej_vs_hybryda'],4,23,hybrid,15,olej_vs_magiczny,no
+20,5,[],9,18,beast,11,olej_vs_magiczny,no
+88,9,[],9,42,beast,10,olej_vs_ogrowaty,yes
+29,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",6,37,hybrid,14,olej_vs_bestia,no
+20,1,"['olej_vs_hybryda', 'olej_vs_bestia']",4,50,hybrid,10,olej_vs_relikt,no
+13,8,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,31,hybrid,13,olej_vs_relikt,no
+61,5,['olej_vs_bestia'],1,11,hybrid,7,olej_vs_trupojad,no
+69,4,['olej_vs_hybryda'],6,46,beast,12,olej_vs_upior,no
+61,3,['olej_vs_hybryda'],2,21,hybrid,8,olej_vs_hybryda,no
+44,8,[],3,7,hybrid,5,olej_vs_przeklety,no
+88,7,[],3,21,beast,4,olej_vs_wampir,no
+73,9,['olej_vs_bestia'],5,32,beast,2,olej_vs_przeklety,yes
+74,8,[],4,38,beast,1,olej_vs_bestia,no
+46,8,"['olej_vs_hybryda', 'olej_vs_hybryda']",8,19,beast,1,olej_vs_hybryda,no
+65,3,['olej_vs_hybryda'],7,24,hybrid,7,olej_vs_bestia,no
+82,9,[],6,36,beast,2,olej_vs_przeklety,no
+74,8,"['olej_vs_bestia', 'olej_vs_hybryda']",10,8,beast,2,olej_vs_przeklety,yes
+57,6,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,39,hybrid,7,olej_vs_insektoid,no
+15,1,[],3,46,hybrid,13,olej_vs_trupojad,no
+76,8,[],10,33,hybrid,6,olej_vs_ogrowaty,no
+50,3,['olej_vs_hybryda'],5,38,beast,9,olej_vs_insektoid,no
+78,8,"['olej_vs_hybryda', 'olej_vs_bestia']",1,24,hybrid,11,olej_vs_hybryda,yes
+63,10,['olej_vs_hybryda'],1,39,beast,5,olej_vs_relikt,no
+84,10,[],1,38,hybrid,3,olej_vs_insektoid,no
+90,10,['olej_vs_bestia'],4,3,beast,4,olej_vs_bestia,yes
+66,6,['olej_vs_bestia'],4,27,beast,13,olej_vs_ogrowaty,no
+70,1,"['olej_vs_bestia', 'olej_vs_bestia']",6,43,beast,9,olej_vs_przeklety,yes
+50,3,['olej_vs_hybryda'],6,35,beast,11,olej_vs_relikt,no
+92,5,"['olej_vs_bestia', 'olej_vs_hybryda']",5,36,beast,4,olej_vs_magiczny,yes
+46,4,"['olej_vs_hybryda', 'olej_vs_bestia']",6,36,beast,5,olej_vs_hybryda,no
+83,9,['olej_vs_hybryda'],7,23,hybrid,5,olej_vs_bestia,yes
+46,2,['olej_vs_hybryda'],5,48,hybrid,4,olej_vs_drakonid,no
+78,5,"['olej_vs_hybryda', 'olej_vs_bestia']",10,48,hybrid,4,olej_vs_bestia,yes
+95,9,[],4,4,hybrid,7,olej_vs_upior,yes
+70,2,"['olej_vs_hybryda', 'olej_vs_bestia']",9,11,hybrid,11,olej_vs_trupojad,yes
+71,4,['olej_vs_bestia'],1,50,beast,11,olej_vs_ogrowaty,yes
+39,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,27,hybrid,15,olej_vs_bestia,no
+60,8,[],5,3,hybrid,5,olej_vs_ogrowaty,no
+87,2,['olej_vs_bestia'],9,34,hybrid,15,olej_vs_wampir,yes
+74,8,['olej_vs_bestia'],2,22,beast,12,olej_vs_trupojad,yes
+92,5,"['olej_vs_bestia', 'olej_vs_hybryda']",5,37,hybrid,3,olej_vs_ogrowaty,yes
+91,7,['olej_vs_hybryda'],2,26,beast,3,olej_vs_wampir,yes
+71,6,[],1,17,hybrid,4,olej_vs_trupojad,no
+44,6,['olej_vs_hybryda'],10,1,beast,11,olej_vs_upior,no
+98,4,[],2,30,beast,3,olej_vs_przeklety,no
+97,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,24,beast,4,olej_vs_wampir,yes
+71,3,['olej_vs_hybryda'],10,24,beast,12,olej_vs_insektoid,yes
+70,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",10,6,beast,8,olej_vs_insektoid,yes
+100,6,[],10,8,hybrid,14,olej_vs_insektoid,yes
+74,4,"['olej_vs_hybryda', 'olej_vs_bestia']",9,29,hybrid,11,olej_vs_drakonid,yes
+84,8,[],9,29,hybrid,8,olej_vs_wampir,no
+75,7,['olej_vs_hybryda'],9,30,beast,12,olej_vs_bestia,yes
+60,5,[],4,38,beast,1,olej_vs_przeklety,no
+54,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,31,hybrid,5,olej_vs_przeklety,no
+33,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",7,24,hybrid,8,olej_vs_przeklety,no
+58,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,42,hybrid,2,olej_vs_wampir,no
+78,7,"['olej_vs_bestia', 'olej_vs_hybryda']",1,49,beast,5,olej_vs_trupojad,yes
+96,9,['olej_vs_hybryda'],4,16,beast,6,olej_vs_wampir,yes
+45,4,"['olej_vs_hybryda', 'olej_vs_bestia']",7,40,hybrid,4,olej_vs_drakonid,no
+18,2,"['olej_vs_bestia', 'olej_vs_hybryda']",1,16,hybrid,7,olej_vs_trupojad,no
+39,9,[],1,9,beast,5,olej_vs_drakonid,no
+83,6,"['olej_vs_hybryda', 'olej_vs_hybryda']",6,16,beast,15,olej_vs_wampir,yes
+94,9,[],7,20,beast,1,olej_vs_insektoid,no
+85,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,23,hybrid,13,olej_vs_insektoid,yes
+50,7,['olej_vs_bestia'],7,12,beast,8,olej_vs_drakonid,no
+38,5,"['olej_vs_bestia', 'olej_vs_bestia']",1,36,hybrid,7,olej_vs_insektoid,no
+77,3,['olej_vs_bestia'],4,22,beast,15,olej_vs_trupojad,yes
+57,2,"['olej_vs_hybryda', 'olej_vs_bestia']",5,25,beast,14,olej_vs_hybryda,no
+34,10,"['olej_vs_hybryda', 'olej_vs_bestia']",4,22,beast,15,olej_vs_bestia,no
+37,4,"['olej_vs_bestia', 'olej_vs_hybryda']",8,16,beast,7,olej_vs_drakonid,no
+80,6,['olej_vs_bestia'],9,42,hybrid,5,olej_vs_magiczny,yes
+56,9,['olej_vs_bestia'],8,49,beast,15,olej_vs_drakonid,no
+57,6,['olej_vs_bestia'],4,48,hybrid,1,olej_vs_magiczny,no
+80,10,"['olej_vs_hybryda', 'olej_vs_bestia']",4,22,hybrid,7,olej_vs_ogrowaty,yes
+41,8,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,49,hybrid,12,olej_vs_relikt,no
+72,8,[],6,11,beast,12,olej_vs_insektoid,no
+72,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",9,3,beast,14,olej_vs_relikt,yes
+16,1,['olej_vs_bestia'],4,5,hybrid,1,olej_vs_drakonid,no
+74,8,['olej_vs_bestia'],10,31,hybrid,1,olej_vs_bestia,yes
+78,9,['olej_vs_bestia'],9,47,beast,9,olej_vs_magiczny,yes
+12,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,7,beast,9,olej_vs_wampir,no
+40,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,26,hybrid,6,olej_vs_przeklety,no
+68,10,[],4,20,hybrid,11,olej_vs_relikt,no
+14,2,['olej_vs_bestia'],9,31,beast,11,olej_vs_bestia,no
+99,3,[],8,28,beast,10,olej_vs_hybryda,no
+77,1,[],4,45,hybrid,5,olej_vs_bestia,no
+19,5,"['olej_vs_hybryda', 'olej_vs_bestia']",6,2,hybrid,10,olej_vs_wampir,no
+60,2,['olej_vs_bestia'],4,37,beast,11,olej_vs_insektoid,no
+52,7,"['olej_vs_bestia', 'olej_vs_hybryda']",2,33,beast,1,olej_vs_hybryda,no
+65,4,[],6,39,hybrid,13,olej_vs_upior,no
+13,5,['olej_vs_bestia'],6,36,hybrid,7,olej_vs_wampir,no
+97,10,"['olej_vs_bestia', 'olej_vs_hybryda']",5,16,beast,2,olej_vs_magiczny,yes
+29,7,"['olej_vs_hybryda', 'olej_vs_bestia']",7,21,hybrid,2,olej_vs_hybryda,no
+10,5,['olej_vs_bestia'],5,7,beast,2,olej_vs_wampir,no
+65,8,"['olej_vs_hybryda', 'olej_vs_bestia']",1,6,hybrid,9,olej_vs_hybryda,no
+86,10,['olej_vs_hybryda'],1,19,beast,7,olej_vs_hybryda,yes
+81,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,9,beast,5,olej_vs_magiczny,yes
+73,3,[],3,28,beast,7,olej_vs_magiczny,no
+71,2,['olej_vs_bestia'],4,47,hybrid,10,olej_vs_ogrowaty,yes
+35,8,[],3,20,hybrid,7,olej_vs_upior,no
+89,7,['olej_vs_bestia'],7,42,beast,5,olej_vs_upior,yes
+87,4,['olej_vs_bestia'],7,21,beast,12,olej_vs_relikt,yes
+72,10,[],6,25,beast,14,olej_vs_przeklety,no
+56,2,"['olej_vs_bestia', 'olej_vs_hybryda']",3,44,hybrid,1,olej_vs_trupojad,no
+100,4,['olej_vs_hybryda'],2,27,beast,3,olej_vs_relikt,yes
+48,4,['olej_vs_hybryda'],7,25,beast,8,olej_vs_ogrowaty,no
+71,10,['olej_vs_hybryda'],7,35,beast,13,olej_vs_upior,yes
+99,9,"['olej_vs_hybryda', 'olej_vs_bestia']",4,43,hybrid,3,olej_vs_relikt,yes
+88,1,"['olej_vs_hybryda', 'olej_vs_hybryda']",7,49,beast,13,olej_vs_przeklety,yes
+23,1,[],5,15,hybrid,12,olej_vs_insektoid,no
+81,10,"['olej_vs_hybryda', 'olej_vs_bestia']",7,30,beast,3,olej_vs_upior,yes
+13,8,[],5,27,beast,2,olej_vs_wampir,no
+54,5,['olej_vs_bestia'],4,34,beast,6,olej_vs_trupojad,no
+22,8,"['olej_vs_hybryda', 'olej_vs_bestia']",5,3,beast,1,olej_vs_upior,no
+92,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,34,hybrid,9,olej_vs_wampir,yes
+52,9,['olej_vs_hybryda'],4,26,beast,3,olej_vs_relikt,no
+94,7,['olej_vs_bestia'],10,13,hybrid,10,olej_vs_przeklety,yes
+59,1,"['olej_vs_bestia', 'olej_vs_bestia']",2,37,beast,13,olej_vs_insektoid,no
+33,6,['olej_vs_bestia'],2,17,beast,9,olej_vs_relikt,no
+50,10,['olej_vs_hybryda'],10,8,hybrid,6,olej_vs_trupojad,no
+89,3,"['olej_vs_hybryda', 'olej_vs_bestia']",10,38,beast,11,olej_vs_wampir,yes
+50,2,[],5,8,hybrid,6,olej_vs_wampir,no
+75,7,['olej_vs_hybryda'],10,25,beast,3,olej_vs_trupojad,yes
+91,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,36,hybrid,8,olej_vs_magiczny,yes
+27,3,['olej_vs_hybryda'],10,4,hybrid,1,olej_vs_trupojad,no
+27,4,['olej_vs_hybryda'],9,42,beast,7,olej_vs_relikt,no
+72,7,"['olej_vs_hybryda', 'olej_vs_bestia']",2,37,hybrid,13,olej_vs_drakonid,yes
+47,1,['olej_vs_bestia'],5,11,beast,10,olej_vs_trupojad,no
+80,9,[],10,8,beast,13,olej_vs_insektoid,no
+56,9,[],8,35,beast,7,olej_vs_hybryda,no
+93,4,['olej_vs_hybryda'],1,29,beast,6,olej_vs_hybryda,yes
+66,2,[],4,48,beast,14,olej_vs_ogrowaty,no
+90,7,[],10,9,hybrid,14,olej_vs_drakonid,no
+17,10,['olej_vs_hybryda'],10,35,hybrid,6,olej_vs_magiczny,no
+47,10,['olej_vs_hybryda'],9,44,beast,3,olej_vs_przeklety,no
+17,5,"['olej_vs_bestia', 'olej_vs_hybryda']",4,10,beast,14,olej_vs_drakonid,no
+96,7,['olej_vs_bestia'],5,41,hybrid,7,olej_vs_trupojad,yes
+19,2,['olej_vs_hybryda'],5,45,hybrid,8,olej_vs_trupojad,no
+51,10,[],2,47,beast,11,olej_vs_relikt,no
+99,6,[],9,26,hybrid,7,olej_vs_drakonid,no
+73,5,['olej_vs_hybryda'],6,36,beast,10,olej_vs_trupojad,yes
+53,1,[],2,41,hybrid,1,olej_vs_hybryda,no
+30,8,['olej_vs_bestia'],7,13,beast,15,olej_vs_relikt,no
+48,3,['olej_vs_bestia'],6,17,hybrid,6,olej_vs_relikt,no
+93,3,[],7,41,beast,12,olej_vs_drakonid,no
+64,2,"['olej_vs_bestia', 'olej_vs_bestia']",2,9,beast,9,olej_vs_relikt,no
+66,1,[],6,8,beast,12,olej_vs_wampir,no
+71,2,[],7,6,beast,2,olej_vs_upior,no
+57,5,[],7,50,beast,11,olej_vs_relikt,no
+28,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,29,hybrid,12,olej_vs_drakonid,no
+90,3,['olej_vs_hybryda'],8,14,hybrid,15,olej_vs_hybryda,yes
+27,2,"['olej_vs_hybryda', 'olej_vs_bestia']",7,21,beast,4,olej_vs_magiczny,no
+92,2,[],9,39,beast,13,olej_vs_bestia,no
+94,5,[],9,39,beast,4,olej_vs_przeklety,no
+47,1,[],8,25,hybrid,4,olej_vs_trupojad,no
+91,10,[],9,1,beast,15,olej_vs_upior,no
+26,7,"['olej_vs_bestia', 'olej_vs_hybryda']",3,49,hybrid,13,olej_vs_hybryda,no
+12,10,[],1,17,hybrid,1,olej_vs_bestia,no
+60,9,['olej_vs_hybryda'],9,50,hybrid,7,olej_vs_przeklety,no
+20,9,"['olej_vs_hybryda', 'olej_vs_bestia']",5,6,hybrid,15,olej_vs_drakonid,no
+29,9,['olej_vs_bestia'],2,20,beast,12,olej_vs_drakonid,no
+17,4,[],7,8,hybrid,10,olej_vs_ogrowaty,no
+17,5,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,1,hybrid,12,olej_vs_bestia,no
+30,8,['olej_vs_hybryda'],5,11,beast,3,olej_vs_magiczny,no
+25,1,['olej_vs_hybryda'],5,34,hybrid,5,olej_vs_ogrowaty,no
+90,2,['olej_vs_bestia'],6,4,hybrid,14,olej_vs_ogrowaty,yes
+31,6,[],5,50,beast,15,olej_vs_ogrowaty,no
+96,2,[],9,1,beast,14,olej_vs_bestia,no
+41,1,['olej_vs_bestia'],3,12,hybrid,9,olej_vs_relikt,no
+63,4,['olej_vs_bestia'],6,18,hybrid,10,olej_vs_upior,no
+25,9,"['olej_vs_hybryda', 'olej_vs_bestia']",9,3,beast,2,olej_vs_trupojad,no
+46,5,['olej_vs_bestia'],8,1,hybrid,4,olej_vs_magiczny,no
+82,5,"['olej_vs_hybryda', 'olej_vs_bestia']",10,32,hybrid,12,olej_vs_insektoid,yes
+41,3,[],7,2,hybrid,9,olej_vs_upior,no
+91,1,['olej_vs_bestia'],7,48,beast,2,olej_vs_drakonid,yes
+77,4,['olej_vs_bestia'],1,10,beast,2,olej_vs_bestia,yes
+39,9,['olej_vs_hybryda'],6,30,beast,10,olej_vs_hybryda,no
+74,3,"['olej_vs_hybryda', 'olej_vs_bestia']",10,4,hybrid,11,olej_vs_wampir,yes
+40,5,['olej_vs_hybryda'],7,45,beast,6,olej_vs_trupojad,no
+44,4,[],4,9,hybrid,3,olej_vs_hybryda,no
+31,8,['olej_vs_bestia'],2,35,beast,13,olej_vs_drakonid,no
+67,5,['olej_vs_bestia'],2,6,beast,13,olej_vs_relikt,no
+48,10,[],4,21,beast,2,olej_vs_drakonid,no
+55,7,"['olej_vs_bestia', 'olej_vs_bestia']",3,2,hybrid,14,olej_vs_trupojad,no
+81,9,[],2,30,beast,13,olej_vs_wampir,no
+25,1,[],4,9,beast,14,olej_vs_przeklety,no
+57,2,"['olej_vs_hybryda', 'olej_vs_hybryda']",2,2,beast,4,olej_vs_relikt,no
+66,3,[],6,8,hybrid,8,olej_vs_bestia,no
+31,10,['olej_vs_hybryda'],7,32,hybrid,7,olej_vs_relikt,no
+64,3,['olej_vs_bestia'],3,18,beast,8,olej_vs_wampir,no
+14,10,"['olej_vs_hybryda', 'olej_vs_hybryda']",8,27,beast,8,olej_vs_bestia,no
+21,5,['olej_vs_bestia'],4,42,hybrid,4,olej_vs_relikt,no
+79,1,['olej_vs_hybryda'],6,31,beast,13,olej_vs_trupojad,yes
+54,10,"['olej_vs_bestia', 'olej_vs_bestia']",1,21,beast,1,olej_vs_magiczny,no
+17,8,"['olej_vs_bestia', 'olej_vs_hybryda']",4,11,beast,4,olej_vs_relikt,no
+40,5,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,49,hybrid,10,olej_vs_przeklety,no
+55,3,[],4,38,beast,13,olej_vs_upior,no
+85,1,"['olej_vs_hybryda', 'olej_vs_hybryda']",10,10,beast,14,olej_vs_trupojad,yes
+79,5,[],8,3,hybrid,1,olej_vs_drakonid,no
+87,4,[],9,31,beast,6,olej_vs_ogrowaty,no
+35,3,['olej_vs_hybryda'],6,4,beast,3,olej_vs_ogrowaty,no
+100,3,[],9,24,hybrid,6,olej_vs_relikt,yes
+60,10,[],6,20,hybrid,3,olej_vs_wampir,no
+65,8,"['olej_vs_bestia', 'olej_vs_hybryda']",9,45,beast,4,olej_vs_relikt,no
+85,3,['olej_vs_bestia'],5,9,hybrid,12,olej_vs_bestia,yes
+99,10,['olej_vs_hybryda'],10,3,beast,10,olej_vs_upior,yes
+88,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",3,22,hybrid,4,olej_vs_upior,yes
+50,3,"['olej_vs_hybryda', 'olej_vs_bestia']",6,29,beast,5,olej_vs_drakonid,no
+41,2,['olej_vs_bestia'],2,47,hybrid,1,olej_vs_przeklety,no
+66,7,[],7,32,beast,6,olej_vs_insektoid,no
+58,2,['olej_vs_hybryda'],10,42,hybrid,3,olej_vs_trupojad,no
+19,1,['olej_vs_bestia'],5,7,beast,6,olej_vs_wampir,no
+58,3,"['olej_vs_bestia', 'olej_vs_hybryda']",2,22,beast,12,olej_vs_bestia,no
+65,3,"['olej_vs_hybryda', 'olej_vs_bestia']",2,22,hybrid,4,olej_vs_przeklety,no
+99,9,"['olej_vs_hybryda', 'olej_vs_hybryda']",5,20,hybrid,2,olej_vs_bestia,yes
