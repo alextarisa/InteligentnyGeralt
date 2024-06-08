@@ -12,10 +12,9 @@ class Field():
         self.screen = screen
         self.obstacles = Obstacle(screen)
         self.halfObstacles = HalfObstacles(screen)
-        self.witcher = Witcher(screen, self, self.obstacles.obstacles_coordinates)
     
 
-    def draw(self, screen, monsters):
+    def draw(self, screen, monsters, npcs):
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         # Rysuj cel bfsa
@@ -25,10 +24,13 @@ class Field():
         self.halfObstacles.draw_halfObstacles_river()
         self.halfObstacles.draw_halfObstacles_bush()
 
-
+        # Rysuj potwory
         for monster in monsters:
             monster.draw_monster()
 
+        # Rysuj npc    
+        for npc in npcs:
+            npc.draw_npc()
         
    
         

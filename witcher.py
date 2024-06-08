@@ -1,26 +1,27 @@
 import pygame
 import math
 from pygame.locals import K_LEFT, K_RIGHT, K_UP, K_DOWN, K_a, K_d, K_w, K_s
-from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE, MAX_MONSTERS
+from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W, MAX_HEALTH,KOSZT_KRZAKI,KOSZT_RZEKA,KOSZT_ZWYKLEPOLE, MAX_MONSTERS, MAX_LEVEL, MAX_OILS
 import monster
 import bfs
 import a_star
 from collections import deque
-from oil import MAX_OILS
 import halfObstacles
 import pandas as pd
 import decision_tree
 import random
 from pygame.locals import QUIT, K_ESCAPE
+from prediction import Prediction
 
 
 class Witcher():
 
-    def __init__(self, screen, field, obstacles_coordinates):
+    def __init__(self, screen, field, obstacles_coordinates, npcs):
         super(Witcher, self).__init__()
         self.obstacles_coordinates = obstacles_coordinates
         self.screen = screen
         self.field = field
+        self.npcs = npcs
         self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
         self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
         self.witcher_image_up = pygame.image.load("Img/Witcher/geralt_up.png").convert_alpha()
@@ -38,7 +39,7 @@ class Witcher():
         self.image = self.witcher_image_right
         self.level = 1
         self.health = MAX_HEALTH
-        self.oils = MAX_OILS
+        self.oils = MAX_OILS.copy()
 
 
     def update_image(self):
@@ -91,7 +92,7 @@ class Witcher():
         return True
 
 
-    def move_bfs(self, actions, monsters):
+    def move_bfs(self, actions, monsters, running):
         self.direction_index = self.directions.index(self.direction)
         for action in actions:
             new_x = self.x
@@ -117,7 +118,8 @@ class Witcher():
             self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
             self.x = new_x
             self.y = new_y
-            self.field.draw(self.screen, monsters)
+            self.field.draw(self.screen, monsters, self.npcs)
+            for npc in self.npcs: npc.met = False
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
             
@@ -126,12 +128,15 @@ class Witcher():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     exit()
-                elif event.type == pygame.KEYDOWN and event.key == K_ESCAPE:
-                    pygame.quit()
-                    exit()
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == K_ESCAPE:
+                        pygame.quit()
+                        exit()
+                    if event.key == pygame.K_SPACE: # spacja = przerwanie ruchu
+                        running[0] = False
+                        return
 
-
-            pygame.time.delay(150) # szybkosc ruchu wiedzmina
+            pygame.time.delay(15) # szybkosc ruchu wiedzmina
   
 
     def initiate_bfs(self, goal_x, goal_y, monsters):      
@@ -141,7 +146,7 @@ class Witcher():
         actions = bfs.graph_search(fringe, explored, istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             print("BFS:", actions)
-            self.move_bfs(actions, monsters)
+            self.move_bfs(actions, monsters, [True])
         
 
         
@@ -150,17 +155,17 @@ class Witcher():
         actions = a_star.graph_search(istate, self.obstacles_coordinates, goal_x, goal_y)
         if actions:
             print("A_star:", actions)
-            self.move_bfs(actions, monsters)
+            self.move_bfs(actions, monsters, [True])
         
 
 
-    def a_star_monsters(self, monsters, screen):
+    def a_star_monsters(self, monsters, npcs, screen, killing):
         data = pd.read_csv('witcher_data.csv')
 
             # Drop the 'oils' column
         data.drop('oils', axis=1, inplace=True)
 
-        valid_monsters = [(monster, math.sqrt((monster.monster_coordinates[0] - self.x)**2 + (monster.monster_coordinates[1] - self.y)**2)) for monster in monsters]
+        valid_monsters = [(monster, abs(monster.monster_coordinates[0] - self.x) + abs(monster.monster_coordinates[1] - self.y)) for monster in monsters]
 
         # Sort by distance
         valid_monsters.sort(key=lambda x: x[1])
@@ -209,20 +214,38 @@ class Witcher():
 
             if actions:
                 # Move the Witcher along the A* route
-                print("Poziom Geralta: ", self.level)
-                print("Zdrowie Geralta: ", self.health)
-                print(f"Nastepny przeciwnik: {target_monster.type}{target_monster.monster_coordinates}, lvl: {target_monster.level}\n")
-                self.move_bfs(actions,monsters)
+                self.move_bfs(actions,monsters, killing)
             else:
-                print("A_star: No path found")
+                print("\nA_star: No path found")
         else:
-            print("Drzewo decyzyjne nie znajduje przeciwnika do ataku")
+            print("\nGeralt idzie się uleczyć przed następną walką")
+            goal_npc = None
+            min_distance = float('inf')
+
+            for npc in npcs:
+                if not npc.met:
+                    distance = abs(npc.npc_coordinates[0] - self.x) + abs(npc.npc_coordinates[1] - self.y)
+                    if distance < min_distance:
+                        min_distance = distance
+                        goal_npc = npc
+
+            if goal_npc:
+                actions = a_star.graph_search(a_star.State(self.x, self.y, self.direction), self.obstacles_coordinates, goal_npc.npc_coordinates[0], goal_npc.npc_coordinates[1])
+                if actions:
+                    self.move_bfs(actions, monsters, killing)
+            else:
+                print("No NPCs found for healing")
 
 
-    def fight_monsters(self, monsters, kill, screen, spawning_monsters): #dodaj konkretnego monstera ! 
+    def fight_monsters(self, monsters, npcs, kill, screen, spawning_monsters):
         for m in monsters:
             if self.rect.colliderect(m.rect):
-            # Collision detected, remove the monster
+                # Collision detected, predict monster class and remove the monster
+                print()
+                predictor = Prediction()
+                predicted_class = predictor.predict(f'NN_test/{m.name}.png')
+                print(f"Predicted class is {predicted_class}")
+
                 if self.level >= m.level: 
                     if(self.level > m.level + 1):
                         self.oils = MAX_OILS
@@ -237,25 +260,31 @@ class Witcher():
                         if(m.susceptibility in self.oils):
                             self.oils.remove(m.susceptibility)
                         else:
-                            self.health -= 5
-                        if(self.level < 10):
+                            self.health -= 10  
+                        if(self.level < MAX_LEVEL):
                             self.level += 1
 
                     monsters.remove(m)
 
                 elif(self.level + 2 >= m.level):
                     if(m.susceptibility in self.oils):
-                        self.health -= 10
+                        self.health -= 15  
                         self.oils.remove(m.susceptibility)
                     else:
-                        self.health -= 20
-                    if(self.level < 10):
+                        self.health -= 20  
+                    if(self.level < MAX_LEVEL):
                         self.level += 1
                     monsters.remove(m)
-                                       
+                                    
                 else: 
-                    print("You died")
-                    kill[0] = False
+                    if(m.susceptibility in self.oils):
+                        self.health -= 20  
+                        self.oils.remove(m.susceptibility)
+                    else:
+                        self.health -= 25  
+                    if(self.level < MAX_LEVEL):
+                        self.level += 1
+                    monsters.remove(m)
 
                 if spawning_monsters[0]:
                     for i in range (random.randint(1,3)):            
@@ -265,8 +294,26 @@ class Witcher():
                     spawning_monsters[0] = False 
                 elif len(monsters) == 0:
                     kill[0] = False
-                    print ("\nYou won. Geralt killed all monsters.")                
-        
+                    print ("\nYou won. Geralt killed all monsters.")
+
+                print("Poziom Geralta: ", self.level)
+                print("Zdrowie Geralta: ", self.health)
+                return
+                     
+        for npc in npcs:
+            if self.rect.colliderect(npc.rect) and not npc.met:
+                # npc leczy
+                self.health += 10
+                if self.health > MAX_HEALTH:
+                    self.health = MAX_HEALTH
+                
+                # npc daje oleje
+                self.oils = MAX_OILS
+
+                print("\nEnjoy this little gift. Stay safe my friend")
+                print("Zdrowie Geralta po uleczeniu: ", self.health)
+                npc.met = True
+                return
 
 
 

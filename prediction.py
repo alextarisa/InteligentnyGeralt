@@ -4,6 +4,9 @@ import os
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 import tensorflow as tf
+tf.get_logger().setLevel('ERROR')
+import absl.logging
+absl.logging.set_verbosity('error')
 import cv2
 import numpy as np
 from tensorflow.keras.models import load_model
@@ -30,6 +33,5 @@ class Prediction:
         yhat = self.model.predict(resize)
         predicted_class = np.argmax(yhat, axis=1)[0]
         
-        # Wypisanie wyniku
-        print(f'Predicted class is {self.class_names[predicted_class]}')
+        # Zwrócenie wyniku
         return self.class_names[predicted_class]
