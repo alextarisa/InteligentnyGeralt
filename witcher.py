@@ -17,11 +17,12 @@ from prediction import Prediction
 
 class Witcher():
 
-    def __init__(self, screen, field, obstacles_coordinates):
+    def __init__(self, screen, field, obstacles_coordinates, npcs):
         super(Witcher, self).__init__()
         self.obstacles_coordinates = obstacles_coordinates
         self.screen = screen
         self.field = field
+        self.npcs = npcs
         self.witcher_image_left = pygame.image.load("Img/Witcher/geralt_left.png").convert_alpha()
         self.witcher_image_right = pygame.image.load("Img/Witcher/geralt_right.png").convert_alpha()
         self.witcher_image_up = pygame.image.load("Img/Witcher/geralt_up.png").convert_alpha()
@@ -118,7 +119,8 @@ class Witcher():
             self.rect.move_ip((new_x - self.x) * SQUARE_SIDE, (new_y - self.y) * SQUARE_SIDE)
             self.x = new_x
             self.y = new_y
-            self.field.draw(self.screen, monsters)
+            self.field.draw(self.screen, monsters, self.npcs)
+            self.npc.met = True
             self.screen.blit(self.image, self.rect)
             pygame.display.flip()
             
@@ -213,8 +215,6 @@ class Witcher():
 
             if actions:
                 # Move the Witcher along the A* route
-                print("Poziom Geralta: ", self.level)
-                print("Zdrowie Geralta: ", self.health)
                 self.move_bfs(actions,monsters, killing)
             else:
                 print("A_star: No path found")
@@ -222,13 +222,16 @@ class Witcher():
             print("Drzewo decyzyjne nie znajduje przeciwnika do ataku")
 
 
-    def fight_monsters(self, monsters, kill, screen, spawning_monsters): #dodaj konkretnego monstera ! 
+
+    def fight_monsters(self, monsters, npcs, kill, screen, spawning_monsters):
         for m in monsters:
             if self.rect.colliderect(m.rect):
-            # Collision detected, predict monster class and remove the monster
+                # Collision detected, predict monster class and remove the monster
+                print()
                 predictor = Prediction()
                 predicted_class = predictor.predict(f'NN_test/{m.name}.png')
                 print(f"Predicted class is {predicted_class}")
+
                 if self.level >= m.level: 
                     if(self.level > m.level + 1):
                         self.oils = MAX_OILS
@@ -243,7 +246,7 @@ class Witcher():
                         if(m.susceptibility in self.oils):
                             self.oils.remove(m.susceptibility)
                         else:
-                            self.health -= 5
+                            self.health -= 10  
                         if(self.level < 10):
                             self.level += 1
 
@@ -251,14 +254,14 @@ class Witcher():
 
                 elif(self.level + 2 >= m.level):
                     if(m.susceptibility in self.oils):
-                        self.health -= 10
+                        self.health -= 20  
                         self.oils.remove(m.susceptibility)
                     else:
-                        self.health -= 20
+                        self.health -= 25  
                     if(self.level < 10):
                         self.level += 1
                     monsters.remove(m)
-                                       
+                                    
                 else: 
                     print("You died")
                     kill[0] = False
@@ -271,7 +274,20 @@ class Witcher():
                     spawning_monsters[0] = False 
                 elif len(monsters) == 0:
                     kill[0] = False
-                    print ("\nYou won. Geralt killed all monsters.")                
+                    print ("\nYou won. Geralt killed all monsters.")
+
+                print("Poziom Geralta: ", self.level)
+                print("Zdrowie Geralta: ", self.health)
+
+        for npc in npcs:
+            if self.rect.colliderect(npc.rect) and not npc.met:
+                # npc leczy
+                self.health += 5
+                if self.health > MAX_HEALTH:
+                    self.health = MAX_HEALTH
+                print("\nEnjoy this little gift. Stay safe my friend.")
+                print("Zdrowie Geralta po uleczeniu: ", self.health)
+                npc.met = True
         
 
 

@@ -3,6 +3,7 @@ from pygame.locals import QUIT, K_ESCAPE
 from witcher import Witcher
 from field import Field 
 from monster import Monster
+from npc import Npc
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, BFS_GOAL_X, BFS_GOAL_Y 
 
 
@@ -13,10 +14,13 @@ pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
 obstacles = field.obstacles.obstacles_coordinates
-witcher = Witcher(screen, field, obstacles)
 monsters = Monster.listof_monsters(screen)
+npcs = Npc.listof_npcs(screen)
+witcher = Witcher(screen, field, obstacles, npcs)
 killing = [False]
 spawning_monsters = [True]
+print("Poziom Geralta: ", witcher.level)
+print("Zdrowie Geralta: ", witcher.health)
 
 clock = pygame.time.Clock()
 while RUNNING:
@@ -39,10 +43,10 @@ while RUNNING:
                   
     if killing[0]:
         closest_monster = witcher.a_star_monsters(monsters, screen, killing)
-    witcher.fight_monsters(monsters, killing, screen, spawning_monsters)
+    witcher.fight_monsters(monsters, npcs, killing, screen, spawning_monsters)
 
 
-    field.draw(screen, monsters)
+    field.draw(screen, monsters, npcs)
     screen.blit(witcher.image, witcher.rect)
     pygame.display.flip()
     clock.tick(30) # 0.5 sek
