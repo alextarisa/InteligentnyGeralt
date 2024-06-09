@@ -26,8 +26,10 @@ class Field():
         self.obstacles.draw_obstacles()
         self.halfObstacles.draw_halfObstacles_river()
         self.halfObstacles.draw_halfObstacles_bush()
-        self.zones.draw_start_zones()
-        self.zones.draw_gryf_zones()
+        #self.zones.draw_start_zones()
+        #self.zones.draw_gryf_zones()
+        #self.zones.draw_safe_zones()
+        #self.zones.draw_bestie_zones()
 
         # Rysuj potwory
         for monster in monsters:

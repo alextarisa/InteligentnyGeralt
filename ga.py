@@ -1,6 +1,6 @@
 import numpy as np
 import constants
-from zones import Zones
+
 import math
 from numpy.random import randint
 from numpy.random import rand
@@ -9,40 +9,172 @@ import random
 
 def f(X):
     wyn=[]
-    odw=[]
+    odwl=[]
+    odwm=[]
+    odww=[]
+    odwg = []
+    ludzie=X[:6]
+    misie = X[6:12]
+    wilki = X[12:22]
+    gryfy = X[22:]
 
-    for i in range(0, len(X), 2):
+    #ludzie
+    for i in range(0, len(ludzie), 2):
         d_cent = 0
-        x = X[i]
-        y = X[i + 1]
+        x = ludzie[i]
+        y = ludzie[i + 1]
         dd = 0
-        #print(x, y)
-        if (x,y) in odw:
+
+        #kara za przeszkody - ludzie
+        if (x,y) in constants.OBSTACELS:
             Ocord = -1000
         elif (x,y) == (0,2):
             Ocord = -1000
         else:
             Ocord = 0
-        if (x, y) in constants.OBSTACELS:
+
+        #kara za punkt startowy
+        if (x, y) in constants.START_ZONE:
             Bcord = -1000
         else:
             Bcord = 0
-        if (x, y) in constants.HALF_OBSTACELS_RIVER:
+
+        # Jak poza safe zone - kara
+        if (x, y) not in constants.SAFE_ZONE:
             Ccord = -100
         else:
             Ccord =  0
-        if (x, y) not in constants.HALF_OBSTACELS_BUSHES:
-            Tcord = -100
-        else:
-            Tcord = 0
-        for (xo, yo) in odw:
-            dd = dd+math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo))
-            #print(dd)
 
-        d_cent = d_cent+ math.sqrt((0 - x)*(0 - x) + (2 - y)*(2 - y))
-        wynPom = Bcord+Ccord+Tcord+Ocord+dd
+        #nagroda za odległość od siebie
+        if i==len(ludzie)-2:
+            for (xo, yo) in odwl:
+                dd = dd+math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo))
+                #print(dd)
+
+        wynPom = Bcord+Ccord+Ocord+dd*2
         wyn.append(wynPom)
-        odw.append((x,y))
+        odwl.append((x,y))
+    #wilki
+    for i in range(0, len(wilki), 2):
+        d_cent = 0
+        x = wilki[i]
+        y = wilki[i + 1]
+        dd = 0
+
+        # kara za przeszkody - misie
+        if (x, y) in constants.OBSTACELS:
+            Ocord = -1000
+        elif (x, y) == (0, 2):
+            Ocord = -1000
+        else:
+            Ocord = 0
+
+        # kara za punkt startowy
+        if (x, y) in constants.START_ZONE:
+            Bcord = -1000
+        else:
+            Bcord = 0
+
+        # Jak poza bestie zone - kara
+        if (x, y) in constants.GRYF_ZONE:
+            Ccord = -10
+        elif (x,y) not in constants.BESTIE_ZONE:
+            Ccord = -100
+        else:
+            Ccord = 0
+
+        # kara za odległość od siebie
+        if i == len(wilki)-2:
+            for (xo, yo) in odww:
+                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+                # print(dd)
+
+        wynPom = Bcord + Ccord + Ocord - dd
+        wyn.append(wynPom)
+        odww.append((x, y))
+    #misie
+
+    for i in range(0, len(misie), 2):
+        d_cent = 0
+        x = misie[i]
+        y = misie[i + 1]
+        dd = 0
+
+        # kara za przeszkody - misie
+        if (x, y) in constants.OBSTACELS:
+            Ocord = -1000
+        elif (x, y) == (0, 2):
+            Ocord = -1000
+        else:
+            Ocord = 0
+
+        # kara za punkt startowy
+        if (x, y) in constants.START_ZONE:
+            Bcord = -1000
+        else:
+            Bcord = 0
+
+        # Jak poza bestie zone - kara
+        if (x, y) in constants.GRYF_ZONE:
+            Ccord = -10
+        elif (x,y) not in constants.BESTIE_ZONE:
+            Ccord = -100
+        else:
+            Ccord = 0
+
+        # nagroda za odległość od siebie
+        if i == len(misie)-2:
+            for (xo, yo) in odwm+odww:
+                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+                # print(dd)
+
+        wynPom = Bcord + Ccord + Ocord + dd
+        wyn.append(wynPom)
+        odwm.append((x, y))
+
+    #wilki
+
+
+    #gryfy
+    for i in range(0, len(gryfy), 2):
+        d_cent = 0
+        x = gryfy[i]
+        y = gryfy[i + 1]
+        dd = 0
+
+        # kara za przeszkody - misie
+        if (x, y) in constants.OBSTACELS:
+            Ocord = -1000
+        elif (x, y) == (0, 2):
+            Ocord = -1000
+        else:
+            Ocord = 0
+
+        # kara za punkt startowy
+        if (x, y) in constants.START_ZONE:
+            Bcord = -1000
+        else:
+            Bcord = 0
+
+        # Jak poza bestie zone - kara
+        if (x, y) in constants.GRYF_ZONE:
+            Ccord = 0
+        elif (x,y) not in constants.BESTIE_ZONE:
+            Ccord = -10
+        else:
+            Ccord = -100
+
+        # nagroda za odległość od siebie
+        if i == len(misie)-2:
+            for (xo, yo) in odwg+odwm+odww:
+                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+                # print(dd)
+
+        wynPom = Bcord + Ccord + Ocord + dd
+        wyn.append(wynPom)
+        odwg.append((x, y))
+
+
     #print("---", sum(wyn))
     return -sum(wyn)
 
@@ -109,7 +241,7 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
 
 
 
-varbound=np.array(([0,33], [0,16])*10)
+varbound=np.array(([0,33], [0,16])*12)
 n_iter = 800
 n_pop = 100
 r_cros = 0.9
