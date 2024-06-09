@@ -5,7 +5,7 @@ import math
 from numpy.random import randint
 from numpy.random import rand
 import random
-from geneticalgorithm import geneticalgorithm as ga
+
 
 
 def f(X):

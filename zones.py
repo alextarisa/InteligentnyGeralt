@@ -1,5 +1,5 @@
 import pygame
-from  constants import CORAL, YELLOWGREEN, YELLOW, ORANGERED, SQUARE_SIDE
+from  constants import CORAL, YELLOWGREEN, YELLOW, SOFTBLUE, SQUARE_SIDE
 
 
 class Zones:
@@ -82,7 +82,7 @@ class Zones:
     def draw_gryf_zones(self):
         for coord in self.gryf_zones:
             x, y = coord
-            pygame.draw.rect(self.screen, CORAL, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE), 7)
+            pygame.draw.rect(self.screen, SOFTBLUE, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE), 7)
     def draw_safe_zones(self):
         for coord in self.safe_zones_coords():
             x, y = coord
@@ -91,7 +91,7 @@ class Zones:
     def draw_bestie_zones(self):
         for coord in self.bestie_zones_coords():
             x, y = coord
-            pygame.draw.rect(self.screen, ORANGERED, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE), 5)
+            pygame.draw.rect(self.screen, CORAL, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE), 5)
 
     def start_zones_coords(self):
         return self.start_zones
