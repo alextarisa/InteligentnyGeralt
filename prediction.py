@@ -9,7 +9,8 @@ import absl.logging
 absl.logging.set_verbosity('error')
 import cv2
 import numpy as np
-from tensorflow.keras.models import load_model
+import keras
+from keras.src.saving.saving_api import load_model
 
 class Prediction:
     def __init__(self):

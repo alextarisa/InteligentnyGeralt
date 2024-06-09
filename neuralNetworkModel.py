@@ -7,9 +7,9 @@ import tensorflow as tf
 import cv2
 import numpy as np
 from matplotlib import pyplot as plt
-from tensorflow.keras.models import Sequential
+from tensorflow.keras import Sequential
 from tensorflow.keras.layers import Conv2D, MaxPooling2D, Dense, Flatten, Dropout
-from tensorflow.keras.metrics import Precision, Recall, CategoricalAccuracy
+from tensorflow.keras import Precision, Recall, CategoricalAccuracy
 
 # Ustawienia GPU
 gpus = tf.config.experimental.list_physical_devices('GPU')

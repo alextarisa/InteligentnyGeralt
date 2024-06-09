@@ -22,5 +22,6 @@ class Obstacle:
             x, y = coord
             pygame.draw.rect(self.screen, RED, (x * SQUARE_SIDE, y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
 
-
+    def obstacle_coords():
+        return self.obstacles_coordinates
 

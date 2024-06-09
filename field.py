@@ -2,6 +2,7 @@ import pygame
 from constants import SQUARE_SIDE, SCREEN_WIDTH, SCREEN_HEIGHT, BLACK, GREEN, BFS_GOAL_X, BFS_GOAL_Y
 from obstacles import Obstacle
 from halfObstacles import HalfObstacles
+from zones import Zones
 from witcher import Witcher
 from monster import Monster
 
@@ -12,6 +13,7 @@ class Field():
         self.screen = screen
         self.obstacles = Obstacle(screen)
         self.halfObstacles = HalfObstacles(screen)
+        self.zones = Zones(screen)
     
 
     def draw(self, screen, monsters, npcs):
@@ -23,6 +25,8 @@ class Field():
         self.obstacles.draw_obstacles()
         self.halfObstacles.draw_halfObstacles_river()
         self.halfObstacles.draw_halfObstacles_bush()
+        #self.zones.draw_start_zones()
+        #self.zones.draw_gryf_zones()
 
         # Rysuj potwory
         for monster in monsters:
