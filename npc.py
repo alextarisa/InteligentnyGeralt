@@ -4,7 +4,7 @@ from obstacles import Obstacle
 from halfObstacles import HalfObstacles
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import random
-
+from ga import GA_COORDS
 
 class Npc:
     def __init__(self, name, coordinates, screen):
@@ -21,7 +21,7 @@ class Npc:
     def listof_npcs(screen):
         npcs = []
         for i in range(1,4):
-            coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
+            coordinates = GA_COORDS[i-1]
             while coordinates in Obstacle(screen).obstacles_coordinates or any(npc.npc_coordinates == coordinates for npc in npcs) or coordinates in HalfObstacles(screen).halfObstacles_river_coordinates:
                 coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
             new_npc = Npc("npc" + str(i), coordinates, screen)  

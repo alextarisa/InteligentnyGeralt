@@ -14,7 +14,7 @@ pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
 obstacles = field.obstacles.obstacles_coordinates
-monsters = Monster.listof_monsters(screen)
+monsters = Monster.initaial_monster_list(screen)
 npcs = Npc.listof_npcs(screen)
 witcher = Witcher(screen, field, obstacles, npcs)
 killing = [False]

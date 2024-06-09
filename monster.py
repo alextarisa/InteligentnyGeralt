@@ -5,6 +5,7 @@ from obstacles import Obstacle
 from oil import Oil
 from constants import SQUARE_SIDE, GSIZE_H, GSIZE_W
 import random
+from ga import GA_COORDS
 
 
 class Monster(Oil):
@@ -28,6 +29,20 @@ class Monster(Oil):
             Monster("wolf1", 2, "beast",(20,2), "olej_vs_bestia", screen),
             Monster("gryf1", 3, "hybrid", (16,11), "olej_vs_hybryda", screen),
             ]
+
+    def initaial_monster_list(screen):
+        monsters = []
+        for i in range(4, 6):
+            mon = Monster("bear1", 1, "beast",GA_COORDS[i], "olej_vs_bestia", screen)
+            monsters.append(mon)
+        for i in range(6,9):
+            mon = Monster("wolf1", 2, "beast",GA_COORDS[i], "olej_vs_bestia", screen)
+            monsters.append(mon)
+        i = 9
+        mon = Monster("gryf1", 3, "hybrid", GA_COORDS[i], "olej_vs_hybryda", screen)
+        monsters.append(mon)
+
+        return monsters
         
     def draw_monster(self):
         self.screen.blit(self.monster_image, self.rect)

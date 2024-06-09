@@ -19,6 +19,8 @@ def f(X):
         #print(x, y)
         if (x,y) in odw:
             Ocord = -1000
+        elif (x,y) == (0,2):
+            Ocord = -1000
         else:
             Ocord = 0
         if (x, y) in constants.OBSTACELS:
@@ -92,7 +94,7 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
             if scores[i] < best_eval:
                 best, best_eval = pop[i], scores[i]
                 # Print function
-                print(">%d, new best f(%s) = %f" % (gen, pop[i], scores[i]))
+                #print(">%d, new best f(%s) = %f" % (gen, pop[i], scores[i]))
 
         selected = [selection(pop, scores) for _ in range(n_pop)]
 
@@ -108,10 +110,20 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
 
 
 varbound=np.array(([0,33], [0,16])*10)
-n_iter = 1000
+n_iter = 800
 n_pop = 100
 r_cros = 0.9
 r_mut = 0.1
 best, score = genetic_algorith(f, varbound, n_iter, n_pop, r_cros, r_mut)
-print(best)
+#print(best)
+
+def best_to_coords(best):
+    wyn = []
+    for i in range(0, len(best), 2):
+        x, y = best[i], best[i+1]
+        wyn.append((x,y))
+    return wyn
+
+GA_COORDS = best_to_coords(best)
+print(GA_COORDS)
 
