@@ -5,6 +5,7 @@ import math
 from numpy.random import randint
 from numpy.random import rand
 import random
+from geneticalgorithm import geneticalgorithm as ga
 
 
 def f(X):
@@ -28,10 +29,16 @@ def f(X):
         #kara za przeszkody - ludzie
         if (x,y) in constants.OBSTACELS:
             Ocord = -1000
-        elif (x,y) == (0,2):
-            Ocord = -1000
         else:
             Ocord = 0
+
+        #kara za zajete miejsce
+        if (x, y) in odwl:
+            Tcord = -1000
+        elif (x, y) == (0, 2):
+            Tcord = -1000
+        else:
+            Tcord = 0
 
         #kara za punkt startowy
         if (x, y) in constants.START_ZONE:
@@ -46,12 +53,11 @@ def f(X):
             Ccord =  0
 
         #nagroda za odległość od siebie
-        if i==len(ludzie)-2:
-            for (xo, yo) in odwl:
-                dd = dd+math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo))
-                #print(dd)
+        for (xo, yo) in odwl:
+            dd = dd+math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo))*10
+            #print(dd)
 
-        wynPom = Bcord+Ccord+Ocord+dd*2
+        wynPom = Bcord+Tcord+Ccord+Ocord+dd
         wyn.append(wynPom)
         odwl.append((x,y))
     #wilki
@@ -69,6 +75,14 @@ def f(X):
         else:
             Ocord = 0
 
+        #kara za zajete miejsce
+        if (x, y) in odwl+odww:
+            Tcord = -1000
+        elif (x, y) == (0, 2):
+            Tcord = -1000
+        else:
+            Tcord = 0
+
         # kara za punkt startowy
         if (x, y) in constants.START_ZONE:
             Bcord = -1000
@@ -84,12 +98,11 @@ def f(X):
             Ccord = 0
 
         # kara za odległość od siebie
-        if i == len(wilki)-2:
-            for (xo, yo) in odww:
-                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
-                # print(dd)
+        for (xo, yo) in odww:
+            dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+            # print(dd)
 
-        wynPom = Bcord + Ccord + Ocord - dd
+        wynPom = Bcord + Tcord+  Ccord + Ocord - dd
         wyn.append(wynPom)
         odww.append((x, y))
     #misie
@@ -108,6 +121,14 @@ def f(X):
         else:
             Ocord = 0
 
+        #kara za zajete miejsce
+        if (x, y) in odwl+odww+odwm:
+            Tcord = -1000
+        elif (x, y) == (0, 2):
+            Tcord = -1000
+        else:
+            Tcord = 0
+
         # kara za punkt startowy
         if (x, y) in constants.START_ZONE:
             Bcord = -1000
@@ -123,16 +144,15 @@ def f(X):
             Ccord = 0
 
         # nagroda za odległość od siebie
-        if i == len(misie)-2:
-            for (xo, yo) in odwm+odww:
-                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
-                # print(dd)
 
-        wynPom = Bcord + Ccord + Ocord + dd
+        for (xo, yo) in odwl+odwm+odww:
+             dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+            # print(dd)
+
+        wynPom = Bcord + Ccord +Tcord + Ocord + dd
         wyn.append(wynPom)
         odwm.append((x, y))
 
-    #wilki
 
 
     #gryfy
@@ -150,6 +170,14 @@ def f(X):
         else:
             Ocord = 0
 
+        #kara za zajete miejsce
+        if (x, y) in odwl+odww+odww+odwg:
+            Tcord = -1000
+        elif (x, y) == (0, 2):
+            Tcord = -1000
+        else:
+            Tcord = 0
+
         # kara za punkt startowy
         if (x, y) in constants.START_ZONE:
             Bcord = -1000
@@ -165,12 +193,11 @@ def f(X):
             Ccord = -100
 
         # nagroda za odległość od siebie
-        if i == len(misie)-2:
-            for (xo, yo) in odwg+odwm+odww:
-                dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
-                # print(dd)
+        for (xo, yo) in odwl+ odwg+odwm+odww:
+            dd = dd + math.sqrt((x - xo) * (x - xo) + (y - yo) * (y - yo))
+            # print(dd)
 
-        wynPom = Bcord + Ccord + Ocord + dd
+        wynPom = Bcord + Ccord +Tcord+ Ocord + dd
         wyn.append(wynPom)
         odwg.append((x, y))
 
@@ -186,7 +213,7 @@ def population(size, varbound):
     population = [invidual(varbound) for _ in range(size)]
     return population
 
-def selection(population, scores, k=3):
+def selection(population, scores, k=5):
     selection_ix = randint(len(population))
     for ix in randint(0, len(population), k-1):
         if scores[ix] < scores[selection_ix]:
@@ -212,7 +239,7 @@ def mutation(invidual, r_mut):
             if(i%2==0):
                 invidual[i] = random.randint(0,33)
             else:
-                invidual[i] = random.randint(0,17)
+                invidual[i] = random.randint(0,16)
     return invidual
 
 def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
@@ -226,7 +253,7 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
             if scores[i] < best_eval:
                 best, best_eval = pop[i], scores[i]
                 # Print function
-                #print(">%d, new best f(%s) = %f" % (gen, pop[i], scores[i]))
+                print(">%d, new best f(%s) = %f" % (gen, pop[i], scores[i]))
 
         selected = [selection(pop, scores) for _ in range(n_pop)]
 
@@ -242,12 +269,12 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
 
 
 varbound=np.array(([0,33], [0,16])*12)
-n_iter = 800
+n_iter = 1000
 n_pop = 100
-r_cros = 0.9
-r_mut = 0.1
+r_cros = 0.85
+r_mut = 0.15
 best, score = genetic_algorith(f, varbound, n_iter, n_pop, r_cros, r_mut)
-#print(best)
+print(best)
 
 def best_to_coords(best):
     wyn = []
@@ -258,4 +285,3 @@ def best_to_coords(best):
 
 GA_COORDS = best_to_coords(best)
 print(GA_COORDS)
-

@@ -21,15 +21,15 @@ class Field():
         screen.blit(self.background_image, (0, 0))
         # Rysuj przeszkody
         # Rysuj cel bfsa
-        pygame.draw.rect(self.screen, GREEN, (BFS_GOAL_X * SQUARE_SIDE, BFS_GOAL_Y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
+        #pygame.draw.rect(self.screen, GREEN, (BFS_GOAL_X * SQUARE_SIDE, BFS_GOAL_Y * SQUARE_SIDE, SQUARE_SIDE, SQUARE_SIDE))
 
         self.obstacles.draw_obstacles()
         self.halfObstacles.draw_halfObstacles_river()
         self.halfObstacles.draw_halfObstacles_bush()
-        #self.zones.draw_start_zones()
-        #self.zones.draw_gryf_zones()
-        #self.zones.draw_safe_zones()
-        #self.zones.draw_bestie_zones()
+        self.zones.draw_start_zones()
+        self.zones.draw_gryf_zones()
+        self.zones.draw_safe_zones()
+        self.zones.draw_bestie_zones()
 
         # Rysuj potwory
         for monster in monsters:

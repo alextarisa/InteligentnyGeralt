@@ -32,15 +32,15 @@ class Monster(Oil):
 
     def initaial_monster_list(screen):
         monsters = []
-        for i in range(4, 6):
+        for i in range(3, 6):
             mon = Monster("bear1", 1, "beast",GA_COORDS[i], "olej_vs_bestia", screen)
             monsters.append(mon)
         for i in range(6,11):
             mon = Monster("wolf1", 2, "beast",GA_COORDS[i], "olej_vs_bestia", screen)
             monsters.append(mon)
-        i = 11
-        mon = Monster("gryf1", 3, "hybrid", GA_COORDS[i], "olej_vs_hybryda", screen)
-        monsters.append(mon)
+        for i in range(11, len(GA_COORDS)):
+            mon = Monster("gryf1", 3, "hybrid", GA_COORDS[i], "olej_vs_hybryda", screen)
+            monsters.append(mon)
 
         return monsters
         
