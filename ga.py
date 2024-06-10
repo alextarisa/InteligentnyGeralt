@@ -24,7 +24,7 @@ def f(X):
         d_cent = 0
         x = ludzie[i]
         y = ludzie[i + 1]
-        dd = 0
+        dd = []
 
         #kara za przeszkody - ludzie
         if (x,y) in constants.OBSTACELS:
@@ -53,11 +53,16 @@ def f(X):
             Ccord =  0
 
         #nagroda za odległość od siebie
-        for (xo, yo) in odwl:
-            dd = dd+math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo))*10
-            #print(dd)
+        if i>0:
+            for (xo, yo) in odwl:
 
-        wynPom = Bcord+Tcord+Ccord+Ocord+dd
+                dd.append(math.sqrt((x-xo)*(x-xo)+(y-yo)*(y-yo)))
+            #print(dd)
+        if i==0:
+            wynPom = Bcord + Tcord + Ccord + Ocord
+        else:
+            wynPom = Bcord + Tcord + Ccord + Ocord + min(dd)*10
+
         wyn.append(wynPom)
         odwl.append((x,y))
     #wilki
