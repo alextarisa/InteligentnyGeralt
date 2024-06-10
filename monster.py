@@ -59,7 +59,7 @@ class Monster(Oil):
                 Monster("wolf3", level, "beast", monster_coordinates, "olej_vs_bestia", screen),
                 ]
     
-    def spawn_monster(monsters, witcher_level, screen):
+    def spawn_monster(monsters, witcher_level, screen, npcs):
         # Determine the level of the new monster based on the witcher's level
         if all(monster.level > witcher_level for monster in monsters):
             level = random.randint(1, witcher_level+1)
@@ -69,7 +69,7 @@ class Monster(Oil):
         # Generate random coordinates for the new monster
         coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
         # Ensure the new monster does not spawn on an obstacle
-        while coordinates in Obstacle(screen).obstacles_coordinates or any(monster.monster_coordinates == coordinates for monster in monsters):
+        while coordinates in Obstacle(screen).obstacles_coordinates or any(monster.monster_coordinates == coordinates for monster in monsters) or any(npc.npc_coordinates == coordinates for npc in npcs):
             coordinates = (random.randint(0, GSIZE_W - 1), random.randint(0, GSIZE_H - 1))
 
         # Randomly select a monster type from the list

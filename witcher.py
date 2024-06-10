@@ -288,7 +288,7 @@ class Witcher():
 
                 if spawning_monsters[0]:
                     for i in range (random.randint(1,3)):            
-                        monster.Monster.spawn_monster(monsters, self.level, screen)
+                        monster.Monster.spawn_monster(monsters, self.level, screen, npcs)
 
                 if len(monsters) >= MAX_MONSTERS:
                     spawning_monsters[0] = False 

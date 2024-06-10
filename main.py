@@ -14,8 +14,8 @@ pygame.display.set_caption("The Witcher")
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 field = Field(screen)
 obstacles = field.obstacles.obstacles_coordinates
-monsters = Monster.initaial_monster_list(screen)
 npcs = Npc.listof_npcs(screen)
+monsters = Monster.initaial_monster_list(screen)
 witcher = Witcher(screen, field, obstacles, npcs)
 killing = [False]
 spawning_monsters = [True]
@@ -40,6 +40,9 @@ while RUNNING:
             elif witcher.health <= 0:
                 print("The witcher died. Game ends")
                 RUNNING = False
+            elif event.key == pygame.K_m:  # M = monster spawning
+                for i in range (3):
+                    Monster.spawn_monster(monsters, witcher.level, screen, npcs)
                   
     if killing[0]:
         closest_monster = witcher.a_star_monsters(monsters, npcs, screen, killing)
