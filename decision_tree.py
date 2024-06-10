@@ -46,7 +46,7 @@ y_pred = clf.predict(X_test)
 
 # Calculate the accuracy of the model
 accuracy = accuracy_score(y_test, y_pred)
-print("Accuracy:", accuracy)
+#print("Accuracy:", accuracy)
 
 
 import matplotlib.pyplot as plt

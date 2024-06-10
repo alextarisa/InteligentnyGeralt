@@ -48,7 +48,7 @@ def f(X):
 
         # Jak poza safe zone - kara
         if (x, y) not in constants.SAFE_ZONE:
-            Ccord = -100
+            Ccord = -500
         else:
             Ccord =  0
 
@@ -61,7 +61,7 @@ def f(X):
         if i==0:
             wynPom = Bcord + Tcord + Ccord + Ocord
         else:
-            wynPom = Bcord + Tcord + Ccord + Ocord + min(dd)*10
+            wynPom = Bcord + Tcord + Ccord + Ocord + min(dd)*8
 
         wyn.append(wynPom)
         odwl.append((x,y))
@@ -218,6 +218,16 @@ def population(size, varbound):
     population = [invidual(varbound) for _ in range(size)]
     return population
 
+def selection_ruletka(population, scores):
+    total_scores = sum(scores)
+    relative_fitnes = [f/total_scores for f in scores]
+    cum_propability = [sum(relative_fitnes[:i+1]) for i in range(len(relative_fitnes))]
+    rand = random.random
+    for i, cp in enumerate(cum_propability):
+        if rand() <= cp:
+            return population[i]
+
+
 def selection(population, scores, k=5):
     selection_ix = randint(len(population))
     for ix in randint(0, len(population), k-1):
@@ -260,7 +270,7 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
                 # Print function
                 print(">%d, new best f(%s) = %f" % (gen, pop[i], scores[i]))
 
-        selected = [selection(pop, scores) for _ in range(n_pop)]
+        selected = [selection_ruletka(pop, scores) for _ in range(n_pop)]
 
         children = list()
         for i in range(0, n_pop, 2):
@@ -274,9 +284,9 @@ def genetic_algorith(fitness, bounds, n_iter, n_pop, r_cross, r_mut):
 
 
 varbound=np.array(([0,33], [0,16])*12)
-n_iter = 1000
+n_iter = 1500
 n_pop = 100
-r_cros = 0.85
+r_cros = 0.9
 r_mut = 0.15
 best, score = genetic_algorith(f, varbound, n_iter, n_pop, r_cros, r_mut)
 print(best)
