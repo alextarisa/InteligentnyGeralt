@@ -136,7 +136,7 @@ class Witcher():
                         running[0] = False
                         return
 
-            pygame.time.delay(150) # szybkosc ruchu wiedzmina
+            pygame.time.delay(100) # szybkosc ruchu wiedzmina
   
 
     def initiate_bfs(self, goal_x, goal_y, monsters):      

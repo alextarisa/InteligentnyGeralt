@@ -1,4 +1,36 @@
 witcher_health,witcher_level,oils,field_cost,SLC,monster_class,monster_level,monster_susceptibility,fight
+100,7,[],8,35,beast,12,olej_vs_bestia,yes
+100,3,[],9,16,hybrid,11,olej_vs_hybryda,yes
+100,10,"['olej_vs_hybryda', 'olej_vs_hybryda']",7,22,beast,8,olej_vs_ogrowaty,yes
+100,2,[],10,28,beast,1,olej_vs_drakonid,yes
+100,5,[],6,23,hybrid,3,olej_vs_upior,yes
+100,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,11,beast,15,olej_vs_przeklety,yes
+100,6,[],5,16,hybrid,12,olej_vs_hybryda,yes
+100,9,['olej_vs_hybryda'],6,50,beast,5,olej_vs_trupojad,yes
+100,1,[],10,46,hybrid,11,olej_vs_magiczny,yes
+100,8,"['olej_vs_hybryda', 'olej_vs_hybryda']",4,48,beast,7,olej_vs_magiczny,yes
+100,7,[],3,33,hybrid,4,olej_vs_bestia,yes
+100,10,['olej_vs_bestia'],2,24,beast,4,olej_vs_relikt,yes
+100,3,"['olej_vs_bestia', 'olej_vs_bestia']",1,44,hybrid,9,olej_vs_magiczny,yes
+100,2,"['olej_vs_bestia', 'olej_vs_bestia']",2,47,hybrid,2,olej_vs_bestia,yes
+100,1,"['olej_vs_bestia', 'olej_vs_hybryda']",8,36,hybrid,7,olej_vs_ogrowaty,yes
+100,4,['olej_vs_hybryda'],9,49,beast,11,olej_vs_insektoid,yes
+100,5,[],8,8,beast,8,olej_vs_bestia,yes
+100,6,[],1,5,beast,14,olej_vs_relikt,yes
+100,7,[],2,29,beast,9,olej_vs_insektoid,yes
+100,8,['olej_vs_bestia'],2,49,beast,4,olej_vs_bestia,yes
+100,9,[],8,8,beast,14,olej_vs_hybryda,yes
+100,10,[],1,5,hybrid,5,olej_vs_insektoid,yes
+100,1,[],2,29,beast,12,olej_vs_magiczny,yes
+100,2,['olej_vs_hybryda'],8,8,beast,4,olej_vs_hybryda,yes
+100,3,"['olej_vs_hybryda', 'olej_vs_hybryda']",1,5,beast,4,olej_vs_hybryda,yes
+100,4,[],2,29,beast,11,olej_vs_trupojad,yes
+100,5,[],1,5,beast,4,olej_vs_trupojad,yes
+100,6,[],2,29,hybrid,6,olej_vs_przeklety,yes
+100,7,"['olej_vs_bestia', 'olej_vs_hybryda']",1,5,hybrid,12,olej_vs_upior,yes
+100,8,[],2,29,hybrid,3,olej_vs_przeklety,yes
+100,9,['olej_vs_bestia'],1,5,hybrid,2,olej_vs_bestia,yes
+100,10,[],2,29,beast,3,olej_vs_przeklety,yes
 91,2,[],5,16,hybrid,3,olej_vs_hybryda,yes
 96,9,[],10,28,hybrid,1,olej_vs_hybryda,yes
 37,4,"['olej_vs_hybryda', 'olej_vs_hybryda']",9,27,beast,8,olej_vs_ogrowaty,no

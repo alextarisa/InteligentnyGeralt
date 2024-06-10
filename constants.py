@@ -28,7 +28,7 @@ KOSZT_ZWYKLEPOLE = 1
 KOSZT_KRZAKI = 2
 KOSZT_RZEKA = 5
 
-MAX_MONSTERS = 15
+MAX_MONSTERS = 10
 
 OBSTACELS = [
         (0,0),(0,1),(1,0),(1,1),(2,0),(2,1),(2,2),(3,0),(3,1),(3,2),
